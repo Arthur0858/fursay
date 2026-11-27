@@ -16,6 +16,7 @@ export const GUIDE_SLUGS = [
   "bilingual-bedtime-books-for-toddlers",
   "picture-books-for-naming-feelings",
   "nour-and-zayd",
+  "do-you-write-tone-marks",
 ];
 
 const SOURCES = {
@@ -303,6 +304,11 @@ const HANDWRITTEN_GUIDES = [
     slug: "nour-and-zayd", world: "noor", dateModified: "2026-11-27",
     title: localized("Who are Nour and Zayd? A parent’s guide", "努爾與 Zayd 是誰？給家長的故事指南", "من هما نور وزيد؟ دليل للوالدين"),
     description: localized("Meet Nour and Zayd in Fursay’s Chinese stories and find greeting and color activities for families.", "認識 Fursay 中文故事中的努爾與 Zayd，找到問候與顏色的家庭練習。", "تعرفوا إلى نور وزيد في قصص Fursay الصينية واختاروا نشاطًا للتحية أو الألوان."),
+  },
+  {
+    slug: "do-you-write-tone-marks", world: "noor", datePublished: "2026-11-27", dateModified: "2026-11-27",
+    title: localized("Should you write tone marks on Pinyin syllables?", "寫拼音音節要標聲調嗎？", "هل نكتب علامات النغمة على مقاطع Pinyin؟"),
+    description: localized("For family practice, mark tones on an adult reference when useful, and listen to a reliable model first.", "家庭練習時，可在成人參考紙上標聲調，先聽可靠示範，再回到故事。", "في تدريب الأسرة، ضعوا العلامة على مرجع البالغ عند الحاجة واستمعوا أولًا إلى نموذج موثوق."),
   },
   {
     slug: "bilingual-bedtime-books-for-toddlers", world: "koko", dateModified: "2026-11-14",
