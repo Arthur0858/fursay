@@ -283,6 +283,7 @@ function trustPage(locale, kind) {
 }
 // These long-form pages are maintained by hand and must never be rewritten.
 export const HANDWRITTEN_GUIDE_SLUGS = new Set([
+  "nour-name-in-chinese",
   "do-you-write-tone-marks",
   "bilingual-bedtime-books-for-toddlers",
   "picture-books-for-naming-feelings",
