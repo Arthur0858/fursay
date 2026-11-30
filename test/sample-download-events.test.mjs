@@ -36,3 +36,28 @@ test('sample redirect records GET requests, but not HEAD', async () => {
   assert.equal(points.length, 1);
   assert.equal(points[0].blobs[0], 'fursay_product_sample_download_request');
 });
+
+test('tracked sample requests record attribution and redirect to clean, accessible PDFs', async () => {
+  for (const [slug, pdf, pack] of [
+    ['koko-printable-sample', 'koko-printable-sample.pdf', 'koko'],
+    ['noor-worksheet-sample', 'noor-worksheet-sample.pdf', 'noor'],
+  ]) {
+    const points = [];
+    const env = {
+      FURSAY_EVENTS: { writeDataPoint: point => points.push(point) },
+      ASSETS: { fetch: async request => new Response(new URL(request.url).pathname, { headers: { 'Content-Type': 'application/pdf' } }) },
+    };
+    const response = await worker.fetch(new Request(`https://fursay.com/download/${slug}?source_id=sample_source&creator=fursay&placement=sample_placement&utm_source=campaign&extra=value`), env);
+    assert.equal(response.status, 302);
+    assert.equal(response.headers.get('location'), `https://fursay.com/downloads/${pdf}`);
+    assert.equal(points.length, 1);
+    assert.equal(points[0].blobs[0], 'fursay_product_sample_download_request');
+    assert.equal(points[0].blobs[3], pack);
+    assert.deepEqual(points[0].blobs.slice(15, 18), ['sample_source', 'fursay', 'sample_placement']);
+    const asset = await worker.fetch(new Request(response.headers.get('location')), env);
+    assert.equal(asset.status, 200);
+    assert.equal(asset.headers.get('content-type'), 'application/pdf');
+    assert.equal(asset.headers.get('x-robots-tag'), null);
+    assert.equal(await asset.text(), `/downloads/${pdf}`);
+  }
+});

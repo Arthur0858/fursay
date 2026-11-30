@@ -115,12 +115,7 @@ function sampleDownloadRedirectUrl(url, request, env) {
     },
   }, request, env);
 
-  const target = new URL(route.target, url.origin);
-  for (const key of SHORTLINK_PASSTHROUGH_PARAMS) {
-    const value = url.searchParams.get(key);
-    if (value) target.searchParams.set(key, value);
-  }
-  return target.toString();
+  return new URL(route.target, url.origin).toString();
 }
 
 function joinRedirectUrl(url) {
