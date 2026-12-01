@@ -56,6 +56,8 @@ function goRedirectUrl(url) {
   const path = url.pathname.replace(/\/+$/, "").toLowerCase();
   if (path !== "/go" && !path.startsWith("/go/")) return null;
   const goRoutes = {
+    "/go/live-koko": "/koko?utm_source=youtube&utm_medium=live&utm_campaign=koko-live",
+    "/go/live-noor": "/ar/arabic?utm_source=youtube&utm_medium=live&utm_campaign=noor-live",
     "/go/koko-sample": "/download/koko-printable-sample",
     "/go/noor-sample": "/download/noor-worksheet-sample",
     "/go/koko-printable": "/product-samples/koko-printable",
