@@ -268,8 +268,9 @@ function trustPage(locale, kind) {
   const pageHead = head(locale, suffix, metaTitle, description);
   return `${hasSignup ? pageHead.replace("</head>", '<link rel="stylesheet" href="/css/inline-subscribe-20261101.css"></head>') : pageHead}<body class="brand-surface editorial-page policy-brand-page">${nav(locale, suffix)}<main class="editorial-shell"><article class="policy-card editorial-trust"><header><p class="brand-kicker">Fursay trust & accountability</p><h1>${esc(title)}</h1><p class="editorial-lede">${esc(kind === "editorial-method" ? rawDescription : description)}</p><p class="editorial-byline"><strong>Fursay Family Learning Editorial Team</strong> · ${COPY[locale].updated}: <time datetime="${dateModified}">${dateModified}</time></p></header>${renderedSections}</article>${hasSignup ? `${infoLinks(locale)}${inlineSubscribe(locale, `${kind}_end`)}` : ""}</main>${footer(locale)}<script type="application/ld+json">${JSON.stringify(schema)}</script><script src="${hasSignup ? "/js/site-shared-20261120m-click-inline.js" : SHARED_JS}"></script></body></html>`;
 }
-// These six long-form pages are maintained by hand and must never be rewritten.
+// These long-form pages are maintained by hand and must never be rewritten.
 export const HANDWRITTEN_GUIDE_SLUGS = new Set([
+  "do-you-write-tone-marks",
   "bilingual-bedtime-books-for-toddlers",
   "picture-books-for-naming-feelings",
   "nour-and-zayd",
