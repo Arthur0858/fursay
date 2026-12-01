@@ -84,3 +84,11 @@ test("live links redirect to the relevant family pages with campaign attribution
     assert.equal(location.searchParams.get("utm_campaign"), campaign);
   }
 });
+
+test("YouTube live go links have exact destinations", async () => {
+  for (const [path, destination] of [["/go/live-koko", "/koko?utm_source=youtube&utm_medium=live&utm_campaign=koko-live"], ["/go/live-noor", "/ar/arabic?utm_source=youtube&utm_medium=live&utm_campaign=noor-live"]]) {
+    const response = await worker.fetch(new Request(`http://localhost${path}`), {});
+    assert.equal(response.status, 302);
+    assert.equal(response.headers.get("location"), `http://localhost${destination}`);
+  }
+});
