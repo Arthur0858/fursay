@@ -2,6 +2,15 @@ import { purchaseRoutes } from "./purchase-routes.js";
 
 export default {
   async fetch(request, env) {
+    const response = await handleRequest(request, env);
+    if (!new URL(request.url).pathname.toLowerCase().startsWith("/download/")) return response;
+    const headers = new Headers(response.headers);
+    headers.set("X-Robots-Tag", "noindex, follow");
+    return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
+  }
+};
+
+async function handleRequest(request, env) {
     const url = new URL(request.url);
 
     if (url.pathname === "/favicon.ico") {
@@ -49,8 +58,7 @@ export default {
     }
 
     return serveAsset(request, env);
-  }
-};
+}
 
 function goRedirectUrl(url) {
   const path = url.pathname.replace(/\/+$/, "").toLowerCase();
