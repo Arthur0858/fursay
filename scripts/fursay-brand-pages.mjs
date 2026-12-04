@@ -51,9 +51,9 @@ const PRODUCTS = {
 const COPY = {
   en: {
     hub: {
-      title: "Choose a story pack to try at home",
+      title: "Choose a free printable story sample",
       description: "Two complete, calm printable samples for busy families, with clear parent guidance and optional story-pack updates.",
-      kicker: "Fursay printable story worlds", lede: "Start with a free printable sample: explore feelings in English with Koko, or try Chinese words with Nour and Arabic parent prompts.",
+      kicker: "Fursay printable story worlds", lede: "Koko helps Chinese-speaking families practice English feelings; Nour introduces Chinese with Arabic parent prompts. Preview either free printable sample.",
       heading: "Which story world fits your family?", sub: "Each path gives you a free, print-ready activity you can use today, plus an optional way to hear about future story packs.",
       how: "Three gentle steps", steps: [["Choose", "Pick the language goal that feels useful today."], ["Preview", "Open or download the free sample."], ["Continue", "Join the interest list only if your family wants more."]],
       faq: [["What can I use today?", "Both story worlds include a complete free PDF sample with parent guidance."], ["What happens after I download?", "Nothing automatic. You may print the sample or choose to join the free story-pack list."], ["Do I have to join the list?", "No. The PDF remains available without email signup, and the list is optional."]],
@@ -69,7 +69,7 @@ const COPY = {
   },
   zh: {
     hub: {
-      title: "選一份故事包，在家免費試用", description: "為忙碌家庭準備的兩份完整可列印故事樣本，包含清楚家長提示與選擇性故事包更新。", kicker: "Fursay 可列印故事世界", lede: "先看免費列印樣本：和 Koko 練習英文情緒詞，或用努爾的阿語家長提示一起探索中文詞語。", heading: "哪一個故事世界適合你家？", sub: "每條路徑都有今天即可使用的免費列印活動；想知道未來故事包消息時，再自行選擇更新名單。", how: "溫柔的三個步驟", steps: [["選擇", "先選今天最需要的語言目標。"], ["試用", "打開或下載免費樣本。"], ["繼續", "真的想要更多時，再加入更新名單。"]], faq: [["今天可以使用什麼？", "兩個故事世界都有完整免費 PDF 樣本與家長提示。"], ["下載後會發生什麼？", "不會自動訂閱。你可以直接列印，也可以自行選擇加入免費故事包名單。"], ["一定要加入名單嗎？", "不用。PDF 不要求電子郵件，更新名單完全由成人自行選擇。"]],
+      title: "選一份免費可列印故事樣本", description: "為忙碌家庭準備的兩份完整可列印故事樣本，包含清楚家長提示與選擇性故事包更新。", kicker: "Fursay 可列印故事世界", lede: "Koko 陪華語家庭練習英文情緒詞；努爾為阿語家庭提供中文詞與阿語家長提示。兩份都有免費可列印樣本。", heading: "哪一個故事世界適合你家？", sub: "每條路徑都有今天即可使用的免費列印活動；想知道未來故事包消息時，再自行選擇更新名單。", how: "溫柔的三個步驟", steps: [["選擇", "先選今天最需要的語言目標。"], ["試用", "打開或下載免費樣本。"], ["繼續", "真的想要更多時，再加入更新名單。"]], faq: [["今天可以使用什麼？", "兩個故事世界都有完整免費 PDF 樣本與家長提示。"], ["下載後會發生什麼？", "不會自動訂閱。你可以直接列印，也可以自行選擇加入免費故事包名單。"], ["一定要加入名單嗎？", "不用。PDF 不要求電子郵件，更新名單完全由成人自行選擇。"]],
     },
     product: {
       koko: { name: "Koko 可列印故事包", kicker: "用故事練習英文情緒詞", hero: "陪 Koko 走進森林的溫柔可列印活動", lede: "給想在故事後多做一個英文情緒小活動的家庭，不需要準備完整教案。", audience: "適合 2–8 歲親子共讀，特別是想用輕量方式練英文的華語家庭。", includes: ["Koko 故事提示頁", "英文情緒詞練習", "親子畫畫與對話空間"], preview: "免費樣本已可列印，先完整試過 3 分鐘流程，再決定是否加入名單。" },
@@ -80,7 +80,7 @@ const COPY = {
   },
   ar: {
     hub: {
-      title: "اختاروا حزمة قصص لتجربتها في البيت", description: "عينتان كاملتان وهادئتان للطباعة مع إرشاد واضح للوالدين وتحديثات اختيارية للقصص.", kicker: "عوالم Fursay القصصية القابلة للطباعة", lede: "اختاروا Koko لمشاعر الإنجليزية أو نور لروتين صيني قصير مع توجيهات عربية للوالدين.", heading: "أي عالم قصصي يناسب عائلتكم؟", sub: "يقدم كل مسار نشاطًا مجانيًا جاهزًا للاستعمال اليوم، مع خيار مستقل لسماع أخبار الحزم المقبلة.", how: "ثلاث خطوات لطيفة", steps: [["اختاروا", "حددوا هدف اللغة المفيد اليوم."], ["جرّبوا", "افتحوا العينة المجانية أو حمّلوها."], ["تابعوا", "اختاروا التحديثات فقط إذا أردتم المزيد."]], faq: [["ماذا يمكن استعماله اليوم؟", "يتضمن العالمان عينة PDF كاملة وإرشادًا للوالدين."], ["ماذا يحدث بعد التنزيل؟", "لا اشتراك تلقائيا. يمكنكم طباعة العينة أو اختيار القائمة المجانية."], ["هل القائمة مطلوبة؟", "لا. يبقى PDF متاحًا بلا بريد، والتحديثات اختيار مستقل للبالغ."]],
+      title: "اختاروا عينة قصة مجانية للطباعة", description: "عينتان كاملتان وهادئتان للطباعة مع إرشاد واضح للوالدين وتحديثات اختيارية للقصص.", kicker: "عوالم Fursay القصصية القابلة للطباعة", lede: "تساعد Koko الأسر الناطقة بالصينية على ممارسة كلمات المشاعر بالإنجليزية، وتقدم نور كلمات صينية مع توجيهات عربية للوالدين. شاهدوا عينات مجانية للطباعة.", heading: "أي عالم قصصي يناسب عائلتكم؟", sub: "يقدم كل مسار نشاطًا مجانيًا جاهزًا للاستعمال اليوم، مع خيار مستقل لسماع أخبار الحزم المقبلة.", how: "ثلاث خطوات لطيفة", steps: [["اختاروا", "حددوا هدف اللغة المفيد اليوم."], ["جرّبوا", "افتحوا العينة المجانية أو حمّلوها."], ["تابعوا", "اختاروا التحديثات فقط إذا أردتم المزيد."]], faq: [["ماذا يمكن استعماله اليوم؟", "يتضمن العالمان عينة PDF كاملة وإرشادًا للوالدين."], ["ماذا يحدث بعد التنزيل؟", "لا اشتراك تلقائيا. يمكنكم طباعة العينة أو اختيار القائمة المجانية."], ["هل القائمة مطلوبة؟", "لا. يبقى PDF متاحًا بلا بريد، والتحديثات اختيار مستقل للبالغ."]],
     },
     product: {
       koko: { name: "حزمة Koko القابلة للطباعة", kicker: "مشاعر الإنجليزية من خلال القصة", hero: "رفيق هادئ قابل للطباعة لغابة Koko", lede: "للعائلات التي تريد نشاطا صغيرا لمشاعر الإنجليزية بعد القصة، وليس خطة درس كاملة.", audience: "للأعمار 2–8 مع أحد الوالدين، خصوصا للعائلات التي تجرب الإنجليزية بهدوء.", includes: ["صفحة قصة قصيرة مع Koko", "تدريب كلمات المشاعر بالإنجليزية", "مساحة للرسم والحوار العائلي"], preview: "العينة المجانية جاهزة للطباعة وتعرض الإيقاع الكامل قبل الانضمام إلى أي قائمة." },
@@ -142,6 +142,18 @@ const PRODUCT_GUIDES = {
 
 function icon(name) { return `<svg class="brand-icon" aria-hidden="true"><use href="/images/brand-icons.svg#${name}"></use></svg>`; }
 function productRoute(locale, product) { return `${LOCALES[locale].prefix}/products/${product.slug}`; }
+
+function hubUtmSource(locale) { return locale === "en" ? "products" : `${locale}_products`; }
+function sampleHubHref(locale, product) {
+  const campaign = product.key === "noor" ? "noor_story_funnel" : "koko_story_funnel";
+  return `${LOCALES[locale].prefix}${product.sample}?utm_source=${hubUtmSource(locale)}&utm_medium=site&utm_campaign=${campaign}&utm_content=sprint-1204-products-sample`;
+}
+function productInfoHubHref(locale, product) {
+  return `${productRoute(locale, product)}?utm_source=${hubUtmSource(locale)}&utm_medium=site&utm_campaign=product_interest_validation&utm_content=sprint-1204-products-presale`;
+}
+function sampleCtaLabel(locale) { return locale === "zh" ? "預覽免費樣本" : locale === "ar" ? "معاينة العينة المجانية" : "Preview the free sample"; }
+function packInfoLabel(locale) { return locale === "zh" ? "了解這個故事包" : locale === "ar" ? "عن هذه الحزمة" : "About this pack"; }
+
 function localeStory(locale, product) { return `${LOCALES[locale].prefix}${product.story}` || product.story; }
 function alternates(pathSuffix) {
   return `<link rel="alternate" hreflang="en" href="${ORIGIN}${pathSuffix}"><link rel="alternate" hreflang="zh-TW" href="${ORIGIN}/zh${pathSuffix}"><link rel="alternate" hreflang="ar" href="${ORIGIN}/ar${pathSuffix}"><link rel="alternate" hreflang="x-default" href="${ORIGIN}${pathSuffix}">`;
@@ -178,18 +190,18 @@ function hubPage(locale) {
   const l = LOCALES[locale]; const c = COPY[locale].hub;
   const path = l.products;
   const meta = {
-    en: ["Free Printable Story Samples for Families", "Explore free printable samples: Koko's English feelings activity for Mandarin-speaking families and Nour's Chinese activity with Arabic parent prompts."],
-    zh: ["免費親子列印故事樣本：Koko 與努爾", "預覽免費親子列印樣本：華語家庭可和 Koko 一起認識英文情緒詞；努爾的中文活動則附阿語家長提示。先選一份樣本，在家和孩子一起閱讀與活動，不必先訂閱。每份樣本都可以預覽或下載，讓家長依家庭需要選擇。"],
-    ar: ["قصص Koko للمشاعر بالإنجليزية ونور بالصينية", "جرّبوا قصص Koko للمشاعر بالإنجليزية للأسر الناطقة بالصينية، أو قصص نور وزيد بالصينية مع توجيهات عربية وعينات مجانية للطباعة."]
+    en: ["Free Printable Story Samples: Koko & Nour", "Compare Koko's English feelings story for Chinese-speaking families with Nour's Chinese story and Arabic parent prompts. Preview free printable samples."],
+    zh: ["免費可列印故事樣本：Koko 英文與努爾中文", "比較給華語家庭的 Koko 英文情緒故事包，與給阿語家庭、附阿語家長提示的努爾中文故事包。Koko 提供情緒詞練習與親子對話，努爾包含中文詞、拼音與三分鐘活動；兩份免費可列印樣本都可預覽或下載。"],
+    ar: ["عينات قصص مجانية للطباعة: Koko ونور", "قارنوا قصة Koko للمشاعر بالإنجليزية للأسر الناطقة بالصينية مع قصة نور بالصينية وتوجيهاتها العربية للوالدين. شاهدوا عينات مجانية للطباعة."]
   }[locale];
   const cards = Object.values(PRODUCTS).map((product) => {
     const pc = COPY[locale].product[product.key];
-    return `<article class="product-choice product-choice--${product.key}" data-product-card="${product.id}"><div class="product-choice__art"><picture><source srcset="${product.image.replace(/\.webp$/, ".avif")}" type="image/avif"><img src="${product.image}" alt="${pc.name}" width="1380" height="752"></picture></div><div class="product-choice__body"><p class="brand-kicker">${pc.kicker}</p><h2>${pc.name}</h2><p>${pc.lede}</p><ul>${pc.includes.map((item) => `<li>${item}</li>`).join("")}</ul><a class="brand-btn" href="${productRoute(locale, product)}" data-product-info-link="${product.key}" data-interest-stage="presale_page_view" data-signup-source="products_${product.key}_presale">${icon("sample")}${locale === "zh" ? "查看免費樣本" : locale === "ar" ? "شاهدوا العينة المجانية" : "View the free sample"}</a></div></article>`;
+    return `<article class="product-choice product-choice--${product.key}" data-product-card="${product.id}"><div class="product-choice__art"><picture><source srcset="${product.image.replace(/\.webp$/, ".avif")}" type="image/avif"><img src="${product.image}" alt="${pc.name}" width="1380" height="752"></picture></div><div class="product-choice__body"><p class="brand-kicker">${pc.kicker}</p><h2>${pc.name}</h2><p>${pc.lede}</p><ul>${pc.includes.map((item) => `<li>${item}</li>`).join("")}</ul><a class="brand-btn" href="${sampleHubHref(locale, product)}" data-product-sample-preview="${product.key}" data-interest-stage="sample_preview" data-signup-source="products_${product.key}_sample_preview">${icon("sample")}${sampleCtaLabel(locale)}</a> <a class="hub-more" href="${productInfoHubHref(locale, product)}" data-product-info-link="${product.key}" data-interest-stage="presale_page_view" data-signup-source="products_${product.key}_presale">${packInfoLabel(locale)}</a></div></article>`;
   }).join("");
   const quickCards = Object.values(PRODUCTS).map((product) => {
     const pc = COPY[locale].product[product.key];
     const detail = locale === "en" ? (product.key === "koko" ? "For families practicing English feelings · Printable story activity" : "For Arabic-speaking families learning Chinese · Printable worksheet") : pc.lede;
-    return `<article class="hub-quick-card"><h2>${pc.name}</h2><p>${detail}</p><a class="brand-btn" href="${productRoute(locale, product)}" data-product-info-link="${product.key}" data-interest-stage="presale_page_view" data-signup-source="products_${product.key}_presale">${locale === "zh" ? "查看免費樣本" : locale === "ar" ? "شاهدوا العينة المجانية" : "View the free sample"}</a></article>`;
+    return `<article class="hub-quick-card"><h2>${pc.name}</h2><p>${detail}</p><a class="brand-btn" href="${sampleHubHref(locale, product)}" data-product-sample-preview="${product.key}" data-interest-stage="sample_preview" data-signup-source="products_${product.key}_sample_preview">${sampleCtaLabel(locale)}</a> <a class="hub-more" href="${productInfoHubHref(locale, product)}" data-product-info-link="${product.key}" data-interest-stage="presale_page_view" data-signup-source="products_${product.key}_presale">${packInfoLabel(locale)}</a></article>`;
   }).join("");
   const graph = { "@context": "https://schema.org", "@graph": [{ "@type": "WebPage", name: meta[0], url: `${ORIGIN}${path}`, inLanguage: l.lang }, { "@type": "ItemList", itemListElement: Object.values(PRODUCTS).map((p, i) => ({ "@type": "ListItem", position: i + 1, url: `${ORIGIN}${productRoute(locale, p)}`, name: COPY[locale].product[p.key].name })) }, { "@type": "FAQPage", mainEntity: c.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }] };
   return `${head({ locale, path, pathSuffix: "/products", title: `${meta[0]} | Fursay`, description: meta[1] }).replace("</head>", '<link rel="stylesheet" href="/css/inline-subscribe-20261101.css"><link rel="stylesheet" href="/css/products-first-fold-20261123.css"></head>')}<body class="brand-surface products-brand-page">${nav(locale, "products", "/products")}<main><section class="brand-hero"><div class="brand-shell brand-hero__grid"><div><p class="brand-kicker">${icon("story")}${c.kicker}</p><h1>${c.title}</h1><p class="brand-hero__lede">${c.lede}</p><a class="hub-more" href="#choose">${locale === "zh" ? "探索免費樣本" : locale === "ar" ? "اختاروا عالم القصة" : "Explore free samples"}</a>${locale === "ar" ? "" : locale === "zh" ? ` · <a href="/zh/episodes/koko-feelings">看 Koko 故事</a> · <a href="#inline-subscribe-title">訂閱免費故事包</a>` : ` · <a href="/episodes/koko-feelings">Watch a Koko story</a> · <a href="#inline-subscribe-title">Get the free story pack</a>`}</div><div class="brand-hero__art"><img src="/images/chars/koko.webp" alt="Fursay story characters" width="1380" height="752"></div></div><div class="brand-shell hub-quick-grid">${quickCards}</div></section><section class="brand-section brand-section--soft" id="choose"><div class="brand-shell">${trust(locale)}<div class="brand-section-head"><h2>${c.heading}</h2><p>${c.sub}</p></div><div class="product-choice-grid">${cards}</div></div></section><section class="brand-section"><div class="brand-shell"><div class="brand-section-head"><h2>${c.how}</h2></div><div class="brand-grid-3">${c.steps.map(([h, p], i) => `<article class="brand-info-card"><span class="brand-info-card__number">${i + 1}</span><h3>${h}</h3><p>${p}</p></article>`).join("")}</div></div></section><div class="brand-shell">${productBooklist(locale, "hub")}${inlineSubscribe(locale, "products_end")}</div><section class="brand-section brand-section--soft"><div class="brand-shell"><div class="brand-section-head"><h2>${icon("faq")} FAQ</h2></div>${faq(c.faq)}</div></section></main>${footer(locale)}${schema(graph)}<script src="/js/site-shared-20261120m-click-inline.js"></script></body></html>`;
