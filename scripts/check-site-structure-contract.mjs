@@ -332,7 +332,10 @@ async function validateLocalHtmlInventory(context, failures, data) {
     .map((file) => relative(context.root, file).split("\\").join("/"))
     .sort();
   data.htmlFiles = htmlFiles;
-  if (htmlFiles.length !== 113) failures.push(`html_file_count:${htmlFiles.length}`);
+  // 113 = 107 committed pages at e9ade7f + 6 generated artifact pages.
+  // 2026-11-27 added 9 handwritten guides (nour-and-zayd, do-you-write-tone-marks,
+  // nour-name-in-chinese × en/zh/ar) without updating this inventory: 116 + 6 = 122.
+  if (htmlFiles.length !== 122) failures.push(`html_file_count:${htmlFiles.length}`);
   for (const file of htmlFiles) {
     const html = await readLocalText(context.root, file);
     for (const href of [...stylesheetHrefs(html), ...scriptSrcs(html)]) {
