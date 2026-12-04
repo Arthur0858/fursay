@@ -9,7 +9,7 @@ test('tone marks guide answers the question and is registered in each locale', (
   assert.ok(GUIDES.some(g => g.slug === slug));
   assert.ok(GUIDE_SLUGS.includes(slug) && HANDWRITTEN_GUIDE_SLUGS.has(slug));
   const entries = editorialSitemapEntries((url) => url);
-  const answers = [/Yes: when writing Pinyin/, /要：如果寫拼音作為發音參考/, /نعم: عند كتابة Pinyin/];
+  const answers = [/Yes: when an adult writes Pinyin as a pronunciation note/, /要：若成人把拼音寫成發音備忘/, /نعم: عندما يكتب البالغ البينيين كملاحظة للنطق/];
   for (const [i, prefix] of ['', 'zh/', 'ar/'].entries()) {
     const path = `${prefix}guides/${slug}`;
     const html = readFileSync(`fursay-optimized-site/${path}.html`, 'utf8');
