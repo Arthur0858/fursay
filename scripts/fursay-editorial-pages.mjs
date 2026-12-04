@@ -229,13 +229,28 @@ function guidePage(locale, guide) {
   const nextSection = nextSteps ? `<section class="editorial-related" aria-label="${esc(nextSteps[0])}"><h2>${esc(nextSteps[0])}</h2><ul><li><a href="${route(locale, "/episodes/noor-greetings")}">${esc(nextSteps[1])}</a></li><li><a href="${route(locale, "/arabic")}">${esc(nextSteps[2])}</a></li><li><a href="${route(locale, "/guides/chinese-storytime-for-arabic-speaking-families")}">${esc(nextSteps[3])}</a></li><li><a href="#inline-subscribe-title">${esc(nextSteps[4])}</a></li></ul></section>` : "";
   return `${head(locale, suffix, title, description, "article").replace("</head>", '<link rel="stylesheet" href="/css/inline-subscribe-20261101.css"></head>')}<body class="brand-surface editorial-page">${nav(locale, suffix)}<main class="editorial-shell"><article><header class="editorial-hero"><p class="brand-kicker">${guide.world === "koko" ? "Koko · English story practice" : "Nour · Chinese story practice"}</p><h1>${esc(title)}</h1><p class="editorial-lede">${esc(description)}</p><div class="editorial-today"><h2>${esc(todayHeading)}</h2><p>${esc(depth.today[locale])}</p></div>${tonight}${guide.slug === "koko-feelings-at-bedtime" ? `<nav aria-label="${esc(locale === "zh" ? "下一步" : locale === "ar" ? "الخطوة التالية" : "Next steps")}"><a class="brand-btn" href="${story}">${esc(c.related)}</a> <a class="brand-btn brand-btn--secondary" href="#inline-subscribe-title">${esc(locale === "zh" ? "訂閱免費故事包" : locale === "ar" ? "اشتركوا لحزمة القصص المجانية" : "Get the free story pack")}</a> <a class="brand-btn brand-btn--secondary" href="${product}">${esc(c.sample)}</a></nav>` : ""}<p class="editorial-byline" data-guide-editorial-byline data-editorial-standard><strong>${esc(c.team)}</strong> · ${c.published}: <time datetime="${datePublished}">${datePublished}</time> · ${c.updated}: <time datetime="${dateModified}">${dateModified}</time></p><p class="editorial-boundary" data-editorial-standard>${esc(c.intro)}</p></header><nav class="editorial-toc" aria-label="${esc(c.contents)}"><strong>${esc(c.contents)}</strong><ol>${depth.headings[locale].map((item, i) => `<li><a href="#section-${i + 1}">${esc(item)}</a></li>`).join("")}</ol></nav><div class="editorial-body">${articleBody(locale, guide)}${guideTool(locale, guide.tool)}${productBooklist(locale, "guide", guide)}<section data-guide-sources><h2>${esc(sourceHeading)}</h2><p data-editorial-standard>${esc(c.sourceNote)}</p><ul class="source-list">${sources}</ul><p data-guide-revision><strong>${c.updated}:</strong> ${esc(guide.details[locale].revision)}</p><p data-editorial-standard><a href="${route(locale, "/editorial-method")}">${esc(l.method)}</a> · <a href="${route(locale, "/contact")}#corrections">${esc(c.correction)}</a></p></section>${inlineSubscribe(locale, "guide_end", guide.slug, guide.world === "noor" ? "noor" : "koko")}<section class="editorial-related" data-editorial-links><h2>${esc(relatedHeading)}</h2>${editorialLinks}</section>${nextSection}<aside class="editorial-next"><a class="brand-btn" href="${story}">${esc(c.related)}</a><a class="brand-btn brand-btn--secondary" href="${product}">${esc(c.sample)}</a></aside></div></article></main>${footer(locale)}<script type="application/ld+json">${JSON.stringify(schemas)}</script><script src="/js/site-shared-20261120m-click-inline.js"></script></body></html>`;
 }
-function infoLinks(locale, includeGuides = true) {
+
+function aboutSampleActions(locale) {
+  const src = locale === "en" ? "about" : `${locale}_about`;
+  const koko = `${route(locale, "/product-samples/koko-printable")}?utm_source=${src}&utm_medium=site&utm_campaign=koko_story_funnel&utm_content=sprint-1204-about-sample`;
+  const noor = `${route(locale, "/product-samples/noor-worksheet")}?utm_source=${src}&utm_medium=site&utm_campaign=noor_story_funnel&utm_content=sprint-1204-about-sample`;
+  const labels = {
+    en: ["Preview the Koko sample", "Preview the Nour sample"],
+    zh: ["預覽 Koko 免費樣本", "預覽努爾免費樣本"],
+    ar: ["معاينة عينة Koko", "معاينة عينة نور"],
+  }[locale];
+  return `<p class="editorial-actions"><a class="brand-btn" href="${koko}" data-product-sample-preview="koko">${labels[0]}</a> <a class="brand-btn" href="${noor}" data-product-sample-preview="noor">${labels[1]}</a></p>`;
+}
+
+function infoLinks(locale, includeGuides = true, source = "editorial") {
   const labels = {
     en: ["Explore story products", "Browse parent guides"],
     zh: ["探索故事產品", "瀏覽家長指南"],
     ar: ["استكشفوا منتجات القصص", "تصفحوا أدلة الوالدين"],
   }[locale];
-  return `<aside class="editorial-next"><a class="brand-btn brand-btn--secondary" href="${route(locale, "/products")}">${labels[0]}</a>${includeGuides ? `<a class="brand-btn brand-btn--secondary" href="${route(locale, "/guides")}">${labels[1]}</a>` : ""}</aside>`;
+  const utmSource = locale === "en" ? source : `${locale}_${source}`;
+  const productsHref = `${route(locale, "/products")}?utm_source=${utmSource}&utm_medium=site&utm_campaign=product_interest_validation&utm_content=${source}_product_info`;
+  return `<aside class="editorial-next"><a class="brand-btn brand-btn--secondary" href="${productsHref}" data-product-info-link="all" data-interest-stage="info_page" data-signup-source="${source}_product_info">${labels[0]}</a>${includeGuides ? `<a class="brand-btn brand-btn--secondary" href="${route(locale, "/guides")}">${labels[1]}</a>` : ""}</aside>`;
 }
 function guidesHub(locale) {
   const l = LOCALES[locale];
@@ -279,7 +294,7 @@ function trustPage(locale, kind) {
   const metaTitle = kind === "about" ? { en: "Bilingual Story Packs and Guides for Parents", zh: "給家長的雙語故事包與指南", ar: "حزم قصص ثنائية اللغة وأدلة للوالدين" }[locale] : title;
   if (kind === "about") schema["@graph"][0].name = metaTitle;
   const pageHead = head(locale, suffix, metaTitle, description);
-  return `${hasSignup ? pageHead.replace("</head>", '<link rel="stylesheet" href="/css/inline-subscribe-20261101.css"></head>') : pageHead}<body class="brand-surface editorial-page policy-brand-page">${nav(locale, suffix)}<main class="editorial-shell"><article class="policy-card editorial-trust"><header><p class="brand-kicker">Fursay trust & accountability</p><h1>${esc(title)}</h1><p class="editorial-lede">${esc(kind === "editorial-method" ? rawDescription : description)}</p><p class="editorial-byline"><strong>Fursay Family Learning Editorial Team</strong> · ${COPY[locale].updated}: <time datetime="${dateModified}">${dateModified}</time></p></header>${renderedSections}</article>${hasSignup ? `${infoLinks(locale)}${inlineSubscribe(locale, `${kind}_end`)}` : ""}</main>${footer(locale)}<script type="application/ld+json">${JSON.stringify(schema)}</script><script src="${hasSignup ? "/js/site-shared-20261120m-click-inline.js" : SHARED_JS}"></script></body></html>`;
+  return `${hasSignup ? pageHead.replace("</head>", '<link rel="stylesheet" href="/css/inline-subscribe-20261101.css"></head>') : pageHead}<body class="brand-surface editorial-page policy-brand-page">${nav(locale, suffix)}<main class="editorial-shell"><article class="policy-card editorial-trust"><header><p class="brand-kicker">Fursay trust & accountability</p><h1>${esc(title)}</h1><p class="editorial-lede">${esc(kind === "editorial-method" ? rawDescription : description)}</p>${kind === "about" ? aboutSampleActions(locale) : ""}<p class="editorial-byline"><strong>Fursay Family Learning Editorial Team</strong> · ${COPY[locale].updated}: <time datetime="${dateModified}">${dateModified}</time></p></header>${renderedSections}</article>${hasSignup ? `${infoLinks(locale, true, kind)}${inlineSubscribe(locale, `${kind}_end`)}` : ""}</main>${footer(locale)}<script type="application/ld+json">${JSON.stringify(schema)}</script><script src="${hasSignup ? "/js/site-shared-20261120m-click-inline.js" : SHARED_JS}"></script></body></html>`;
 }
 // These long-form pages are maintained by hand and must never be rewritten.
 export const HANDWRITTEN_GUIDE_SLUGS = new Set([
