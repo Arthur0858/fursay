@@ -1,0 +1,91 @@
+.card-depth {
+  display: none;
+}
+
+@media (min-width: 981px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* Keep clipping but avoid making the section a scroll container so the view timeline follows page scroll. !important overrides the existing body.picture-world section:not(.hero) overflow:hidden !important rule. */
+    body.picture-world section.channels { overflow: clip !important; display: flow-root; }
+
+    .channel-card.card-koko,
+    .channel-card.card-arabic {
+      view-timeline: --card-depth block;
+    }
+
+    .channel-card .card-header {
+      isolation: isolate;
+    }
+
+    .channel-card .card-depth {
+      display: block;
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .channel-card .card-depth-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: .7;
+      z-index: -2;
+      transform: scale(1.08);
+      animation: bg-drift linear both;
+      animation-timeline: --card-depth;
+      animation-range: cover 0% cover 100%;
+    }
+
+    .channel-card .card-depth-mid {
+      position: absolute;
+      left: 26%;
+      bottom: -6px;
+      width: 260px;
+      height: auto;
+      z-index: -1;
+      animation: mid-drift linear both;
+      animation-timeline: --card-depth;
+      animation-range: cover 0% cover 100%;
+    }
+
+    .channel-card .card-depth-fg {
+      position: absolute;
+      left: -12px;
+      bottom: -14px;
+      width: 84px;
+      height: auto;
+      z-index: -1;
+      animation: fg-drift linear both;
+      animation-timeline: --card-depth;
+      animation-range: cover 0% cover 100%;
+    }
+
+    @keyframes bg-drift {
+      from {
+        transform: translateY(-6px) scale(1.08);
+      }
+      to {
+        transform: translateY(6px) scale(1.08);
+      }
+    }
+
+    @keyframes mid-drift {
+      from {
+        transform: translateY(4px);
+      }
+      to {
+        transform: translateY(-4px);
+      }
+    }
+
+    @keyframes fg-drift {
+      from {
+        transform: translateY(10px);
+      }
+      to {
+        transform: translateY(-10px);
+      }
+    }
+  }
+}
