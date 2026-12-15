@@ -235,7 +235,7 @@ function checkEpisode(episode, html) {
     const rel = attr(link, "rel").split(/\s+/).filter(Boolean);
     if (episode.lang === "zh-TW") {
       if (!href.includes("https://www.books.com.tw/exep/assp.php/arthur0858/") || !href.includes("utm_source=arthur0858")) failures.push(`${episode.path}:bad_books_affiliate_link:${href || "none"}`);
-    } else if (!href.includes("https://www.amazon.com/dp/") || !href.includes("tag=parenttechche-20")) {
+    } else if (!href.includes("https://www.amazon.com/dp/") || !href.includes("tag=xiaobuzaowu-20")) {
       failures.push(`${episode.path}:bad_amazon_affiliate_link:${href || "none"}`);
     }
     if (!rel.includes("noopener") || !rel.includes("sponsored")) failures.push(`${episode.path}:bad_affiliate_rel:${href || "none"}`);

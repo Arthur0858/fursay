@@ -1547,7 +1547,7 @@ async function checkDiscoveryFiles(baseUrl) {
   if (release.deployment?.autoDeployWorkflow !== ".github/workflows/deploy-worker.yml") failures.push("release_bad_auto_deploy_workflow");
   if (release.liveExpectations?.funnelChecks !== 41) failures.push(`release_funnel_expectation:${release.liveExpectations?.funnelChecks || "none"}`);
   if (release.liveExpectations?.amazonAffiliateLinks !== 24) failures.push(`release_amazon_affiliate_link_expectation:${release.liveExpectations?.amazonAffiliateLinks || "none"}`);
-  if (release.liveExpectations?.amazonAffiliateTag !== "parenttechche-20") failures.push(`release_amazon_affiliate_tag:${release.liveExpectations?.amazonAffiliateTag || "none"}`);
+  if (release.liveExpectations?.amazonAffiliateTag !== "xiaobuzaowu-20") failures.push(`release_amazon_affiliate_tag:${release.liveExpectations?.amazonAffiliateTag || "none"}`);
   if (release.liveExpectations?.booksAffiliateLinks !== 11) failures.push(`release_books_affiliate_link_expectation:${release.liveExpectations?.booksAffiliateLinks || "none"}`);
   if (release.liveExpectations?.booksAffiliateId !== "arthur0858") failures.push(`release_books_affiliate_id:${release.liveExpectations?.booksAffiliateId || "none"}`);
   if (release.liveExpectations?.amazonAffiliateLinks !== 24) failures.push(`release_amazon_affiliate_links:${release.liveExpectations?.amazonAffiliateLinks || "none"}`);

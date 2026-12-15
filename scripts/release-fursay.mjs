@@ -618,7 +618,7 @@ function writeReleaseManifest({ localArtifactsOnly = false } = {}) {
       pages: 9,
       funnelChecks: 41,
       amazonAffiliateLinks: 24,
-      amazonAffiliateTag: "parenttechche-20",
+      amazonAffiliateTag: "xiaobuzaowu-20",
       booksAffiliateLinks: 11,
       booksAffiliateId: "arthur0858",
       eventTrackingPages: 18,

@@ -315,7 +315,7 @@ async function main() {
     "Books.com.tw affiliate ID: arthur0858",
     `Current expected Books.com.tw affiliate links: ${expectations.booksAffiliateLinks}`,
     "English and Arabic pages use Amazon affiliate links only",
-    "Amazon Associates Store ID: parenttechche-20",
+    "Amazon Associates Store ID: xiaobuzaowu-20",
     `Current expected Amazon affiliate links: ${expectations.amazonAffiliateLinks}`,
     `Affiliate click tracking is expected on all ${expectations.affiliateEventTrackingPages} public story and episode pages.`,
   ];

@@ -19,9 +19,9 @@ const books = {
 };
 
 const copy = {
-  en: ['Books to continue the theme', 'These books extend the story theme and are not needed to finish the activity. Retailers control availability and editions; families can use the free sample without buying a book.', 'Some links may earn a small commission to support our free content.'],
-  zh: ['延伸閱讀', '這些書延伸故事主題，完成活動不需要購書。書籍版本與供應情況由零售商決定；家庭不購書也能使用免費樣本。', '部分連結可能帶來少量聯盟佣金，支持我們的免費內容。'],
-  ar: ['كتب لمتابعة الفكرة', 'توسع هذه الكتب موضوع القصة وليست مطلوبة لإكمال النشاط. يتحكم البائعون في توفر الكتب وطبعاتها، ويمكن للعائلة استخدام العينة المجانية دون شراء.', 'قد نحصل على عمولة صغيرة من بعض الروابط لدعم المحتوى المجاني.'],
+  en: ['Books to continue the theme', 'These books extend the story theme and are not needed to finish the activity. Retailers control availability and editions; families can use the free sample without buying a book.', 'As an Amazon Associate I earn from qualifying purchases. Some links may earn a small commission to support our free content.'],
+  zh: ['延伸閱讀', '這些書延伸故事主題，完成活動不需要購書。書籍版本與供應情況由零售商決定；家庭不購書也能使用免費樣本。', '身為 Amazon 聯盟會員，我會從符合資格的購買中賺取收益。部分連結可能帶來少量聯盟佣金，支持我們的免費內容。'],
+  ar: ['كتب لمتابعة الفكرة', 'توسع هذه الكتب موضوع القصة وليست مطلوبة لإكمال النشاط. يتحكم البائعون في توفر الكتب وطبعاتها، ويمكن للعائلة استخدام العينة المجانية دون شراء.', 'As an Amazon Associate I earn from qualifying purchases. قد نحصل على عمولة صغيرة من بعض الروابط لدعم المحتوى المجاني.'],
 };
 
 export function productBooklist(locale, context, guide = null) {
