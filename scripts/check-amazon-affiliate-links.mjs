@@ -3,7 +3,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 
 const DEFAULT_OUT = "/tmp/fursay-amazon-affiliate-links";
-const AMAZON_TAG = "parenttechche-20";
+const AMAZON_TAG = "xiaobuzaowu-20";
 const BOOKS_AFFILIATE_ID = "arthur0858";
 const PAGES = [
   { path: "/", market: "amazon" },
