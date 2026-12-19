@@ -137,6 +137,60 @@ body.world-home .home-explore :is(a, button):focus-visible {
   outline-offset: 3px;
 }
 
+/* Unified 3-tier button hierarchy & micro-feedback on home */
+body.world-home .btn {
+  transition: transform 140ms ease, box-shadow 140ms ease, background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+body.world-home .btn:focus-visible {
+  outline: 3px solid var(--green-dark, #1F7D46);
+  outline-offset: 3px;
+}
+
+body.world-home .btn:active {
+  transform: translateY(1px);
+}
+
+body.world-home .btn-primary:hover {
+  background: var(--green-dark, #1F7D46);
+  background: color-mix(in srgb, var(--green, #2E9D5F), black 14%);
+}
+
+body.world-home .btn-secondary,
+body.world-home .btn-outline,
+body.world-home .btn-newsletter {
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--text, #2D2D2D);
+  border: 2px solid rgba(46, 157, 95, 0.34);
+  box-shadow: none;
+}
+
+body.world-home .btn-secondary:hover,
+body.world-home .btn-outline:hover,
+body.world-home .btn-newsletter:hover {
+  background: rgba(46, 157, 95, 0.08);
+  border-color: var(--green, #2E9D5F);
+  color: var(--green-dark, #1F7D46);
+}
+
+body.world-home .btn-link {
+  background: transparent;
+  color: var(--green-dark, #1F7D46);
+  border: none;
+  box-shadow: none;
+  padding-inline: 14px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 2px;
+}
+
+body.world-home .btn-link:hover {
+  background: transparent;
+  color: var(--green, #2E9D5F);
+  box-shadow: none;
+  transform: none;
+}
+
 /* Keep sharing available without letting seven utility actions become a new funnel. */
 body.world-home .share-strip {
   padding-block: 28px !important;
@@ -190,6 +244,13 @@ body.world-home .share-fallback {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  body.world-home .btn,
+  body.world-home .btn:hover,
+  body.world-home .btn:active {
+    transition: none !important;
+    transform: none !important;
+  }
+
   body.world-home .home-explore *,
   body.world-home .home-focus-trust * {
     scroll-behavior: auto !important;
