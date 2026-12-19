@@ -31,7 +31,7 @@ body {
 /* ── Navigation ── */
 nav {
   position: fixed;
-  top: 0; left: 0; right: 0;
+  top: 0; inset-inline: 0;
   z-index: 100;
   background: rgba(255,251,244,0.92);
   backdrop-filter: blur(14px);
@@ -115,7 +115,7 @@ nav {
 .hero h1 em::after {
   content: '';
   position: absolute;
-  left: 0; right: 0; bottom: 0.05em;
+  inset-inline: 0; bottom: 0.05em;
   height: 0.18em;
   background: var(--yellow);
   opacity: 0.55;
@@ -136,8 +136,7 @@ nav {
   border-radius: 50px;
   border: 1px solid rgba(107,66,38,0.08);
   max-width: 640px;
-  margin-left: auto;
-  margin-right: auto;
+  margin-inline: auto;
 }
 
 .proof-num {
@@ -162,7 +161,7 @@ section { padding: 80px 5%; position: relative; }
 .section-title .hl::after {
   content: '';
   position: absolute;
-  left: 0; right: 0; bottom: 2px;
+  inset-inline: 0; bottom: 2px;
   height: 10px;
   background: var(--yellow);
   opacity: 0.5;
@@ -275,11 +274,11 @@ section { padding: 80px 5%; position: relative; }
   box-shadow: 0 24px 64px rgba(0,0,0,0.18);
   position: relative;
   animation: modalSlideUp 0.3s ease;
-  direction: rtl; text-align: right;
+  direction: rtl; text-align: start;
 }
 
 .modal-close {
-  position: absolute; top: 16px; left: 18px; right: auto;
+  position: absolute; top: 16px; inset-inline-end: 18px; inset-inline-start: auto;
   background: none; border: none; font-size: 1.5rem;
   cursor: pointer; color: #aaa; line-height: 1;
   width: 36px; height: 36px; border-radius: 50%;
@@ -295,14 +294,14 @@ section { padding: 80px 5%; position: relative; }
   outline: none; transition: border-color 0.2s, box-shadow 0.2s;
   background: white; color: #333; appearance: none;
   -webkit-appearance: none;
-  direction: rtl; text-align: right;
+  direction: rtl; text-align: start;
 }
 .modal-field input[type="email"] { direction: ltr; text-align: left; }
 .modal-field select {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23999' stroke-width='2' fill='none'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: left 14px center;
-  padding-left: 36px; padding-right: 16px;
+  padding-inline-end: 36px; padding-inline-start: 16px;
 }
 .modal-field input:focus,
 .modal-field select:focus {
@@ -370,7 +369,7 @@ footer {
   .nav-links.open {
     display: flex;
     position: absolute;
-    top: 64px; left: 0; right: 0;
+    top: 64px; inset-inline: 0;
     flex-direction: column;
     background: rgba(255,251,244,0.98);
     padding: 20px; gap: 18px;
@@ -464,7 +463,7 @@ footer {
 /* ── Booklist ── */
 .booklist-sec { background: linear-gradient(135deg, #FFF8EE 0%, #F0FAF4 100%); }
 .book-card { background: white; border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow-sm); transition: transform 0.3s, box-shadow 0.3s; display: flex; gap: 18px; align-items: flex-start; border-bottom: 4px solid transparent; direction: rtl; }
-.book-info { flex: 1; text-align: right; }
+.book-info { flex: 1; text-align: start; }
 .book-title { font-family: 'Baloo 2', 'Cairo', cursive; font-size: 1rem; font-weight: 800; color: var(--brown); margin-bottom: 6px; line-height: 1.3; }
 .book-desc { color: #666; font-size: 0.85rem; line-height: 1.7; margin-bottom: 12px; }
 .book-link:hover { color: var(--green-dark); transform: translateX(-3px); }
@@ -517,3 +516,21 @@ footer {
 
 /* Shared picture-book base styles live in /css/picture-book-base-20260613-base1.css. */
 /* Shared picture-world styles live in /css/picture-world-shared-20260613-traffic12.css. */
+
+/* ── RTL typography & directional symmetry ── */
+html[lang="ar"] body,
+[dir="rtl"] p {
+  line-height: 1.8;
+}
+
+[dir="rtl"] .rtl-flip,
+[dir="rtl"] .arrow-icon,
+[dir="rtl"] .btn-arrow {
+  display: inline-block;
+  transform: scaleX(-1);
+}
+
+[dir="rtl"] .nav-link::after,
+[dir="rtl"] .nav-links a:not(.nav-cta)::after {
+  transform-origin: right;
+}
