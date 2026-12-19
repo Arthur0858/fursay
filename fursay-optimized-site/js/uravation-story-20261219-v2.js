@@ -30,6 +30,7 @@
     );
     if (!acts.length) return;
 
+    var hudEl = document.querySelector(".fs-story-hud");
     var counterEl = document.getElementById("fs-hud-counter");
     var titleEl = document.getElementById("fs-hud-title");
     var nextBtn = document.getElementById("fs-hud-next");
@@ -275,6 +276,50 @@
       reducedMotionQuery.addEventListener("change", function () {
         if (isReducedMotion()) stopAutoPlay();
       });
+    }
+
+    // Mobile (<=640px): temporarily collapse bottom HUD while scrolling
+    var mobileHudQuery = window.matchMedia
+      ? window.matchMedia("(max-width: 640px)")
+      : null;
+
+    if (hudEl && mobileHudQuery) {
+      var hudScrollTimer = null;
+
+      function clearHudScrollState() {
+        if (hudScrollTimer) {
+          window.clearTimeout(hudScrollTimer);
+          hudScrollTimer = null;
+        }
+        hudEl.classList.remove("is-scrolling");
+      }
+
+      window.addEventListener(
+        "scroll",
+        function () {
+          if (!mobileHudQuery.matches) {
+            clearHudScrollState();
+            return;
+          }
+          hudEl.classList.add("is-scrolling");
+          if (hudScrollTimer) {
+            window.clearTimeout(hudScrollTimer);
+          }
+          hudScrollTimer = window.setTimeout(function () {
+            hudScrollTimer = null;
+            hudEl.classList.remove("is-scrolling");
+          }, 220);
+        },
+        { passive: true }
+      );
+
+      if (typeof mobileHudQuery.addEventListener === "function") {
+        mobileHudQuery.addEventListener("change", function () {
+          if (!mobileHudQuery.matches) {
+            clearHudScrollState();
+          }
+        });
+      }
     }
   }
 
