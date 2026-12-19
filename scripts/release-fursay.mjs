@@ -644,7 +644,7 @@ function writeReleaseManifest({ localArtifactsOnly = false } = {}) {
       productFamilyGuidePages: 6,
       policyPages: 18,
       editorialGuidePages: 42,
-      sitemapUrls: 90,
+      sitemapUrls: 93,
       ownedProductSpecs: 2,
       productValidationPlans: 2,
       productSamplePreviewPages: 2,
