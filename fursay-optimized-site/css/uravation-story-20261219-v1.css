@@ -1,0 +1,587 @@
+/* ==========================================================================
+   Fursay Uravation-Style Scroll Story Design System (2026-12-19 v1)
+   Pure CSS progressive enhancement — zero external dependencies.
+   ========================================================================== */
+
+:root {
+  --fs-paper: #faf6ef;
+  --fs-paper-soft: #f2ece0;
+  --fs-ink: #122d25;
+  --fs-ink-muted: #35564b;
+  --fs-forest: #1c5a46;
+  --fs-sage: #dff0e6;
+  --fs-amber: #d98c36;
+  --fs-gold-soft: #fff6e5;
+  --fs-glass: rgba(250, 246, 239, 0.86);
+  --fs-glass-border: rgba(28, 90, 70, 0.14);
+}
+
+/* Prevent horizontal overflow without breaking sticky/fixed positioning */
+html,
+body {
+  overflow-x: clip;
+}
+
+/* ==========================================================================
+   PART A: Homepage Cinematic Story Stage (body.fs-story-home)
+   ========================================================================== */
+
+body.fs-story-home {
+  background-color: var(--fs-paper) !important;
+  color: var(--fs-ink) !important;
+}
+
+body.fs-story-home::before {
+  display: none !important;
+  content: none !important;
+}
+
+/* Fixed 6-Plate Atmospheric Backdrop */
+body.fs-story-home #fs-stage-backdrop {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+  pointer-events: none;
+  overflow: hidden;
+  background-color: var(--fs-paper);
+}
+
+body.fs-story-home .fs-stage-plate {
+  position: absolute;
+  inset: -4%;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0;
+  transform: scale(1.07);
+  transition:
+    opacity 720ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+body.fs-story-home .fs-stage-plate.is-active {
+  opacity: 1;
+  transform: scale(1.02) translate3d(0, var(--fs-parallax-y, 0px), 0);
+}
+
+/* Distinct storybook plate scenes & color grades */
+body.fs-story-home .fs-stage-plate[data-plate="1"] {
+  background-image: url("/images/scenes/story-world-home.webp");
+}
+
+body.fs-story-home .fs-stage-plate[data-plate="2"] {
+  background-image: url("/images/scenes/story-world-forest.webp");
+}
+
+body.fs-story-home .fs-stage-plate[data-plate="3"] {
+  background-image: url("/images/scenes/story-world-desert.webp");
+}
+
+body.fs-story-home .fs-stage-plate[data-plate="4"] {
+  background-image: url("/images/scenes/story-world-home.webp");
+}
+
+body.fs-story-home .fs-stage-plate[data-plate="5"] {
+  background-image: url("/images/scenes/story-world-forest.webp");
+}
+
+body.fs-story-home .fs-stage-plate[data-plate="6"] {
+  background-image: url("/images/scenes/story-world-desert.webp");
+}
+
+body.fs-story-home .fs-stage-grade {
+  position: absolute;
+  inset: 0;
+}
+
+body.fs-story-home .fs-stage-plate[data-plate="1"] .fs-stage-grade {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255, 246, 229, 0.62), transparent 55%),
+    linear-gradient(180deg, rgba(250, 246, 239, 0.62) 0%, rgba(242, 236, 224, 0.72) 100%);
+}
+
+body.fs-story-home .fs-stage-plate[data-plate="2"] .fs-stage-grade {
+  background:
+    radial-gradient(circle at 78% 22%, rgba(223, 240, 230, 0.56), transparent 52%),
+    linear-gradient(180deg, rgba(28, 90, 70, 0.24) 0%, rgba(250, 246, 239, 0.78) 100%);
+}
+
+body.fs-story-home .fs-stage-plate[data-plate="3"] .fs-stage-grade {
+  background:
+    radial-gradient(circle at 18% 72%, rgba(217, 140, 54, 0.28), transparent 56%),
+    linear-gradient(180deg, rgba(255, 246, 229, 0.66) 0%, rgba(242, 236, 224, 0.78) 100%);
+}
+
+body.fs-story-home .fs-stage-plate[data-plate="4"] .fs-stage-grade {
+  background:
+    radial-gradient(circle at 82% 28%, rgba(255, 246, 229, 0.68), transparent 58%),
+    linear-gradient(180deg, rgba(250, 246, 239, 0.72) 0%, rgba(223, 240, 230, 0.64) 100%);
+}
+
+body.fs-story-home .fs-stage-plate[data-plate="5"] .fs-stage-grade {
+  background:
+    radial-gradient(circle at 25% 25%, rgba(28, 90, 70, 0.22), transparent 56%),
+    linear-gradient(180deg, rgba(242, 236, 224, 0.72) 0%, rgba(223, 240, 230, 0.74) 100%);
+}
+
+body.fs-story-home .fs-stage-plate[data-plate="6"] .fs-stage-grade {
+  background:
+    radial-gradient(circle at 50% 18%, rgba(217, 140, 54, 0.30), transparent 58%),
+    linear-gradient(180deg, rgba(18, 45, 37, 0.22) 0%, rgba(250, 246, 239, 0.80) 100%);
+}
+
+/* Soft frosted veil so foreground cards and text stay WCAG AA+ at all scroll positions */
+body.fs-story-home .fs-stage-veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(250, 246, 239, 0.38) 0%,
+    rgba(250, 246, 239, 0.24) 50%,
+    rgba(250, 246, 239, 0.44) 100%
+  );
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+
+/* Keep foreground chrome & document flow above the fixed backdrop */
+body.fs-story-home nav {
+  z-index: 1000;
+}
+
+body.fs-story-home main,
+body.fs-story-home footer {
+  position: relative;
+  z-index: 2;
+}
+
+body.fs-story-home main {
+  overflow-x: clip;
+}
+
+/* Story Acts (6 cinematic chapters in normal document flow) */
+body.fs-story-home .fs-stage-act {
+  position: relative;
+  min-height: clamp(620px, 88svh, 920px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(56px, 8vh, 96px) clamp(16px, 4vw, 40px) !important;
+  margin-inline: 0 !important;
+  width: 100% !important;
+  max-width: none !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  scroll-margin-top: 84px;
+}
+
+body.fs-story-home .fs-stage-act[data-story-act="1"] {
+  padding-top: clamp(92px, 12vh, 132px) !important;
+}
+
+body.fs-story-home .fs-act-shell {
+  width: min(1120px, 100%);
+  margin-inline: auto;
+  position: relative;
+  z-index: 2;
+}
+
+/* Refined Glassmorphic Storybook Narrative Card */
+body.fs-story-home .fs-act-card {
+  background: var(--fs-glass);
+  backdrop-filter: blur(14px) saturate(1.1);
+  -webkit-backdrop-filter: blur(14px) saturate(1.1);
+  border: 1px solid var(--fs-glass-border);
+  border-radius: 32px;
+  padding: clamp(24px, 4vw, 48px);
+  box-shadow: 0 22px 54px rgba(18, 45, 37, 0.12);
+  color: var(--fs-ink);
+  transition: border-color 320ms ease, box-shadow 320ms ease;
+}
+
+body.fs-story-home .fs-stage-act.is-active .fs-act-card {
+  border-color: rgba(28, 90, 70, 0.24);
+  box-shadow: 0 26px 64px rgba(18, 45, 37, 0.15);
+}
+
+/* Chapter Kicker Badge */
+body.fs-story-home .fs-act-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--fs-sage);
+  border: 1px solid rgba(28, 90, 70, 0.18);
+  color: var(--fs-forest);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Hero Act Adjustments */
+body.fs-story-home .hero.fs-stage-act {
+  min-height: clamp(640px, 90svh, 920px);
+  margin-top: 0 !important;
+}
+
+body.fs-story-home .hero.fs-stage-act .hero-bg-circles {
+  opacity: 0.35;
+}
+
+body.fs-story-home .hero.fs-stage-act .hero-content {
+  width: min(860px, 100%);
+  margin-inline: auto;
+  background: var(--fs-glass);
+  backdrop-filter: blur(14px) saturate(1.1);
+  -webkit-backdrop-filter: blur(14px) saturate(1.1);
+  border: 1px solid var(--fs-glass-border);
+  border-radius: 32px;
+  padding: clamp(26px, 4vw, 46px);
+  box-shadow: 0 24px 60px rgba(18, 45, 37, 0.14);
+}
+
+body.fs-story-home .hero.fs-stage-act h1 {
+  color: var(--fs-ink) !important;
+}
+
+body.fs-story-home .hero.fs-stage-act p {
+  color: var(--fs-ink-muted) !important;
+}
+
+body.fs-story-home .fs-scroll-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--fs-forest);
+  text-decoration: none;
+  opacity: 0.9;
+}
+
+body.fs-story-home .fs-scroll-hint:hover {
+  opacity: 1;
+  text-decoration: underline;
+}
+
+/* Ensure inner section typography stays high-contrast on glass cards */
+body.fs-story-home .fs-act-card .section-title,
+body.fs-story-home .fs-act-card h2,
+body.fs-story-home .fs-act-card h3 {
+  color: var(--fs-ink);
+}
+
+body.fs-story-home .fs-act-card .section-sub,
+body.fs-story-home .fs-act-card p {
+  color: var(--fs-ink-muted);
+}
+
+body.fs-story-home .fs-act-card .story-pick-inner {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+body.fs-story-home .fs-act-card .parents {
+  background: transparent !important;
+  padding: 32px 0 0 !important;
+  margin-top: 32px;
+  border-top: 1px solid var(--fs-glass-border);
+}
+
+body.fs-story-home .fs-act-card .home-explore-grid {
+  margin-top: 24px;
+}
+
+body.fs-story-home .fs-act-card .inline-subscribe {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--fs-glass-border);
+  border-radius: 24px;
+  box-shadow: 0 12px 32px rgba(18, 45, 37, 0.08);
+}
+
+body.fs-story-home .fs-book-picks {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+body.fs-story-home .fs-book-disclosure {
+  margin-top: 14px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: var(--fs-gold-soft);
+  border: 1px solid rgba(217, 140, 54, 0.25);
+  color: var(--fs-ink-muted);
+  font-size: 0.92rem;
+}
+
+/* Subtle bounded parallax on story elements (+/-18px max) */
+.fs-parallax-layer {
+  transform: translate3d(0, var(--fs-shift, 0px), 0);
+  will-change: transform;
+}
+
+/* Footer clearance so HUD never overlaps footer links */
+body.fs-story-home footer {
+  background: rgba(250, 246, 239, 0.94) !important;
+  border-top: 1px solid var(--fs-glass-border);
+  padding-bottom: 96px !important;
+}
+
+/* ==========================================================================
+   Floating Story HUD Dock (.fs-story-hud)
+   ========================================================================== */
+
+.fs-story-hud {
+  position: fixed !important;
+  left: 50%;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 40 !important;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: calc(100vw - 24px);
+  padding: 8px 14px;
+  background: rgba(18, 45, 37, 0.88);
+  color: #faf6ef;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  box-shadow: 0 14px 36px rgba(12, 30, 24, 0.28);
+  font-size: 0.85rem;
+  line-height: 1;
+}
+
+.fs-hud-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.fs-hud-counter {
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #f0b35e;
+}
+
+.fs-hud-title {
+  font-weight: 700;
+  color: #faf6ef;
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fs-hud-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.fs-hud-dot {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 36px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.fs-hud-dot::before {
+  content: "";
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(250, 246, 239, 0.42);
+  transition: width 260ms cubic-bezier(0.22, 1, 0.36, 1), background-color 260ms ease;
+}
+
+.fs-hud-dot:hover::before {
+  background: rgba(250, 246, 239, 0.78);
+}
+
+.fs-hud-dot.is-active {
+  min-width: 30px;
+}
+
+.fs-hud-dot.is-active::before {
+  width: 24px;
+  background: #f0b35e;
+}
+
+.fs-hud-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.fs-hud-next,
+.fs-hud-play {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.10);
+  color: #faf6ef;
+  font: inherit;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 200ms ease, border-color 200ms ease, transform 200ms ease;
+}
+
+.fs-hud-next:hover,
+.fs-hud-play:hover {
+  background: rgba(255, 255, 255, 0.20);
+  border-color: rgba(255, 255, 255, 0.38);
+}
+
+.fs-hud-play[aria-pressed="true"] {
+  background: #d98c36;
+  border-color: #f0b35e;
+  color: #122d25;
+}
+
+.fs-story-hud :is(button, a):focus-visible {
+  outline: 2px solid #f0b35e;
+  outline-offset: 2px;
+}
+
+/* Mobile Responsive Adjustments (< 640px) */
+@media (max-width: 640px) {
+  body.fs-story-home .fs-stage-act {
+    min-height: auto;
+    padding: 40px 12px !important;
+  }
+
+  body.fs-story-home .fs-stage-act[data-story-act="1"] {
+    padding-top: 88px !important;
+  }
+
+  body.fs-story-home .fs-act-card,
+  body.fs-story-home .hero.fs-stage-act .hero-content {
+    border-radius: 24px;
+    padding: 20px 16px;
+  }
+
+  .fs-story-hud {
+    max-width: calc(100vw - 20px);
+    padding: 6px 10px;
+    gap: 6px;
+    font-size: 0.78rem;
+  }
+
+  .fs-hud-title {
+    display: none;
+  }
+
+  .fs-hud-dots {
+    gap: 0;
+  }
+
+  .fs-hud-dot {
+    min-width: 20px;
+    min-height: 36px;
+  }
+
+  .fs-hud-dot.is-active {
+    min-width: 26px;
+  }
+
+  .fs-hud-dot.is-active::before {
+    width: 18px;
+  }
+
+  .fs-hud-next,
+  .fs-hud-play {
+    min-height: 36px;
+    padding: 0 9px;
+    font-size: 0.76rem;
+  }
+}
+
+/* ==========================================================================
+   PART B: Inner Pages Unified Editorial Visual Language
+   ========================================================================== */
+
+body:not(.fs-story-home) {
+  background-color: var(--fs-paper);
+  color: var(--fs-ink);
+}
+
+body:not(.fs-story-home) :is(.guide-card, .brand-section, .booklist-sec, .editorial-today, .editorial-toc, .story-pick, .inline-subscribe) {
+  border-radius: 24px;
+  border: 1px solid var(--fs-glass-border);
+  box-shadow: 0 14px 34px rgba(18, 45, 37, 0.08);
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 260ms ease, border-color 260ms ease;
+}
+
+body:not(.fs-story-home) :is(.guide-card, .brand-section, .booklist-sec, .story-pick):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 42px rgba(18, 45, 37, 0.12);
+  border-color: rgba(28, 90, 70, 0.22);
+}
+
+/* Progressive-Enhancement Scroll Reveal
+   Without JS (html:not(.fs-js-ready)), everything remains opacity: 1 and transform: none. */
+html.fs-js-ready .fs-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 540ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 540ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.fs-js-ready .fs-reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ==========================================================================
+   PART C: Reduced Motion Support (WCAG / prefers-reduced-motion)
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .fs-stage-plate,
+  .fs-parallax-layer,
+  .fs-reveal,
+  .fs-hud-dot,
+  .fs-hud-dot::before,
+  body:not(.fs-story-home) :is(.guide-card, .brand-section, .booklist-sec, .editorial-today, .editorial-toc, .story-pick, .inline-subscribe) {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .fs-reveal,
+  html.fs-js-ready .fs-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  body.fs-story-home .fs-stage-plate.is-active {
+    transform: none !important;
+  }
+}

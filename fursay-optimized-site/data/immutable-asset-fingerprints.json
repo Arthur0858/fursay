@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09",
+  "generatedAt": "2026-12-19",
   "purpose": "Immutable-cache CSS/JS fingerprint guard for fursay.com static assets.",
   "assets": [
     {
@@ -138,6 +138,11 @@
       "sha256": "5a47e687b0ff51f576b2639e8bf94f767d766f63107fc17eefa417d39103b92e"
     },
     {
+      "path": "/css/uravation-story-20261219-v1.css",
+      "bytes": 15179,
+      "sha256": "694f0cb95d17a1ebbef98467c8d46deb21ca1bf22b79d3d7ceee557cea1bebc6"
+    },
+    {
       "path": "/js/editorial-nav-20261102-v1.js",
       "bytes": 326,
       "sha256": "c2f21025c3ad8c5ec1e9916c98b5e6908debb3ebb09c513cd72c844d535c5931"
@@ -186,6 +191,11 @@
       "path": "/js/turnstile-subscribe-20261110-v1.js",
       "bytes": 3969,
       "sha256": "31e14bec9a052e9bb94135522990c44a243da32d856b4e8a92f0641de654bd99"
+    },
+    {
+      "path": "/js/uravation-story-20261219-v1.js",
+      "bytes": 10415,
+      "sha256": "09b8240f4859690c231e75525727a49fbcb594faf7298f160b4785e1f786d4c1"
     }
   ]
 }
