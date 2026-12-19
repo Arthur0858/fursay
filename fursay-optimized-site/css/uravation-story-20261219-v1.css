@@ -585,3 +585,165 @@ html.fs-js-ready .fs-reveal.is-visible {
     transform: none !important;
   }
 }
+
+/* === 2026-12-19 v1.1 review fixes (mobile HUD clearance, ZH utility links clearance, P1 typography) === */
+
+/* 1. P1 typography refinements (homepage acts & inner-page cards) */
+body.fs-story-home .fs-act-kicker {
+  line-height: 1.25;
+}
+
+body.fs-story-home .fs-act-card .section-title,
+body.fs-story-home .fs-act-card > h2 {
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  margin-bottom: 14px;
+}
+
+html[lang^="zh"] body.fs-story-home .fs-act-card .section-title,
+html[lang^="zh"] body.fs-story-home .fs-act-card > h2 {
+  line-height: 1.28;
+  letter-spacing: 0.01em;
+}
+
+body.fs-story-home .fs-act-card .section-sub {
+  max-width: 62ch;
+  margin-inline: auto;
+  margin-bottom: 32px;
+  line-height: 1.65;
+}
+
+body.fs-story-home .fs-act-card p {
+  line-height: 1.65;
+}
+
+html[lang^="zh"] body.fs-story-home .fs-act-card p {
+  line-height: 1.75;
+}
+
+body:not(.fs-story-home) :is(.guide-card, .editorial-today, .editorial-toc, .inline-subscribe) {
+  padding: clamp(20px, 3vw, 28px);
+}
+
+/* 2. Desktop ZH (/zh/) clearance between .editorial-utility-links and Act 1 hero card */
+@media (min-width: 901px) {
+  body.fs-story-home:has(#mainNav .editorial-utility-links) .fs-stage-act[data-story-act="1"] {
+    padding-top: clamp(168px, 19vh, 192px) !important;
+  }
+}
+
+/* 3. Mobile (<= 640px) Act 1 vertical rhythm & HUD clearance (EN + ZH) */
+@media (max-width: 640px) {
+  body.fs-story-home .fs-stage-act {
+    padding: 36px 12px 96px !important;
+  }
+
+  body.fs-story-home .fs-stage-act[data-story-act="1"] {
+    padding-top: 72px !important;
+    padding-bottom: 96px !important;
+  }
+
+  body.fs-story-home:has(#mainNav .editorial-utility-links) .fs-stage-act[data-story-act="1"] {
+    padding-top: 112px !important;
+  }
+
+  body.fs-story-home .hero.fs-stage-act .hero-content {
+    padding: 16px 14px 16px !important;
+    border-radius: 22px;
+  }
+
+  body.fs-story-home .hero.fs-stage-act .fs-act-kicker {
+    margin-bottom: 8px;
+    padding: 4px 11px;
+    font-size: 0.72rem;
+  }
+
+  body.fs-story-home .hero.fs-stage-act .hero-badge {
+    margin-bottom: 10px !important;
+    padding: 5px 12px !important;
+    font-size: 0.74rem !important;
+  }
+
+  body.fs-story-home .hero.fs-stage-act h1 {
+    font-size: clamp(1.95rem, 8.2vw, 2.35rem) !important;
+    line-height: 1.06 !important;
+    margin-bottom: 10px !important;
+    min-height: 0 !important;
+  }
+
+  html[lang^="zh"] body.fs-story-home .hero.fs-stage-act h1 {
+    line-height: 1.2 !important;
+  }
+
+  body.fs-story-home .hero.fs-stage-act p {
+    font-size: 0.92rem !important;
+    line-height: 1.48 !important;
+    margin-bottom: 10px !important;
+  }
+
+  body.fs-story-home .hero.fs-stage-act .hero-note-row {
+    margin: 8px auto 12px !important;
+    gap: 6px !important;
+  }
+
+  body.fs-story-home .hero.fs-stage-act .hero-note {
+    min-height: 26px !important;
+    padding: 4px 10px !important;
+    font-size: 0.78rem !important;
+  }
+
+  body.fs-story-home .hero.fs-stage-act .hero-buttons {
+    gap: 8px !important;
+    margin-bottom: 10px !important;
+  }
+
+  body.fs-story-home .hero.fs-stage-act .hero-buttons .btn {
+    min-height: 40px !important;
+    padding: 9px 18px !important;
+    font-size: 0.92rem !important;
+  }
+
+  body.fs-story-home .hero.fs-stage-act .fs-scroll-hint {
+    margin-top: 8px;
+    font-size: 0.82rem;
+  }
+
+  .fs-story-hud {
+    bottom: max(10px, env(safe-area-inset-bottom));
+    padding: 5px 10px;
+  }
+}
+
+/* === 2026-12-19 v1.2 mobile polish (Koko float-1 clearance & ZH utility-row clearance) === */
+@media (max-width: 640px) {
+  body.fs-story-home .fs-stage-act[data-story-act="1"] {
+    padding-bottom: 104px !important;
+  }
+
+  body.fs-story-home:has(#mainNav .editorial-utility-links) .fs-stage-act[data-story-act="1"] {
+    padding-top: 128px !important;
+  }
+
+  body.fs-story-home .hero.fs-stage-act .hero-float.float-1 {
+    inset: auto 14px 4px auto !important;
+    width: 64px !important;
+    max-height: 96px !important;
+    z-index: 1 !important;
+    pointer-events: none !important;
+  }
+
+  body.fs-story-home .hero.fs-stage-act .hero-float.float-1 img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 96px;
+    object-fit: contain;
+  }
+}
+
+@media (max-width: 640px) and (max-height: 700px) {
+  body.fs-story-home .hero.fs-stage-act .hero-float.float-1 {
+    display: none !important;
+  }
+}
