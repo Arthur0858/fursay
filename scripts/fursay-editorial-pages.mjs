@@ -540,7 +540,6 @@ export function writeEditorialBundle(siteDir) {
 export const SITEMAP_PENDING_GUIDE_SLUGS = new Set([
   "do-you-write-tone-marks",
   "nour-and-zayd",
-  "nour-name-in-chinese",
 ]);
 
 export function editorialSitemapEntries(sitemapUrl) {

@@ -90,6 +90,7 @@ https://fursay.com/guides/nour-colors-at-the-table
 https://fursay.com/guides/bilingual-bedtime-books-for-toddlers
 https://fursay.com/guides/picture-books-for-naming-feelings
 https://fursay.com/guides/do-you-write-tone-marks
+https://fursay.com/guides/nour-name-in-chinese
 https://fursay.com/zh/guides
 https://fursay.com/zh/about
 https://fursay.com/zh/editorial-method
@@ -110,6 +111,7 @@ https://fursay.com/zh/guides/nour-colors-at-the-table
 https://fursay.com/zh/guides/bilingual-bedtime-books-for-toddlers
 https://fursay.com/zh/guides/picture-books-for-naming-feelings
 https://fursay.com/zh/guides/do-you-write-tone-marks
+https://fursay.com/zh/guides/nour-name-in-chinese
 https://fursay.com/ar/guides
 https://fursay.com/ar/about
 https://fursay.com/ar/editorial-method
@@ -130,6 +132,7 @@ https://fursay.com/ar/guides/nour-colors-at-the-table
 https://fursay.com/ar/guides/bilingual-bedtime-books-for-toddlers
 https://fursay.com/ar/guides/picture-books-for-naming-feelings
 https://fursay.com/ar/guides/do-you-write-tone-marks
+https://fursay.com/ar/guides/nour-name-in-chinese
 
 Creator and sharing references:
 - Creator link for Koko descriptions: https://fursay.com/creator/koko
