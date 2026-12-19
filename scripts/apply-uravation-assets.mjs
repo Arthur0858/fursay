@@ -6,8 +6,8 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const SITE_DIR = path.resolve(__dirname, "..", "fursay-optimized-site");
 
 const EDITORIAL_CSS_MARKER = "editorial-20261102-v1.css";
-const URAVATION_CSS_PATH = "/css/uravation-story-20261219-v1.css";
-const URAVATION_JS_PATH = "/js/uravation-story-20261219-v1.js";
+const URAVATION_CSS_PATH = "/css/uravation-story-20261219-v2.css";
+const URAVATION_JS_PATH = "/js/uravation-story-20261219-v2.js";
 
 const CSS_TAG = `<link rel="stylesheet" href="${URAVATION_CSS_PATH}" />`;
 const JS_TAG = `<script src="${URAVATION_JS_PATH}" defer></script>`;

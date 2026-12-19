@@ -747,3 +747,38 @@ body:not(.fs-story-home) :is(.guide-card, .editorial-today, .editorial-toc, .inl
     display: none !important;
   }
 }
+
+/* === 2026-12-19 v1.3 audit fixes: mobile HUD clearance for every act + mobile hero CTA >= 44px === */
+@media (max-width: 640px) {
+  body.fs-story-home .fs-stage-act {
+    min-height: 100svh;
+    padding-bottom: 96px !important;
+  }
+
+  body.fs-story-home .fs-stage-act[data-story-act="1"] {
+    min-height: 100svh !important;
+  }
+
+  body.fs-story-home .hero.fs-stage-act .hero-buttons .btn {
+    min-height: 44px !important;
+  }
+}
+
+/* === 2026-12-19 v1.3b mobile: tuck the HUD away while the page is scrolling so it never covers headings/CTAs in transit === */
+@media (max-width: 640px) {
+  .fs-story-hud {
+    transition: opacity 180ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .fs-story-hud.is-scrolling {
+    opacity: 0;
+    transform: translateX(-50%) translateY(calc(100% + 24px));
+    pointer-events: none;
+  }
+}
+
+@media (max-width: 640px) and (prefers-reduced-motion: reduce) {
+  .fs-story-hud {
+    transition: none;
+  }
+}
