@@ -130,8 +130,20 @@
 .hp-field { position:absolute; width:1px; height:1px; margin:-1px; padding:0; border:0; overflow:hidden; clip:rect(0 0 0 0); clip-path:inset(50%); white-space:nowrap; }</style>
 <link rel="stylesheet" href="/css/inline-subscribe-20261101.css"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4CVTMWFRQN"></script>
 <script defer src="/js/ga4-20261120o.js"></script>
+<link rel="stylesheet" href="/css/uravation-story-20261219-v1.css" />
 </head>
-<body class="picture-world world-home"><a class="skip-link" href="#main-content">跳到主要內容</a>
+<body class="picture-world world-home fs-story-home">
+<div id="fs-stage-backdrop" aria-hidden="true">
+  <div class="fs-stage-plate is-active" data-plate="1"></div>
+  <div class="fs-stage-plate" data-plate="2"></div>
+  <div class="fs-stage-plate" data-plate="3"></div>
+  <div class="fs-stage-plate" data-plate="4"></div>
+  <div class="fs-stage-plate" data-plate="5"></div>
+  <div class="fs-stage-plate" data-plate="6"></div>
+  <div class="fs-stage-grade"></div>
+  <div class="fs-stage-veil"></div>
+</div>
+<a class="skip-link" href="#main-content">跳到主要內容</a>
 
   <!-- Navigation -->
   <nav id="mainNav">
@@ -157,216 +169,254 @@
     </div>
   <div class="editorial-utility-links" data-editorial-nav><a href="/zh/guides">家長指南</a><a href="/zh/about">關於</a><a href="/zh/editorial-method">編輯方法</a></div></nav><script src="/js/editorial-nav-20261102-v1.js" defer></script>
 
-  <!-- Hero -->
-  <main id="main-content" tabindex="-1"><section class="hero">
+  <!-- Act 1: 故事世界 (Hero) -->
+  <main id="main-content" tabindex="-1"><section class="hero fs-stage-act is-active" data-story-act="1" data-act-label="故事世界">
     <div class="hero-bg-circles">
       <div class="circle1"></div>
       <div class="circle2"></div>
       <div class="circle3"></div>
     </div>
     <!-- Floating characters (desktop only) -->
-    <div class="hero-float float-1"><picture>
+    <div class="hero-float float-1 fs-parallax-layer"><picture>
           <source srcset="../images/chars/koko.avif" type="image/avif">
           <source srcset="../images/chars/koko.webp" type="image/webp">
           <img src="../images/chars/koko.png" alt="" loading="lazy" width="480" height="720">
         </picture></div>
-    <div class="hero-float float-2"><picture>
+    <div class="hero-float float-2 fs-parallax-layer"><picture>
           <source srcset="../images/chars/arabic_nour.avif" type="image/avif">
           <source srcset="../images/chars/arabic_nour.webp" type="image/webp">
           <img src="../images/chars/arabic_nour.png" alt="" loading="lazy" width="720" height="393">
         </picture></div>
-    <div class="hero-float float-3"><picture>
+    <div class="hero-float float-3 fs-parallax-layer"><picture>
           <source srcset="../images/chars/mimi.avif" type="image/avif">
           <source srcset="../images/chars/mimi.webp" type="image/webp">
           <img src="../images/chars/mimi.png" alt="" loading="lazy" width="480" height="720">
         </picture></div>
-    <div class="hero-float float-4"><picture>
+    <div class="hero-float float-4 fs-parallax-layer"><picture>
           <source srcset="../images/chars/arabic_zayd.avif" type="image/avif">
           <source srcset="../images/chars/arabic_zayd.webp" type="image/webp">
           <img src="../images/chars/arabic_zayd.png" alt="" loading="lazy" width="720" height="392">
         </picture></div>
 
-    <div class="hero-content">
-      <div class="hero-badge"><span class="live-dot"></span> 給忙碌家長和孩子</div>
-      <h1>一起看雙語故事，<em>陪孩子說一句話</em></h1>
-      <p>和叩叩一起看英中雙語故事，用中文陪孩子看圖聊天。家長不必英文流利；免費陪讀樣本可從上方「免費故事包」進入。</p>
-      <div class="hero-note-row" aria-label="Learning highlights">
-        <span class="hero-note">適合 2-8 歲</span>
-        <span class="hero-note">英文或中文</span>
-        <span class="hero-note">故事包</span>
-      </div>
-      <div class="hero-buttons">
-        <a href="#channels" class="btn btn-primary">選一集影片</a>
-        <button class="btn btn-secondary" data-open-subscribe="koko" data-signup-source="home_koko_weekly_pack" aria-haspopup="dialog" aria-controls="subscribeModal">訂閱免費叩叩陪讀包</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- Channels -->
-  <section class="channels" id="channels">
-    <h2 class="section-title reveal">你家適合先看哪一個？</h2>
-    <p class="section-sub reveal">先從你家的語言目標開始。兩個故事世界都免費、短篇、適合家長陪孩子一起看。</p>
-    <div class="channels-grid">
-
-      <a href="/zh/koko" class="channel-card card-koko reveal">
-        <div class="card-header">
-          <div class="card-icon"><svg class="home-focus-icon" aria-hidden="true"><use href="/images/brand-icons.svg#story"></use></svg></div>
-          <span class="card-tag">英文學習</span>
-          <div class="card-title">Koko's Forest Adventure</div>
-          <picture>
-          <source srcset="../images/chars/koko.avif" type="image/avif">
-          <source srcset="../images/chars/koko.webp" type="image/webp">
-          <img src="../images/chars/koko.png" alt="Koko" class="card-char-img" loading="lazy" width="480" height="720">
-        </picture>
+    <div class="fs-act-shell">
+      <div class="hero-content fs-act-card">
+        <div class="fs-act-kicker">第 01 幕 · 故事世界</div>
+        <div class="hero-badge"><span class="live-dot"></span> 給忙碌家長和孩子</div>
+        <h1>一起看雙語故事，<em>陪孩子說一句話</em></h1>
+        <p>和叩叩一起看英中雙語故事，用中文陪孩子看圖聊天。家長不必英文流利；免費陪讀樣本可從上方「免費故事包」進入。</p>
+        <div class="hero-note-row" aria-label="Learning highlights">
+          <span class="hero-note">適合 2-8 歲</span>
+          <span class="hero-note">英文或中文</span>
+          <span class="hero-note">故事包</span>
         </div>
-        <div class="card-body">
-          <p class="card-desc">適合中文家庭自然接觸英文。叩叩和森林朋友把一個英文詞句放進故事裡，讓孩子先聽懂情境。</p>
-          <div class="card-pills" aria-label="Koko 頻道特色">
-            <span class="card-pill">睡前友善</span>
-            <span class="card-pill">故事式英文</span>
-            <span class="card-pill">森林角色</span>
-          </div>
-          <div class="card-stats">
-            <div class="stat"><div class="stat-num">Growing</div><div class="stat-label">story library</div></div>
-            <div class="stat"><div class="stat-num">2–8</div><div class="stat-label">年齡</div></div>
-            <div class="stat"><div class="stat-num">EN · 中</div><div class="stat-label">雙語</div></div>
-          </div>
-          <span class="card-link">從這裡開始 →</span>
+        <div class="hero-buttons">
+          <a href="#channels" class="btn btn-primary">開始探索</a>
+          <a href="#weekly-pack" class="btn btn-secondary">免費故事包</a>
+          <button class="btn btn-secondary" data-open-subscribe="koko" data-signup-source="home_koko_weekly_pack" aria-haspopup="dialog" aria-controls="subscribeModal">訂閱免費叩叩陪讀包</button>
         </div>
-      </a>
+        <a href="#channels" class="fs-scroll-hint">往下滑動探索兩個故事世界 ↓</a>
+      </div>
+    </div>
+  </section>
 
-      <a href="/zh/arabic" class="channel-card card-arabic reveal">
-        <div class="card-header">
-          <div class="card-icon"><svg class="home-focus-icon" aria-hidden="true"><use href="/images/brand-icons.svg#story"></use></svg></div>
-          <span class="card-tag">中文學習</span>
-          <div class="card-title">Nour's Chinese Picture Book</div>
-          <picture>
-          <source srcset="../images/chars/arabic_nour.avif" type="image/avif">
-          <source srcset="../images/chars/arabic_nour.webp" type="image/webp">
-          <img src="../images/chars/arabic_nour.png" alt="Nour" class="card-char-img" loading="lazy" width="720" height="393">
-        </picture>
+  <!-- Act 2: 雙語故事 (Channels) -->
+  <section class="channels fs-stage-act" id="channels" data-story-act="2" data-act-label="雙語故事">
+    <div class="fs-act-shell">
+      <div class="fs-act-card">
+        <div class="fs-act-kicker">第 02 幕 · 雙語故事</div>
+        <h2 class="section-title reveal">你家適合先看哪一個？</h2>
+        <p class="section-sub reveal">先從你家的語言目標開始。兩個故事世界都免費、短篇、適合家長陪孩子一起看。</p>
+        <div class="channels-grid">
+
+          <a href="/zh/koko" class="channel-card card-koko reveal">
+            <div class="card-header">
+              <div class="card-icon"><svg class="home-focus-icon" aria-hidden="true"><use href="/images/brand-icons.svg#story"></use></svg></div>
+              <span class="card-tag">英文學習</span>
+              <div class="card-title">Koko's Forest Adventure</div>
+              <picture>
+              <source srcset="../images/chars/koko.avif" type="image/avif">
+              <source srcset="../images/chars/koko.webp" type="image/webp">
+              <img src="../images/chars/koko.png" alt="Koko" class="card-char-img" loading="lazy" width="480" height="720">
+            </picture>
+            </div>
+            <div class="card-body">
+              <p class="card-desc">適合中文家庭自然接觸英文。叩叩和森林朋友把一個英文詞句放進故事裡，讓孩子先聽懂情境。</p>
+              <div class="card-pills" aria-label="Koko 頻道特色">
+                <span class="card-pill">睡前友善</span>
+                <span class="card-pill">故事式英文</span>
+                <span class="card-pill">森林角色</span>
+              </div>
+              <div class="card-stats">
+                <div class="stat"><div class="stat-num">Growing</div><div class="stat-label">story library</div></div>
+                <div class="stat"><div class="stat-num">2–8</div><div class="stat-label">年齡</div></div>
+                <div class="stat"><div class="stat-num">EN · 中</div><div class="stat-label">雙語</div></div>
+              </div>
+              <span class="card-link">從這裡開始 →</span>
+            </div>
+          </a>
+
+          <a href="/zh/arabic" class="channel-card card-arabic reveal">
+            <div class="card-header">
+              <div class="card-icon"><svg class="home-focus-icon" aria-hidden="true"><use href="/images/brand-icons.svg#story"></use></svg></div>
+              <span class="card-tag">中文學習</span>
+              <div class="card-title">Nour's Chinese Picture Book</div>
+              <picture>
+              <source srcset="../images/chars/arabic_nour.avif" type="image/avif">
+              <source srcset="../images/chars/arabic_nour.webp" type="image/webp">
+              <img src="../images/chars/arabic_nour.png" alt="Nour" class="card-char-img" loading="lazy" width="720" height="393">
+            </picture>
+            </div>
+            <div class="card-body">
+              <p class="card-desc">適合阿語家庭溫柔接觸中文。努爾與扎伊德用故事介紹一個中文詞句，並保留拼音輔助，家長也能跟上。</p>
+              <div class="card-pills" aria-label="Nour's Chinese Picture Book 頻道特色">
+                <span class="card-pill">附完整拼音</span>
+                <span class="card-pill">溫和中文詞</span>
+                <span class="card-pill">繪本節奏</span>
+              </div>
+              <div class="card-stats">
+                <div class="stat"><div class="stat-num">Growing</div><div class="stat-label">story library</div></div>
+                <div class="stat"><div class="stat-num">3–6</div><div class="stat-label">年齡</div></div><p>故事・3–6 歲：專為 3–6 歲設計的聆聽與繪本故事。</p><p>學習單・2–8 歲：由成人陪伴。2–3 歲可指圖說詞；3–6 歲可依原樣使用；6–8 歲可寫字、描寫或說一句話。</p>
+                <div class="stat"><div class="stat-num">عربي · 中</div><div class="stat-label">雙語</div></div>
+              </div>
+              <span class="card-link">從這裡開始 →</span>
+            </div>
+          </a>
+
         </div>
-        <div class="card-body">
-          <p class="card-desc">適合阿語家庭溫柔接觸中文。努爾與扎伊德用故事介紹一個中文詞句，並保留拼音輔助，家長也能跟上。</p>
-          <div class="card-pills" aria-label="Nour's Chinese Picture Book 頻道特色">
-            <span class="card-pill">附完整拼音</span>
-            <span class="card-pill">溫和中文詞</span>
-            <span class="card-pill">繪本節奏</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Act 3: 閱讀節奏 -->
+  <section class="rhythm fs-stage-act" id="rhythm" data-story-act="3" data-act-label="閱讀節奏">
+    <div class="fs-act-shell">
+      <div class="fs-act-card">
+        <div class="fs-act-kicker">第 03 幕 · 閱讀節奏</div>
+        <h2 class="section-title reveal">怎麼用一則故事</h2>
+        <p class="section-sub reveal">不需要準備課程。選一集、一起念一句，關掉螢幕後再用一個小提問延伸。<a href="/zh/guides/english-storytime-without-fluent-english">爸媽英文不流利，也能陪孩子讀英文故事</a></p>
+        <div class="rhythm-grid compact-rhythm">
+          <div class="rhythm-card reveal">
+            <div class="rhythm-emoji"><svg class="home-focus-icon" aria-hidden="true"><use href="/images/brand-icons.svg#story"></use></svg></div>
+            <div class="rhythm-title">選一集影片</div>
+            <p class="rhythm-desc">想接觸英文就選叩叩，想接觸中文就選努爾與扎伊德。每集都可以獨立開始。</p>
           </div>
-          <div class="card-stats">
-            <div class="stat"><div class="stat-num">Growing</div><div class="stat-label">story library</div></div>
-            <div class="stat"><div class="stat-num">3–6</div><div class="stat-label">年齡</div></div><p>故事・3–6 歲：專為 3–6 歲設計的聆聽與繪本故事。</p><p>學習單・2–8 歲：由成人陪伴。2–3 歲可指圖說詞；3–6 歲可依原樣使用；6–8 歲可寫字、描寫或說一句話。</p>
-            <div class="stat"><div class="stat-num">عربي · 中</div><div class="stat-label">雙語</div></div>
+          <div class="rhythm-card reveal">
+            <div class="rhythm-emoji"><svg class="home-focus-icon" aria-hidden="true"><use href="/images/brand-icons.svg#steps"></use></svg></div>
+            <div class="rhythm-title">一起念一句</div>
+            <p class="rhythm-desc">暫停一次，跟孩子一起念出今天的詞句，讓語言留在故事裡。</p>
           </div>
-          <span class="card-link">從這裡開始 →</span>
+          <div class="rhythm-card reveal">
+            <div class="rhythm-emoji"><svg class="home-focus-icon" aria-hidden="true"><use href="/images/brand-icons.svg#sample"></use></svg></div>
+            <div class="rhythm-title">做一個小活動</div>
+            <p class="rhythm-desc">想繼續延伸時，用一個問題或一張小活動。</p>
+          </div>
         </div>
-      </a>
-
-    </div>
-  </section>
-
-
-
-  <!-- How It Works -->
-  <section class="rhythm" id="recommended-books" aria-labelledby="recommended-books-title"><h2 class="section-title" id="recommended-books-title">推薦繪本</h2><p class="section-sub">看看 <a href="/zh/koko">叩叩</a>與 <a href="/zh/arabic">努爾</a>的故事書單，或到博客來看看<a class="book-link" href="/go/books-0010985365" target="_blank" rel="sponsored noopener">情緒大飯店</a>。</p><p class="section-sub">此為博客來聯盟連結，透過連結購買可能為我們帶來回饋。</p></section>
-
-  <section class="rhythm" id="rhythm">
-    <h2 class="section-title reveal">怎麼用一則故事</h2>
-    <p class="section-sub reveal">不需要準備課程。選一集、一起念一句，關掉螢幕後再用一個小提問延伸。<a href="/zh/guides/english-storytime-without-fluent-english">爸媽英文不流利，也能陪孩子讀英文故事</a></p>
-    <div class="rhythm-grid compact-rhythm">
-      <div class="rhythm-card reveal">
-        <div class="rhythm-emoji"><svg class="home-focus-icon" aria-hidden="true"><use href="/images/brand-icons.svg#story"></use></svg></div>
-        <div class="rhythm-title">選一集影片</div>
-        <p class="rhythm-desc">想接觸英文就選叩叩，想接觸中文就選努爾與扎伊德。每集都可以獨立開始。</p>
-      </div>
-      <div class="rhythm-card reveal">
-        <div class="rhythm-emoji"><svg class="home-focus-icon" aria-hidden="true"><use href="/images/brand-icons.svg#steps"></use></svg></div>
-        <div class="rhythm-title">一起念一句</div>
-        <p class="rhythm-desc">暫停一次，跟孩子一起念出今天的詞句，讓語言留在故事裡。</p>
-      </div>
-      <div class="rhythm-card reveal">
-        <div class="rhythm-emoji"><svg class="home-focus-icon" aria-hidden="true"><use href="/images/brand-icons.svg#sample"></use></svg></div>
-        <div class="rhythm-title">做一個小活動</div>
-        <p class="rhythm-desc">想繼續延伸時，用一個問題或一張小活動。</p>
       </div>
     </div>
   </section>
 
-  <section class="story-pick" id="weekly-pack">
-    <div class="story-pick-inner reveal"><p>現在可用・立即取得列印樣本，不需要電子郵件。 完整產品 — 加入等候名單 · 尚未推出－等候名單. 完整產品尚未推出。</p>
-      <div><span class="story-pick-kicker">免費陪讀樣本</span><h2>先看一份故事包，再決定要不要加入。</h2><p>可先預覽活動、下載 Koko PDF，或打開努爾故事入口；使用免費樣本不需加入電子郵件名單。</p></div>
-      <div class="home-pack-actions" aria-label="選擇免費故事樣本">
-        <button class="btn btn-newsletter" data-open-subscribe="koko" data-signup-source="home_weekly_pack_koko" aria-haspopup="dialog" aria-controls="subscribeModal">取得 Koko 故事包</button>
-        <button class="btn btn-secondary" data-open-subscribe="noor" data-signup-source="home_weekly_pack_noor" aria-haspopup="dialog" aria-controls="subscribeModal">取得努爾故事包</button>
-        <a class="btn btn-newsletter home-sample-link" data-home-sample-link="koko" href="/product-samples/koko-printable?source_id=zh_home_koko_sample_preview&amp;creator=fursay&amp;placement=home_weekly_pack">立即取得樣本</a>
-        <a class="btn btn-outline home-koko-pdf-sample" href="/download/koko-printable-sample?source_id=zh_home_koko_printable_pdf&amp;creator=fursay&amp;placement=home_weekly_pack" download data-product-sample-download="koko" data-interest-stage="home_sample_pdf_download" data-signup-source="zh_home_koko_printable_pdf">下載 Koko PDF</a>
-        <a class="btn btn-outline home-sample-link" data-home-sample-link="noor" href="/product-samples/noor-worksheet?utm_source=home&amp;utm_medium=site&amp;utm_campaign=noor_story_funnel&amp;utm_content=home_noor_sample_link">預覽努爾故事樣本</a>
-        <a class="btn btn-outline home-noor-pdf-sample" href="/download/noor-worksheet-sample?source_id=zh_home_noor_worksheet_pdf&amp;creator=fursay&amp;placement=home_weekly_pack" download data-product-sample-download="noor" data-interest-stage="home_sample_pdf_download" data-signup-source="zh_home_noor_worksheet_pdf">下載努爾 PDF</a>
+  <!-- Act 4: 推薦繪本 -->
+  <section class="rhythm fs-stage-act" id="recommended-books" data-story-act="4" data-act-label="推薦繪本" aria-labelledby="recommended-books-title">
+    <div class="fs-act-shell">
+      <div class="fs-act-card">
+        <div class="fs-act-kicker">第 04 幕 · 推薦繪本</div>
+        <h2 class="section-title" id="recommended-books-title">推薦繪本</h2>
+        <p class="section-sub">看看 <a href="/zh/koko">叩叩</a>與 <a href="/zh/arabic">努爾</a>的故事書單，或到博客來看看<a class="book-link" href="/go/books-0010985365" target="_blank" rel="sponsored noopener">情緒大飯店</a>。</p>
+        <div class="fs-book-picks">
+          <p class="section-sub">此為博客來聯盟連結，透過連結購買可能為我們帶來回饋。</p>
+          <p class="section-sub"><strong>英文延伸繪本：</strong><a class="book-link" href="/go/amz-0316450014" target="_blank" rel="sponsored noopener">The Color Monster</a></p>
+        </div>
+        <p class="section-sub fs-book-disclosure">As an Amazon Associate I earn from qualifying purchases.（透過 Amazon 聯盟連結購買符合資格的商品，我們可能會獲得分潤。）</p>
       </div>
-      <div class="parent-toolkit weekly-toolkit" aria-label="家長會收到的內容"><div class="toolkit-card"><strong>一則短故事</strong><span>打開就能一起看。</span></div><div class="toolkit-card"><strong>一句詞句</strong><span>故事後輕鬆重複。</span></div><div class="toolkit-card"><strong>一個小活動</strong><span>孩子想繼續時再使用。</span></div></div>
-      <div class="home-focus-trust" aria-label="Fursay 信任說明"><span>免費預覽</span><span>沒有結帳</span><span>只收集匿名互動訊號</span></div>
     </div>
   </section>
 
-  <section class="inline-subscribe" aria-labelledby="inline-subscribe-title"><h2 id="inline-subscribe-title">取得本週故事包</h2><p>一個故事、雙語短句、親子問題和可列印活動。</p><form data-subscribe-placement="home_mid" data-signup-source="home_mid"><div class="hp-field" aria-hidden="true"><label for="inline-website">Website</label><input type="text" id="inline-website" name="website" tabindex="-1" autocomplete="off"></div><div class="modal-field"><label for="inline-email">電子郵件</label><input type="email" id="inline-email" autocomplete="email" required></div><fieldset><legend>我想收到</legend><label><input type="checkbox" name="groups" value="koko" checked> Koko 森林故事包</label><label><input type="checkbox" name="groups" value="noor"> 努爾中文故事包</label></fieldset><p class="subscription-note">適合年滿 18 歲（18+）的家長與照顧者。接收你選擇的故事世界的陪讀包。電子報郵件僅以中文寄送。不定期，最多每週一封。我們只使用你的電子郵件地址寄送這些陪讀包；隨時可以取消訂閱。<a href="/zh/privacy">隱私政策</a>。</p><button type="submit" class="modal-submit">寄給我免費故事包</button><p class="modal-note is-hidden" role="status" aria-live="polite" aria-atomic="true"></p></form></section>
+  <!-- Act 5: 更多入口 & 家長小話 -->
+  <section class="home-explore fs-stage-act" id="explore-more" data-story-act="5" data-act-label="更多入口" data-product-interest-section>
+    <div class="fs-act-shell">
+      <div class="fs-act-card">
+        <div class="fs-act-kicker">第 05 幕 · 更多入口</div>
+        <h2 class="section-title reveal">其他入口，放在需要時再看</h2><p class="section-sub reveal">想找更多故事、產品預覽或支援時，再從這裡前往。</p>
+        <div class="home-explore-grid">
+          <article class="home-explore-card reveal"><svg class="home-focus-icon" aria-hidden="true"><use href="/images/brand-icons.svg#story"></use></svg><h3>故事資料庫</h3><p>先從一份主題指南開始，也可以前往原始頻道播放清單。</p><div class="home-explore-links"><a class="video-card unstyled-card-link home-explore-link" href="/zh/episodes/koko-feelings" data-latest-story="koko">Koko 情緒故事指南</a><a class="video-card unstyled-card-link home-explore-link" href="https://www.youtube.com/@KokosForest/playlists" target="_blank" rel="noopener">Koko 播放清單</a><a class="video-card unstyled-card-link home-explore-link" href="/zh/episodes/noor-greetings" data-latest-story="noor">努爾問候故事指南</a><a class="video-card unstyled-card-link home-explore-link" href="https://www.youtube.com/@ArabicKidsChinese/playlists" target="_blank" rel="noopener">努爾播放清單</a></div></article>
+          <article class="home-explore-card reveal"><svg class="home-focus-icon" aria-hidden="true"><use href="/images/brand-icons.svg#sample"></use></svg><h3>列印內容預覽</h3><p>可閱讀家庭指南、下載免費 PDF 樣本，並自行選擇成人電子郵件更新。</p><div class="home-explore-actions"><a class="btn btn-outline" href="/zh/products?utm_source=home&amp;utm_medium=site&amp;utm_campaign=product_interest_validation&amp;utm_content=home_product_info" data-product-info-link="all" data-interest-stage="info_page" data-signup-source="zh_home_product_info">查看兩份預覽</a><button class="btn btn-outline home-koko-printable-interest" data-product-interest="koko" data-interest-stage="home_sample_printable_interest" data-signup-source="zh_home_koko_sample_printable_interest" aria-haspopup="dialog" aria-controls="subscribeModal">加入等候名單</button><button class="btn btn-outline" data-product-interest="noor" data-interest-stage="waitlist" data-signup-source="zh_product_interest_noor_worksheet" aria-haspopup="dialog" aria-controls="subscribeModal">努爾興趣名單</button></div></article>
+          <article class="home-explore-card reveal"><svg class="home-focus-icon" aria-hidden="true"><use href="/images/brand-icons.svg#support"></use></svg><h3>家長支援</h3><p>下載、語言、隱私或興趣名單問題，都集中在同一個入口。</p><div class="home-explore-links"><a class="home-explore-link" href="/zh/support">開啟支援</a><a class="home-explore-link" href="/zh/koko#booklist">Koko 共讀書單</a><a class="home-explore-link" href="/zh/arabic#booklist">努爾共讀書單</a></div></article>
+        </div>
 
-  <section class="home-explore" id="explore-more" data-product-interest-section>
-    <h2 class="section-title reveal">其他入口，放在需要時再看</h2><p class="section-sub reveal">想找更多故事、產品預覽或支援時，再從這裡前往。</p>
-    <div class="home-explore-grid">
-      <article class="home-explore-card reveal"><svg class="home-focus-icon" aria-hidden="true"><use href="/images/brand-icons.svg#story"></use></svg><h3>故事資料庫</h3><p>先從一份主題指南開始，也可以前往原始頻道播放清單。</p><div class="home-explore-links"><a class="video-card unstyled-card-link home-explore-link" href="/zh/episodes/koko-feelings" data-latest-story="koko">Koko 情緒故事指南</a><a class="video-card unstyled-card-link home-explore-link" href="https://www.youtube.com/@KokosForest/playlists" target="_blank" rel="noopener">Koko 播放清單</a><a class="video-card unstyled-card-link home-explore-link" href="/zh/episodes/noor-greetings" data-latest-story="noor">努爾問候故事指南</a><a class="video-card unstyled-card-link home-explore-link" href="https://www.youtube.com/@ArabicKidsChinese/playlists" target="_blank" rel="noopener">努爾播放清單</a></div></article>
-      <article class="home-explore-card reveal"><svg class="home-focus-icon" aria-hidden="true"><use href="/images/brand-icons.svg#sample"></use></svg><h3>列印內容預覽</h3><p>可閱讀家庭指南、下載免費 PDF 樣本，並自行選擇成人電子郵件更新。</p><div class="home-explore-actions"><a class="btn btn-outline" href="/zh/products?utm_source=home&amp;utm_medium=site&amp;utm_campaign=product_interest_validation&amp;utm_content=home_product_info" data-product-info-link="all" data-interest-stage="info_page" data-signup-source="zh_home_product_info">查看兩份預覽</a><button class="btn btn-outline home-koko-printable-interest" data-product-interest="koko" data-interest-stage="home_sample_printable_interest" data-signup-source="zh_home_koko_sample_printable_interest" aria-haspopup="dialog" aria-controls="subscribeModal">加入等候名單</button><button class="btn btn-outline" data-product-interest="noor" data-interest-stage="waitlist" data-signup-source="zh_product_interest_noor_worksheet" aria-haspopup="dialog" aria-controls="subscribeModal">努爾興趣名單</button></div></article>
-      <article class="home-explore-card reveal"><svg class="home-focus-icon" aria-hidden="true"><use href="/images/brand-icons.svg#support"></use></svg><h3>家長支援</h3><p>下載、語言、隱私或興趣名單問題，都集中在同一個入口。</p><div class="home-explore-links"><a class="home-explore-link" href="/zh/support">開啟支援</a><a class="home-explore-link" href="/zh/koko#booklist">Koko 共讀書單</a><a class="home-explore-link" href="/zh/arabic#booklist">努爾共讀書單</a></div></article>
+        <!-- For Parents -->
+        <div class="parents" id="parents">
+          <div class="parents-content">
+            <div class="parents-text reveal">
+              <h2>爸媽之間的一點小話</h2>
+              <p>一開始會做這個，只是為了解決自己的問題。女兒兩歲，我們希望她從小會兩種語言，但找到的「兒童教育」App 都太吵、太推銷、或是塞滿廣告。於是我們乾脆自己做了安靜的故事——那種我們自己會願意陪孩子看到睡前的故事。</p>
+              <ul class="tip-list">
+                <li><span class="tip-icon">🕐</span><span>每天幾分鐘，不一定要每天都看。沒人在計算。</span></li>
+                <li><span class="tip-icon">🔁</span><span>同一集重複看，是優點，不是 bug。</span></li>
+                <li><span class="tip-icon">💬</span><span>把單字大聲念出來。這比螢幕上任何東西都重要。</span></li>
+                <li><span class="tip-icon">📖</span><span>如果他看到一半睡著——那你已經做對了。</span></li>
+              </ul>
+            </div>
+            <div class="parents-visual reveal">
+              <span class="big-emoji">📬</span>
+              <h3>故事陪讀包</h3>
+              <p>不定期幫你選一則安靜的故事、一張可列印學習單，和一個雙語陪讀小提示。網站只用匿名互動訊號改善內容；只有你主動加入時才會使用訂閱電子郵件。</p>
+            </div>
+          </div>
+          <div class="faq faq-inline" id="faq">
+            <h2 class="section-title reveal">家長常問的幾個問題</h2>
+            <p class="section-sub reveal">我們信箱裡最常收到的幾題。如果你的問題不在裡面，寫信來——我們真的會回。</p>
+            <div class="faq-list">
+              <details class="faq-item reveal">
+                <summary>真的完全免費嗎？</summary>
+                <div class="faq-answer">故事影片可以免費觀看，故事陪讀包也可以免費訂閱。想幫我們的話，分享一則故事給另一個有小孩的家庭就好。</div>
+              </details>
+              <details class="faq-item reveal">
+                <summary>這是幾歲的內容？</summary>
+                <div class="faq-answer">叩叩的森林給 2–8 歲。阿拉伯兒童中文給 3–6 歲。說真的，故事有好幾層——小的看畫面和聲音，大的就開始聽得懂單字。</div>
+              </details>
+              <details class="faq-item reveal">
+                <summary>一集多久？</summary>
+                <div class="faq-answer">通常 5–8 分鐘。每天兩集，或同一集看兩次就很夠。我們試過做長的——連我們自己的小孩都坐不住。</div>
+              </details>
+              <details class="faq-item reveal">
+                <summary>我不會那個語言，會不會很尷尬？</summary>
+                <div class="faq-answer">完全不會。螢幕上永遠有雙語字幕。很多家長寫信告訴我們，他們最後也是跟著孩子一起學會了——這其實是我們最喜歡看到的結果。</div>
+              </details>
+              <details class="faq-item reveal">
+                <summary>應該從哪個頻道開始？</summary>
+                <div class="faq-answer">挑「離你家母語越遠」的那個——接觸的效果最好。家裡講中文想接觸英文？看叩叩。家裡講阿拉伯文想接觸中文？看阿拉伯兒童中文。有些家庭兩個都看，也很棒。</div>
+              </details>
+              <details class="faq-item reveal">
+                <summary>那螢幕時間呢？</summary>
+                <div class="faq-answer">我們懂，我們自己也在意。我們家的原則是：短時段、一起看、邊看邊聊。這樣的 10–15 分鐘，跟滑一小時短影片完全不一樣。選適合你家的就好。</div>
+              </details>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- For Parents -->
-  <section class="parents" id="parents">
-    <div class="parents-content">
-      <div class="parents-text reveal">
-        <h2>爸媽之間的一點小話</h2>
-        <p>一開始會做這個，只是為了解決自己的問題。女兒兩歲，我們希望她從小會兩種語言，但找到的「兒童教育」App 都太吵、太推銷、或是塞滿廣告。於是我們乾脆自己做了安靜的故事——那種我們自己會願意陪孩子看到睡前的故事。</p>
-        <ul class="tip-list">
-          <li><span class="tip-icon">🕐</span><span>每天幾分鐘，不一定要每天都看。沒人在計算。</span></li>
-          <li><span class="tip-icon">🔁</span><span>同一集重複看，是優點，不是 bug。</span></li>
-          <li><span class="tip-icon">💬</span><span>把單字大聲念出來。這比螢幕上任何東西都重要。</span></li>
-          <li><span class="tip-icon">📖</span><span>如果他看到一半睡著——那你已經做對了。</span></li>
-        </ul>
+  <!-- Act 6: 免費故事包 (Finale CTA) -->
+  <section class="story-pick fs-stage-act" id="weekly-pack" data-story-act="6" data-act-label="免費故事包">
+    <div class="fs-act-shell">
+      <div class="fs-act-card">
+        <div class="fs-act-kicker">第 06 幕 · 免費故事包</div>
+        <div class="story-pick-inner reveal"><p>現在可用・立即取得列印樣本，不需要電子郵件。 完整產品 — 加入等候名單 · 尚未推出－等候名單. 完整產品尚未推出。</p>
+          <div><span class="story-pick-kicker">免費陪讀樣本</span><h2>先看一份故事包，再決定要不要加入。</h2><p>可先預覽活動、下載 Koko PDF，或打開努爾故事入口；使用免費樣本不需加入電子郵件名單。</p></div>
+          <section class="inline-subscribe" aria-labelledby="inline-subscribe-title"><h2 id="inline-subscribe-title">取得本週故事包</h2><p>一個故事、雙語短句、親子問題和可列印活動。</p><form data-subscribe-placement="home_mid" data-signup-source="home_mid"><div class="hp-field" aria-hidden="true"><label for="inline-website">Website</label><input type="text" id="inline-website" name="website" tabindex="-1" autocomplete="off"></div><div class="modal-field"><label for="inline-email">電子郵件</label><input type="email" id="inline-email" autocomplete="email" required></div><fieldset><legend>我想收到</legend><label><input type="checkbox" name="groups" value="koko" checked> Koko 森林故事包</label><label><input type="checkbox" name="groups" value="noor"> 努爾中文故事包</label></fieldset><p class="subscription-note">適合年滿 18 歲（18+）的家長與照顧者。接收你選擇的故事世界的陪讀包。電子報郵件僅以中文寄送。不定期，最多每週一封。我們只使用你的電子郵件地址寄送這些陪讀包；隨時可以取消訂閱。<a href="/zh/privacy">隱私政策</a>。</p><button type="submit" class="modal-submit">寄給我免費故事包</button><p class="modal-note is-hidden" role="status" aria-live="polite" aria-atomic="true"></p></form></section>
+          <div class="home-pack-actions" aria-label="選擇免費故事樣本">
+            <button class="btn btn-newsletter" data-open-subscribe="koko" data-signup-source="home_weekly_pack_koko" aria-haspopup="dialog" aria-controls="subscribeModal">取得 Koko 故事包</button>
+            <button class="btn btn-secondary" data-open-subscribe="noor" data-signup-source="home_weekly_pack_noor" aria-haspopup="dialog" aria-controls="subscribeModal">取得努爾故事包</button>
+            <a class="btn btn-newsletter home-sample-link" data-home-sample-link="koko" href="/product-samples/koko-printable?source_id=zh_home_koko_sample_preview&amp;creator=fursay&amp;placement=home_weekly_pack">立即取得樣本</a>
+            <a class="btn btn-outline home-koko-pdf-sample" href="/download/koko-printable-sample?source_id=zh_home_koko_printable_pdf&amp;creator=fursay&amp;placement=home_weekly_pack" download data-product-sample-download="koko" data-interest-stage="home_sample_pdf_download" data-signup-source="zh_home_koko_printable_pdf">下載 Koko PDF</a>
+            <a class="btn btn-outline home-sample-link" data-home-sample-link="noor" href="/product-samples/noor-worksheet?utm_source=home&amp;utm_medium=site&amp;utm_campaign=noor_story_funnel&amp;utm_content=home_noor_sample_link">預覽努爾故事樣本</a>
+            <a class="btn btn-outline home-noor-pdf-sample" href="/download/noor-worksheet-sample?source_id=zh_home_noor_worksheet_pdf&amp;creator=fursay&amp;placement=home_weekly_pack" download data-product-sample-download="noor" data-interest-stage="home_sample_pdf_download" data-signup-source="zh_home_noor_worksheet_pdf">下載努爾 PDF</a>
+          </div>
+          <div class="parent-toolkit weekly-toolkit" aria-label="家長會收到的內容"><div class="toolkit-card"><strong>一則短故事</strong><span>打開就能一起看。</span></div><div class="toolkit-card"><strong>一句詞句</strong><span>故事後輕鬆重複。</span></div><div class="toolkit-card"><strong>一個小活動</strong><span>孩子想繼續時再使用。</span></div></div>
+          <div class="home-focus-trust" aria-label="Fursay 信任說明"><span>免費預覽</span><span>沒有結帳</span><span>只收集匿名互動訊號</span></div>
+        </div>
       </div>
-      <div class="parents-visual reveal">
-        <span class="big-emoji">📬</span>
-        <h3>故事陪讀包</h3>
-        <p>不定期幫你選一則安靜的故事、一張可列印學習單，和一個雙語陪讀小提示。網站只用匿名互動訊號改善內容；只有你主動加入時才會使用訂閱電子郵件。</p>
-      </div>
-    </div>
-    <div class="faq faq-inline" id="faq">
-    <h2 class="section-title reveal">家長常問的幾個問題</h2>
-    <p class="section-sub reveal">我們信箱裡最常收到的幾題。如果你的問題不在裡面，寫信來——我們真的會回。</p>
-    <div class="faq-list">
-      <details class="faq-item reveal">
-        <summary>真的完全免費嗎？</summary>
-        <div class="faq-answer">故事影片可以免費觀看，故事陪讀包也可以免費訂閱。想幫我們的話，分享一則故事給另一個有小孩的家庭就好。</div>
-      </details>
-      <details class="faq-item reveal">
-        <summary>這是幾歲的內容？</summary>
-        <div class="faq-answer">叩叩的森林給 2–8 歲。阿拉伯兒童中文給 3–6 歲。說真的，故事有好幾層——小的看畫面和聲音，大的就開始聽得懂單字。</div>
-      </details>
-      <details class="faq-item reveal">
-        <summary>一集多久？</summary>
-        <div class="faq-answer">通常 5–8 分鐘。每天兩集，或同一集看兩次就很夠。我們試過做長的——連我們自己的小孩都坐不住。</div>
-      </details>
-      <details class="faq-item reveal">
-        <summary>我不會那個語言，會不會很尷尬？</summary>
-        <div class="faq-answer">完全不會。螢幕上永遠有雙語字幕。很多家長寫信告訴我們，他們最後也是跟著孩子一起學會了——這其實是我們最喜歡看到的結果。</div>
-      </details>
-      <details class="faq-item reveal">
-        <summary>應該從哪個頻道開始？</summary>
-        <div class="faq-answer">挑「離你家母語越遠」的那個——接觸的效果最好。家裡講中文想接觸英文？看叩叩。家裡講阿拉伯文想接觸中文？看阿拉伯兒童中文。有些家庭兩個都看，也很棒。</div>
-      </details>
-      <details class="faq-item reveal">
-        <summary>那螢幕時間呢？</summary>
-        <div class="faq-answer">我們懂，我們自己也在意。我們家的原則是：短時段、一起看、邊看邊聊。這樣的 10–15 分鐘，跟滑一小時短影片完全不一樣。選適合你家的就好。</div>
-      </details>
-    </div>
     </div>
   </section>
 
@@ -377,6 +427,26 @@
     <div class="f-links"><a href="/zh/">首頁</a><a href="/zh/koko">叩叩的森林</a><a href="/zh/arabic">阿拉伯兒童中文</a><a href="/zh/products">產品預覽</a><a href="/zh/support">支援</a><a href="/zh/privacy">隱私</a><a href="mailto:contact@fursay.com">聯絡我們</a></div>
     <div class="f-copy">© 2026 Fursay · fursay.com · 為安靜的親子故事時間製作</div>
   <a href="https://parenttechchecklist.com/?utm_source=fursay&amp;utm_medium=footer&amp;utm_campaign=sister_site">姊妹站：ParentTech 家庭科技清單</a></footer>
+
+  <!-- Floating Story HUD Dock -->
+  <aside class="fs-story-hud" aria-label="故事章節導覽">
+    <div class="fs-hud-meta">
+      <span class="fs-hud-counter" id="fs-hud-counter">01 / 06</span>
+      <span class="fs-hud-title" id="fs-hud-title">故事世界</span>
+    </div>
+    <div class="fs-hud-dots" role="group" aria-label="跳至故事章節">
+      <button type="button" class="fs-hud-dot is-active" data-target-act="1" aria-label="第 1 幕：故事世界" aria-current="step"></button>
+      <button type="button" class="fs-hud-dot" data-target-act="2" aria-label="第 2 幕：雙語故事"></button>
+      <button type="button" class="fs-hud-dot" data-target-act="3" aria-label="第 3 幕：閱讀節奏"></button>
+      <button type="button" class="fs-hud-dot" data-target-act="4" aria-label="第 4 幕：推薦繪本"></button>
+      <button type="button" class="fs-hud-dot" data-target-act="5" aria-label="第 5 幕：更多入口"></button>
+      <button type="button" class="fs-hud-dot" data-target-act="6" aria-label="第 6 幕：免費故事包"></button>
+    </div>
+    <div class="fs-hud-actions">
+      <button type="button" class="fs-hud-next" id="fs-hud-next">下一幕 ↓</button>
+      <button type="button" class="fs-hud-play" id="fs-hud-play" aria-pressed="false" data-label-play="自動播放" data-label-pause="暫停">自動播放</button>
+    </div>
+  </aside>
 
   <!-- 訂閱彈窗 -->
   <div id="subscribeModal" class="modal-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="subscribeModalTitle" tabindex="-1" aria-describedby="subscribeModalDescription">
@@ -414,5 +484,7 @@
   </div>
 
 <script src="/js/site-shared-20261120m-click-inline.js"></script><script src="/js/turnstile-subscribe-20261110-v1.js" defer></script>
-<script src="/js/modal-accessibility-20261002-v1.js"></script></body>
+<script src="/js/modal-accessibility-20261002-v1.js"></script>
+<script src="/js/uravation-story-20261219-v1.js" defer></script>
+</body>
 </html>
