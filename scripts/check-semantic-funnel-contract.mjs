@@ -227,7 +227,7 @@ function checkPage(spec, html, manifests) {
   if (spec.affiliateRequired !== false && spec.market === "amazon" && spec.locale === "ar" && !textHasAny(bodyText, ["عمولة", "تابعة"])) {
     failures.push(`${spec.path}:affiliate_disclosure_weak:${spec.market}`);
   }
-  if (spec.affiliateRequired !== false && spec.market === "amazon" && spec.locale !== "ar" && !textHasAny(bodyText, ["commission", "affiliate", "sponsored"])) {
+  if (spec.affiliateRequired !== false && spec.market === "amazon" && spec.locale !== "ar" && !textHasAny(bodyText, ["commission", "affiliate", "sponsored", "amazon associate"])) {
     failures.push(`${spec.path}:affiliate_disclosure_weak:${spec.market}`);
   }
 

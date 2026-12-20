@@ -157,7 +157,7 @@ function nav(locale, suffix) {
 }
 function footer(locale) {
   const l = LOCALES[locale];
-  return `<footer class="brand-footer"><div class="brand-shell brand-footer__inner"><strong>Fursay · Parent-led bilingual story moments</strong><div class="brand-footer__links"><a href="${route(locale, "/about")}">${l.about}</a><a href="${route(locale, "/editorial-method")}">${l.method}</a><a href="${route(locale, "/contact")}">${l.contact}</a><a href="${route(locale, "/privacy")}">${l.privacy}</a><a href="${route(locale, "/terms")}">${l.terms}</a><a href="${route(locale, "/support")}">${l.support}</a>${sisterSiteLink(locale)}</div></div></footer>`;
+  return `<footer class="brand-footer"><div class="brand-shell brand-footer__inner"><strong>${locale === "zh" ? "Fursay · 家長帶領的雙語故事時光" : locale === "ar" ? "Fursay · لحظات قصص ثنائية اللغة يقودها الوالدان" : "Fursay · Parent-led bilingual story moments"}</strong><div class="brand-footer__links"><a href="${route(locale, "/about")}">${l.about}</a><a href="${route(locale, "/editorial-method")}">${l.method}</a><a href="${route(locale, "/contact")}">${l.contact}</a><a href="${route(locale, "/privacy")}">${l.privacy}</a><a href="${route(locale, "/terms")}">${l.terms}</a><a href="${route(locale, "/support")}">${l.support}</a>${sisterSiteLink(locale)}</div></div></footer>`;
 }
 function baseHead(locale, suffix, title, description, type = "website") {
   const l = LOCALES[locale]; const canonical = `${ORIGIN}${route(locale, suffix)}`;
@@ -537,10 +537,8 @@ export function writeEditorialBundle(siteDir) {
 // Thin handwritten guides remain public but stay out of the sitemap until they
 // meet the review word-count and structure contract. Excluding these 9 URLs
 // restores the existing 90-URL sitemap check without loosening it.
-export const SITEMAP_PENDING_GUIDE_SLUGS = new Set([
-  "do-you-write-tone-marks",
-  "nour-and-zayd",
-]);
+// 2026-12-20: do-you-write-tone-marks and nour-and-zayd (en/zh/ar) are indexable and now listed in the sitemap.
+export const SITEMAP_PENDING_GUIDE_SLUGS = new Set([]);
 
 export function editorialSitemapEntries(sitemapUrl) {
   const localized = (suffix) => ({ en: `${ORIGIN}${suffix}`, "zh-TW": `${ORIGIN}/zh${suffix}`, ar: `${ORIGIN}/ar${suffix}`, "x-default": `${ORIGIN}${suffix}` });

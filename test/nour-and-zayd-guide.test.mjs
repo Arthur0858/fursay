@@ -9,7 +9,7 @@ test('Nour and Zayd guide is registered and links to localized stories and activ
   assert.ok(GUIDE_SLUGS.includes(slug));
   assert.ok(GUIDES.some(guide => guide.slug === slug));
   assert.ok(HANDWRITTEN_GUIDE_SLUGS.has(slug));
-  assert.ok(SITEMAP_PENDING_GUIDE_SLUGS.has(slug));
+  assert.equal(SITEMAP_PENDING_GUIDE_SLUGS.has(slug), false);
   const sitemap = readFileSync('fursay-optimized-site/sitemap.xml', 'utf8');
   for (const prefix of ['', 'zh/', 'ar/']) {
     const html = readFileSync(`fursay-optimized-site/${prefix}guides/${slug}.html`, 'utf8');
@@ -17,7 +17,7 @@ test('Nour and Zayd guide is registered and links to localized stories and activ
       assert.ok(html.includes(`href="/${prefix}${route}"`), `${prefix}${route}`);
     }
     assert.ok(html.includes('data-subscribe-placement="guide_end"'));
-    assert.equal(sitemap.includes(`<loc>https://fursay.com/${prefix}guides/${slug}</loc>`), false);
+    assert.equal(sitemap.includes(`<loc>https://fursay.com/${prefix}guides/${slug}</loc>`), true);
     const hub = readFileSync(`fursay-optimized-site/${prefix}guides.html`, 'utf8');
     assert.ok(hub.includes(`href="/${prefix}guides/${slug}"`));
     const schemas = [...html.matchAll(/<script type="application\/ld\+json"[^>]*>(.*?)<\/script>/gs)].flatMap(([, json]) => JSON.parse(json)['@graph'] || []);

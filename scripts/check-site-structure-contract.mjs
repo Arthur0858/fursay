@@ -219,6 +219,12 @@ function validateChannels(structure, failures) {
 const RETAINED_ACCESSIBILITY_ASSETS = new Set([
   "/css/site-accessibility-20260925-v1.css",
   "/js/modal-accessibility-20260925-v1.js",
+  // Retained immutable URLs for pages cached before the 2026-12-20 polish.
+  "/css/uravation-story-20261219-v2.css",
+  "/js/uravation-story-20261219-v2.js",
+  "/css/home-depth-20261209-v1.css",
+  "/css/uravation-story-20261220-v3.css",
+  "/js/uravation-story-20261220-v3.js",
 ]);
 
 async function validateAssets(structure, context, failures, data) {
