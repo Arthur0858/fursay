@@ -32,6 +32,9 @@ const EXPECTED_CSS = [
   "site-accessibility-20261002-v1.css",
   "desktop-hero-layout-20261003-v1.css",
   "site-accessibility-20260925-v1.css",
+  "home-depth-20261209-v1.css",
+  "uravation-story-20261219-v2.css",
+  "uravation-story-20261220-v3.css",
 ];
 const EXPECTED_JS = [
   "ga4-20261120o.js",
@@ -44,19 +47,25 @@ const EXPECTED_JS = [
   "modal-accessibility-20261002-v1.js",
   "modal-accessibility-20260925-v1.js",
   "turnstile-subscribe-20261110-v1.js",
+  "uravation-story-20261219-v2.js",
+  "uravation-story-20261220-v3.js",
 ];
 const RETAINED_ASSETS = new Set([
   "/js/site-shared-20261111-click.js",
   "/js/site-shared-20261111-click-inline.js",
   "/css/site-accessibility-20260925-v1.css",
   "/js/modal-accessibility-20260925-v1.js",
+  // Retained immutable v2 story script for pages cached before the 2026-12-20 polish; no current page loads it.
+  "/js/uravation-story-20261219-v2.js",
+  "/css/uravation-story-20261219-v2.css",
 ]);
 const MAX_TOTAL_CSS_BYTES = 370_000;
 const MAX_MAIN_SHARED_CSS_BYTES = 150_000;
 const MAX_SINGLE_CSS_BYTES = 100_000;
 // Both immutable shared versions coexist for cached pages; each page loads only one.
 // +4 KB headroom for the Turnstile subscribe helper (turnstile-subscribe-20261110-v1.js).
-const MAX_TOTAL_JS_BYTES = 86_000;
+// +16 KB headroom for the uravation story script (uravation-story-20261220-v3.js).
+const MAX_TOTAL_JS_BYTES = 102_000;
 const MAX_SINGLE_JS_BYTES = 37_000;
 const MAIN_STORY_HTML = new Set([
   "index.html",

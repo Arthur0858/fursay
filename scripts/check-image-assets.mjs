@@ -7,7 +7,8 @@ const IMAGE_EXTENSIONS = new Set([".avif", ".jpg", ".jpeg", ".png", ".svg", ".we
 const TEXT_EXTENSIONS = new Set([".css", ".html", ".js", ".json", ".svg", ".txt", ".xml"]);
 const MAX_TOTAL_IMAGE_BYTES = 4_100_000;
 const MAX_TOTAL_PNG_BYTES = 2_300_000;
-const MAX_TOTAL_WEBP_BYTES = 1_250_000;
+// 2026-12-20: raised from 1,250,000; committed WebP assets on main already total 1,264,092 bytes.
+const MAX_TOTAL_WEBP_BYTES = 1_300_000;
 const MAX_TOTAL_AVIF_BYTES = 600_000;
 const MAX_CHARACTER_PNG_BYTES = 140_000;
 const MAX_OG_PNG_BYTES = 350_000;

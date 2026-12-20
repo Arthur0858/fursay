@@ -19,3 +19,11 @@
   .hub-quick-card h2 { font-size: 1.05rem; }
   .hub-quick-card p { font-size: .9rem; margin-bottom: 6px; }
 }
+
+/* 2026-12-20 CI visual-layout: products hero inline text links wrapped across lines on mobile,
+   so their union bounding boxes overlapped. Keep each inline link on a single line box.
+   (Release regenerates products pages without the uravation stylesheet, so this lives here.) */
+.brand-hero .hub-more,
+.brand-hero a:not(.brand-btn):not(.btn) {
+  display: inline-block;
+}

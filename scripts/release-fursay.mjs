@@ -644,7 +644,7 @@ function writeReleaseManifest({ localArtifactsOnly = false } = {}) {
       productFamilyGuidePages: 6,
       policyPages: 18,
       editorialGuidePages: 42,
-      sitemapUrls: 93,
+      sitemapUrls: 99,
       ownedProductSpecs: 2,
       productValidationPlans: 2,
       productSamplePreviewPages: 2,
@@ -3863,7 +3863,7 @@ ${products}
       <div class="modal-title">加入故事包名單</div>
       <p class="modal-sub">選擇叩叩或努爾，收到故事包與未來測試通知。今天不會收費。</p>
       <form id="subscribeForm"><div class="hp-field" aria-hidden="true"><label for="sub-website">Website</label><input type="text" id="sub-website" name="website" tabindex="-1" autocomplete="off"></div>
-        <div class="modal-field"><label for="modalEmail">Email *</label><input type="email" id="modalEmail" placeholder="your@email.com" required></div>
+        <div class="modal-field"><label for="modalEmail">電子郵件 *</label><input type="email" id="modalEmail" placeholder="your@email.com" required></div>
         <div class="modal-field"><label>我有興趣</label><div class="modal-checks"><label class="modal-check"><input type="checkbox" name="groups" value="koko"><span class="check-dot"></span>叩叩森林英文故事</label><label class="modal-check"><input type="checkbox" name="groups" value="noor"><span class="check-dot"></span>努爾阿語中文故事</label></div></div>
         ${subscriptionNote("zh")}<button type="submit" class="modal-submit" id="modalSubmitBtn">寄給我免費故事包</button>
       </form>
@@ -4052,7 +4052,7 @@ ${products}
       <div class="modal-title">انضموا إلى قائمة حزمة القصة</div>
       <p class="modal-sub">اختاروا كوكو أو نور لتلقي تحديثات حزمة القصة. لا دفع اليوم.</p>
       <form id="subscribeForm"><div class="hp-field" aria-hidden="true"><label for="sub-website">Website</label><input type="text" id="sub-website" name="website" tabindex="-1" autocomplete="off"></div>
-        <div class="modal-field"><label for="modalEmail">Email *</label><input type="email" id="modalEmail" placeholder="your@email.com" required></div>
+        <div class="modal-field"><label for="modalEmail">البريد الإلكتروني *</label><input type="email" id="modalEmail" placeholder="your@email.com" required></div>
         <div class="modal-field"><label>أنا مهتم بـ</label><div class="modal-checks"><label class="modal-check"><input type="checkbox" name="groups" value="koko"><span class="check-dot"></span>كوكو الإنجليزية</label><label class="modal-check"><input type="checkbox" name="groups" value="noor"><span class="check-dot"></span>نور العربية الصينية</label></div></div>
         ${subscriptionNote("ar")}<button type="submit" class="modal-submit" id="modalSubmitBtn">أرسلوا لي الحزمة المجانية</button>
       </form>
@@ -4248,7 +4248,7 @@ ${cards}
       <div class="modal-title">${escapeHtml(spec.modalTitle)}</div>
       <p class="modal-sub">${escapeHtml(spec.modalSub)}</p>
       <form id="subscribeForm"><div class="hp-field" aria-hidden="true"><label for="sub-website">Website</label><input type="text" id="sub-website" name="website" tabindex="-1" autocomplete="off"></div>
-        <div class="modal-field"><label for="modalEmail">Email *</label><input type="email" id="modalEmail" placeholder="your@email.com" required></div>
+        <div class="modal-field"><label for="modalEmail">${spec.lang.startsWith("zh") ? "電子郵件 *" : spec.lang.startsWith("ar") ? "البريد الإلكتروني *" : "Email *"}</label><input type="email" id="modalEmail" placeholder="your@email.com" required></div>
         <div class="modal-field"><label>${escapeHtml(spec.modalInterestLabel)}</label><div class="modal-checks"><label class="modal-check"><input type="checkbox" name="groups" value="koko"><span class="check-dot"></span>Koko's Forest (English)</label><label class="modal-check"><input type="checkbox" name="groups" value="noor"><span class="check-dot"></span>Nour's Adventure (Arabic-Chinese)</label></div></div>
         ${subscriptionNote(spec.lang)}<button type="submit" class="modal-submit" id="modalSubmitBtn">${escapeHtml(spec.modalSubmit)}</button>
       </form>
