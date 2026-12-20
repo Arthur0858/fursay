@@ -888,10 +888,3 @@ body.picture-world .fs-book-disclosure {
     margin-right: min(26%, 280px) !important;
   }
 }
-
-/* 2026-12-20 CI visual-layout: products hero inline text links wrapped across lines, so their
-   union bounding boxes overlapped; keep each inline link on a single line box. */
-.brand-hero .hub-more,
-.brand-hero a:not(.brand-btn):not(.btn) {
-  display: inline-block;
-}
