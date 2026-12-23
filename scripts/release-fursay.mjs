@@ -7,6 +7,7 @@ import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFi
 import { join, resolve } from "node:path";
 import { writeBrandProductsBundle } from "./fursay-brand-pages.mjs";
 import { editorialSitemapEntries, writeEditorialBundle } from "./fursay-editorial-pages.mjs";
+import { writeLandingBundle } from "./fursay-landing-pages.mjs";
 import { generateSitemapLastmods } from "./generate-sitemap-lastmods.mjs";
 
 const stamp = new Date().toISOString().replace(/[:.]/g, "-");
@@ -644,7 +645,7 @@ function writeReleaseManifest({ localArtifactsOnly = false } = {}) {
       productFamilyGuidePages: 6,
       policyPages: 18,
       editorialGuidePages: 42,
-      sitemapUrls: 99,
+      sitemapUrls: 101,
       ownedProductSpecs: 2,
       productValidationPlans: 2,
       productSamplePreviewPages: 2,
@@ -679,6 +680,7 @@ function writeReleaseManifest({ localArtifactsOnly = false } = {}) {
   writeProductsManifest(siteDir, source);
   writeBrandProductsBundle(siteDir);
   writeEditorialBundle(siteDir);
+  writeLandingBundle(siteDir);
   applyGuideStructuredData(siteDir);
   writeSitemap(siteDir);
   run("node", ["scripts/build-product-sample-pdfs.mjs"]);
@@ -1004,6 +1006,14 @@ function writeSitemap(siteDir) {
       ];
     }),
     ...editorialSitemapEntries(sitemapUrl),
+    sitemapUrl("https://fursay.com/zh/free-story-pack", {
+      "zh-TW": "https://fursay.com/zh/free-story-pack",
+      "x-default": "https://fursay.com/zh/free-story-pack",
+    }, "0.7"),
+    sitemapUrl("https://fursay.com/ar/parents/chinese-for-kids", {
+      ar: "https://fursay.com/ar/parents/chinese-for-kids",
+      "x-default": "https://fursay.com/ar/parents/chinese-for-kids",
+    }, "0.7"),
   ];
   const sitemap = [
     '<?xml version="1.0" encoding="UTF-8"?>',
