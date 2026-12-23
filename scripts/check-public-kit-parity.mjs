@@ -257,12 +257,12 @@ function validateShareKit(manifest, html, failures) {
     const downloadAnchor = anchorForHref(html, item.productSampleDownloadUrl);
     if (!previewAnchor.includes(`data-product-info-link="${pack}"`)) failures.push(`share-kit:${pack}:preview_missing_product_info_tracking`);
     if (!previewAnchor.includes('data-interest-stage="share_kit_sample_preview"')) failures.push(`share-kit:${pack}:preview_bad_interest_stage`);
-    if (!previewAnchor.includes(`data-signup-source="share_kit_sample_preview_${pack}"`)) failures.push(`share-kit:${pack}:preview_bad_signup_source`);
+    if (previewAnchor.includes("data-signup-source=")) failures.push(`share-kit:${pack}:preview_signup_source_present`);
     if (!downloadAnchor.includes(`data-product-sample-download="${pack}"`)) failures.push(`share-kit:${pack}:download_missing_sample_tracking`);
     if (!downloadAnchor.includes(`data-product-info-link="${pack}"`)) failures.push(`share-kit:${pack}:download_missing_product_info_tracking`);
     if (!downloadAnchor.includes('data-interest-stage="share_kit_pdf_sample"')) failures.push(`share-kit:${pack}:download_bad_interest_stage`);
-    if (!downloadAnchor.includes(`data-signup-source="share_kit_pdf_sample_${pack}"`)) failures.push(`share-kit:${pack}:download_bad_signup_source`);
-    if (!html.includes(`data-product-interest="${pack}" data-interest-stage="share_kit_after_pdf" data-signup-source="share_kit_interest_after_pdf_${pack}"`)) {
+    if (downloadAnchor.includes("data-signup-source=")) failures.push(`share-kit:${pack}:download_signup_source_present`);
+    if (!html.includes(`data-product-interest="${pack}" data-interest-stage="share_kit_after_pdf"`)) {
       failures.push(`share-kit:${pack}:missing_after_pdf_interest_button`);
     }
     if (item.attribution?.utm_campaign !== `${pack === "koko" ? "koko" : "noor"}_story_funnel`) {

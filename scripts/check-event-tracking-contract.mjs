@@ -34,7 +34,17 @@ const PAGES = [
   { path: "/zh/episodes/noor-greetings", lang: "zh-TW", campaign: "noor_story_funnel", pack: "noor", market: "books" },
   { path: "/ar/episodes/noor-greetings", lang: "ar", campaign: "noor_story_funnel", pack: "noor", market: "amazon" },
 ];
-const SUBMIT_PATHS = new Set(["/", "/koko", "/arabic"]);
+// Arthur 2026-12-23: no email-related parts on public webpages. These paths
+// formerly exercised the subscribe submit; they now assert its absence.
+const NO_EMAIL_PATHS = new Set(["/", "/koko", "/arabic"]);
+const SUBSCRIBE_EVENTS = [
+  "fursay_subscribe_open_click",
+  "fursay_subscribe_modal_open",
+  "fursay_subscribe_submit_attempt",
+  "fursay_subscribe_submit_success",
+  "fursay_subscribe_submit_failure",
+];
+const EMAIL_UI_SELECTOR = '#subscribeModal, #subscribeForm, form[data-subscribe-placement], .inline-subscribe, [data-open-subscribe], [data-signup-source], [data-close-subscribe], input[type="email"], a[href^="mailto:"]';
 const PRIVATE_NEEDLES = ["event-contract@example.com", "Ada Parent", "email", "name"];
 
 function parseArgs() {
@@ -136,21 +146,34 @@ function containsPrivateValue(events) {
   return PRIVATE_NEEDLES.filter((needle) => serialized.includes(needle));
 }
 
-async function clickFirstSubscribeCta(page) {
+async function clickFirstSampleCta(page) {
   return page.evaluate(() => {
-    const candidates = [...document.querySelectorAll("[data-open-subscribe]")];
-    const button = candidates.find((el) => {
+    document.addEventListener("click", (event) => {
+      if (event.target.closest?.('a[href="/sample/koko"], a[href="/sample/noor"]')) event.preventDefault();
+    }, { capture: true, once: true });
+    const candidates = [...document.querySelectorAll('a[href="/sample/koko"], a[href="/sample/noor"]')];
+    const link = candidates.find((el) => {
       const rect = el.getBoundingClientRect();
       const style = window.getComputedStyle(el);
       return rect.width > 0 && rect.height > 0 && style.visibility !== "hidden" && style.display !== "none";
     }) || candidates[0];
-    if (!button) return null;
-    button.click();
+    if (!link) return null;
+    link.click();
     return {
-      pack: button.getAttribute("data-open-subscribe") || "",
-      signupSource: button.getAttribute("data-signup-source") || "",
+      pack: link.getAttribute("href").endsWith("/noor") ? "noor" : "koko",
+      href: link.getAttribute("href") || "",
     };
   });
+}
+
+async function emailUiState(page) {
+  return page.evaluate((emailUiSelector) => ({
+    emailUiCount: document.querySelectorAll(emailUiSelector).length,
+    hasContactEmail: document.body.textContent.includes("contact@fursay.com"),
+    bodyLocked: document.body.style.overflow === "hidden",
+    events: window.fursayEvents || [],
+    dataLayer: window.dataLayer || [],
+  }), EMAIL_UI_SELECTOR);
 }
 
 async function clickFirstAffiliateLink(page) {
@@ -285,33 +308,22 @@ async function checkPage(browser, baseUrl, spec) {
   await page.goto(`${baseUrl}${spec.path}`, { waitUntil: "domcontentloaded", timeout: 45000 });
   await page.waitForLoadState("networkidle", { timeout: 8000 }).catch(() => {});
 
-  const clickMeta = await clickFirstSubscribeCta(page);
-  if (!clickMeta) failures.push(`${spec.path}:missing_subscribe_cta`);
+  const clickMeta = await clickFirstSampleCta(page);
+  if (!clickMeta) failures.push(`${spec.path}:missing_sample_cta`);
+  if (clickMeta && clickMeta.href !== `/sample/${clickMeta.pack}`) {
+    failures.push(`${spec.path}:bad_sample_cta_href:${clickMeta.href || "none"}`);
+  }
   await page.waitForTimeout(120);
 
-  const openState = await page.evaluate(() => ({
-    events: window.fursayEvents || [],
-    dataLayer: window.dataLayer || [],
-    modalOpen: document.querySelector("#subscribeModal")?.classList.contains("open") || false,
-    checkedGroups: [...document.querySelectorAll('#subscribeModal input[name="groups"]:checked, #subscribeModal input[name="channel"]:checked')]
-      .map((input) => input.value === "arabic" ? "noor" : input.value),
-  }));
-  if (!openState.modalOpen) failures.push(`${spec.path}:modal_not_open`);
-  const openClick = openState.events.find((event) => event.event === "fursay_subscribe_open_click");
-  const modalOpen = openState.events.find((event) => event.event === "fursay_subscribe_modal_open");
-  assertEventShape(failures, `${spec.path}:open_click`, spec, openClick);
-  assertEventShape(failures, `${spec.path}:modal_open`, spec, modalOpen);
-  if (clickMeta?.pack && openClick?.detail?.pack !== (clickMeta.pack === "arabic" ? "noor" : clickMeta.pack)) {
-    failures.push(`${spec.path}:open_click_pack:${openClick?.detail?.pack || "none"}`);
+  const openState = await emailUiState(page);
+  if (openState.emailUiCount) failures.push(`${spec.path}:email_ui_present:${openState.emailUiCount}`);
+  if (openState.hasContactEmail) failures.push(`${spec.path}:contact_email_present`);
+  if (openState.bodyLocked) failures.push(`${spec.path}:body_locked_after_sample_click`);
+  for (const name of SUBSCRIBE_EVENTS) {
+    if (openState.events.some((event) => event.event === name)) failures.push(`${spec.path}:subscribe_event_emitted:${name}`);
+    if (openState.dataLayer.some((entry) => entry.event === name)) failures.push(`${spec.path}:data_layer_subscribe_event:${name}`);
   }
-  if (clickMeta?.signupSource && openClick?.detail?.signup_source !== clickMeta.signupSource) {
-    failures.push(`${spec.path}:open_click_source:${openClick?.detail?.signup_source || "none"}`);
-  }
-  if (!openState.dataLayer.some((entry) => entry.event === "fursay_subscribe_open_click")) {
-    failures.push(`${spec.path}:data_layer_missing_open_click`);
-  }
-  if (eventApiCalls < 2) failures.push(`${spec.path}:event_api_stub_call_count:${eventApiCalls}`);
-  if (subscribeApiCalls !== 0) failures.push(`${spec.path}:api_called_before_submit:${subscribeApiCalls}`);
+  if (subscribeApiCalls !== 0) failures.push(`${spec.path}:subscribe_api_called:${subscribeApiCalls}`);
 
   const affiliateMeta = await clickFirstAffiliateLink(page);
   await page.waitForTimeout(120);
@@ -373,7 +385,8 @@ async function checkPage(browser, baseUrl, spec) {
       failures.push(`${spec.path}:product_info_interest:${productInfoEvent?.detail?.product_interest || "none"}`);
     }
     if (productInfoEvent?.detail?.interest_stage !== "info_page") failures.push(`${spec.path}:product_info_stage:${productInfoEvent?.detail?.interest_stage || "none"}`);
-    if (productInfoEvent?.detail?.signup_source !== productInfoMeta.signupSource) failures.push(`${spec.path}:product_info_source:${productInfoEvent?.detail?.signup_source || "none"}`);
+    if (productInfoMeta.signupSource) failures.push(`${spec.path}:product_info_signup_source_present:${productInfoMeta.signupSource}`);
+    if (productInfoEvent?.detail?.signup_source !== "product_info_link") failures.push(`${spec.path}:product_info_source:${productInfoEvent?.detail?.signup_source || "none"}`);
     if (!productInfoEvent?.detail?.link_url?.includes("/products?")) failures.push(`${spec.path}:product_info_link_url:${productInfoEvent?.detail?.link_url || "none"}`);
     if (!productInfoEvent?.detail?.link_url?.includes("utm_campaign=product_interest_validation")) failures.push(`${spec.path}:product_info_missing_campaign`);
     if (!productInfoState.dataLayer.some((entry) => entry.event === "fursay_product_info_click")) {
@@ -395,7 +408,8 @@ async function checkPage(browser, baseUrl, spec) {
     if (sampleDownloadState.events.filter((event) => event.event === "fursay_product_sample_download_click").length !== 1) failures.push(`${spec.path}:sample_download_click_count`);
     if (sampleDownloadEvent?.detail?.product_interest !== sampleDownloadMeta.interest) failures.push(`${spec.path}:sample_download_interest:${sampleDownloadEvent?.detail?.product_interest || "none"}`);
     if (sampleDownloadEvent?.detail?.interest_stage !== sampleDownloadMeta.stage) failures.push(`${spec.path}:sample_download_stage:${sampleDownloadEvent?.detail?.interest_stage || "none"}`);
-    if (sampleDownloadEvent?.detail?.signup_source !== sampleDownloadMeta.signupSource) failures.push(`${spec.path}:sample_download_source:${sampleDownloadEvent?.detail?.signup_source || "none"}`);
+    if (sampleDownloadMeta.signupSource) failures.push(`${spec.path}:sample_download_signup_source_present:${sampleDownloadMeta.signupSource}`);
+    if (sampleDownloadEvent?.detail?.signup_source !== `sample_pdf_download_${sampleDownloadMeta.interest}`) failures.push(`${spec.path}:sample_download_source:${sampleDownloadEvent?.detail?.signup_source || "none"}`);
     if (sampleDownloadEvent?.detail?.link_url !== expectedEventUrl(sampleDownloadMeta.href)) failures.push(`${spec.path}:sample_download_link_url:${sampleDownloadEvent?.detail?.link_url || "none"}`);
     if (!sampleDownloadState.dataLayer.some((entry) => entry.event === "fursay_product_sample_download_click")) {
       failures.push(`${spec.path}:data_layer_missing_sample_download_click`);
@@ -403,33 +417,18 @@ async function checkPage(browser, baseUrl, spec) {
     if (!sampleDownloadState.navigationBlocked) failures.push(`${spec.path}:sample_download_test_navigation_not_blocked`);
   }
 
-  let submitState = null;
-  if (SUBMIT_PATHS.has(spec.path)) {
-    await page.fill("#subscribeModal input[type='email']", "event-contract@example.com");
-    const nameInput = page.locator("#sub-name, #modalName").first();
-    if (await nameInput.count()) await nameInput.fill("Ada Parent").catch(() => {});
-    await page.locator("#subscribeModal [type='submit']").first().click();
-    await page.waitForTimeout(300);
-    submitState = await page.evaluate(() => ({
-      events: window.fursayEvents || [],
-      dataLayer: window.dataLayer || [],
-    }));
-    const submitMessage = page.locator('#sub-msg, #subscribeModal .modal-note').first();
-    if (!await submitMessage.isVisible()) failures.push(`${spec.path}:submit_failure_message_hidden`);
-    if (await submitMessage.textContent() !== 'Could not subscribe. Please try again.') {
-      failures.push(`${spec.path}:submit_failure_message_missing`);
+  if (eventApiCalls < 3) failures.push(`${spec.path}:event_api_stub_call_count:${eventApiCalls}`);
+
+  let noEmailState = null;
+  if (NO_EMAIL_PATHS.has(spec.path)) {
+    noEmailState = await emailUiState(page);
+    if (noEmailState.emailUiCount) failures.push(`${spec.path}:email_ui_present_after_clicks:${noEmailState.emailUiCount}`);
+    if (subscribeApiCalls !== 0) failures.push(`${spec.path}:subscribe_api_called_after_clicks:${subscribeApiCalls}`);
+    for (const name of SUBSCRIBE_EVENTS) {
+      if (noEmailState.events.some((event) => event.event === name)) failures.push(`${spec.path}:subscribe_event_after_clicks:${name}`);
+      if (noEmailState.dataLayer.some((entry) => entry.event === name)) failures.push(`${spec.path}:data_layer_subscribe_event_after_clicks:${name}`);
     }
-    if (subscribeApiCalls !== 1) failures.push(`${spec.path}:api_stub_call_count:${subscribeApiCalls}`);
-    if (!submitState.events.some((event) => event.event === "fursay_subscribe_submit_attempt")) {
-      failures.push(`${spec.path}:missing_submit_attempt_event`);
-    }
-    if (!submitState.events.some((event) => event.event === "fursay_subscribe_submit_failure")) {
-      failures.push(`${spec.path}:missing_submit_failure_event`);
-    }
-    if (!submitState.dataLayer.some((entry) => entry.event === "fursay_subscribe_submit_attempt")) {
-      failures.push(`${spec.path}:data_layer_missing_submit_attempt`);
-    }
-    const privateValues = containsPrivateValue(submitState.events);
+    const privateValues = containsPrivateValue(noEmailState.events);
     if (privateValues.length) failures.push(`${spec.path}:private_value_in_events:${privateValues.join(",")}`);
   }
 
@@ -445,7 +444,7 @@ async function checkPage(browser, baseUrl, spec) {
     sampleDownloadEvent: Boolean(sampleDownloadMeta),
     openEvents: openState.events.map((event) => event.event),
     dataLayerEvents: sampleDownloadState.dataLayer.map((event) => event.event),
-    submitEvents: submitState ? submitState.events.map((event) => event.event) : [],
+    noEmailChecked: Boolean(noEmailState),
   };
 }
 
@@ -501,7 +500,8 @@ async function checkShareKitSampleTracking(browser, baseUrl) {
     if (!sampleDownloadEvent) failures.push("share-kit:missing_sample_download_event");
     if (sampleDownloadEvent?.detail?.product_interest !== sampleDownloadMeta.interest) failures.push(`share-kit:sample_download_interest:${sampleDownloadEvent?.detail?.product_interest || "none"}`);
     if (sampleDownloadEvent?.detail?.interest_stage !== sampleDownloadMeta.stage) failures.push(`share-kit:sample_download_stage:${sampleDownloadEvent?.detail?.interest_stage || "none"}`);
-    if (sampleDownloadEvent?.detail?.signup_source !== sampleDownloadMeta.signupSource) failures.push(`share-kit:sample_download_source:${sampleDownloadEvent?.detail?.signup_source || "none"}`);
+    if (sampleDownloadMeta.signupSource) failures.push(`share-kit:sample_download_signup_source_present:${sampleDownloadMeta.signupSource}`);
+    if (sampleDownloadEvent?.detail?.signup_source !== `sample_pdf_download_${sampleDownloadMeta.interest}`) failures.push(`share-kit:sample_download_source:${sampleDownloadEvent?.detail?.signup_source || "none"}`);
     if (sampleDownloadEvent?.detail?.source_id !== (expectedEventSlug(sampleDownloadMeta.sourceId) || undefined)) failures.push(`share-kit:sample_download_source_id:${sampleDownloadEvent?.detail?.source_id || "none"}`);
     if (sampleDownloadEvent?.detail?.creator !== (expectedEventSlug(sampleDownloadMeta.creator) || undefined)) failures.push(`share-kit:sample_download_creator:${sampleDownloadEvent?.detail?.creator || "none"}`);
     if (sampleDownloadEvent?.detail?.placement !== (expectedEventSlug(sampleDownloadMeta.placement) || undefined)) failures.push(`share-kit:sample_download_placement:${sampleDownloadEvent?.detail?.placement || "none"}`);
@@ -542,24 +542,19 @@ async function checkShareKitSampleTracking(browser, baseUrl) {
     if (!copyState.dataLayer.some((entry) => entry.event === "fursay_kit_copy_click")) failures.push("share-kit:data_layer_missing_kit_copy_click");
   }
 
-  const interestMeta = await page.evaluate(() => {
+  const interestMeta = await page.evaluate((emailUiSelector) => {
     const button = document.querySelector('[data-product-interest="noor"][data-interest-stage="share_kit_after_pdf"]')
       || document.querySelector('[data-product-interest][data-interest-stage="share_kit_after_pdf"]');
     if (!button) return null;
     button.click();
-    const modal = document.querySelector("#subscribeModal");
-    const checkedGroups = [...document.querySelectorAll('#subscribeModal input[name="groups"]:checked, #subscribeModal input[name="channel"]:checked')]
-      .map((input) => input.value === "arabic" ? "noor" : input.value);
     return {
       interest: button.getAttribute("data-product-interest") || "",
       stage: button.getAttribute("data-interest-stage") || "",
       signupSource: button.getAttribute("data-signup-source") || "",
-      modalOpen: modal?.classList.contains("open") || false,
-      modalSignupSource: modal?.dataset.signupSource || "",
-      modalPreselect: modal?.dataset.preselect || "",
-      checkedGroups,
+      emailUiCount: document.querySelectorAll(emailUiSelector).length,
+      bodyLocked: document.body.style.overflow === "hidden",
     };
-  });
+  }, EMAIL_UI_SELECTOR);
   await page.waitForTimeout(120);
   const interestState = await page.evaluate(() => ({
     events: window.fursayEvents || [],
@@ -570,16 +565,16 @@ async function checkShareKitSampleTracking(browser, baseUrl) {
     failures.push("share-kit:missing_after_pdf_interest_button");
   } else {
     const productEvent = [...interestState.events].reverse().find((event) => event.event === "fursay_product_interest_click");
-    const modalEvent = [...interestState.events].reverse().find((event) => event.event === "fursay_subscribe_modal_open");
     if (!productEvent) failures.push("share-kit:missing_product_interest_event");
     if (productEvent?.detail?.product_interest !== interestMeta.interest) failures.push(`share-kit:product_interest:${productEvent?.detail?.product_interest || "none"}`);
     if (productEvent?.detail?.interest_stage !== interestMeta.stage) failures.push(`share-kit:product_interest_stage:${productEvent?.detail?.interest_stage || "none"}`);
-    if (productEvent?.detail?.signup_source !== interestMeta.signupSource) failures.push(`share-kit:product_interest_source:${productEvent?.detail?.signup_source || "none"}`);
-    if (!modalEvent) failures.push("share-kit:missing_interest_modal_event");
-    if (!interestMeta.modalOpen) failures.push("share-kit:interest_modal_not_open");
-    if (interestMeta.modalSignupSource !== interestMeta.signupSource) failures.push(`share-kit:interest_modal_source:${interestMeta.modalSignupSource || "none"}`);
-    if (interestMeta.modalPreselect !== interestMeta.interest) failures.push(`share-kit:interest_modal_preselect:${interestMeta.modalPreselect || "none"}`);
-    if (!interestMeta.checkedGroups.includes(interestMeta.interest)) failures.push(`share-kit:interest_modal_group:${interestMeta.checkedGroups.join(",") || "none"}`);
+    if (interestMeta.signupSource) failures.push(`share-kit:product_interest_signup_source_present:${interestMeta.signupSource}`);
+    if (productEvent?.detail?.signup_source !== `product_interest_${interestMeta.interest}`) failures.push(`share-kit:product_interest_source:${productEvent?.detail?.signup_source || "none"}`);
+    if (interestMeta.emailUiCount) failures.push(`share-kit:email_ui_present:${interestMeta.emailUiCount}`);
+    if (interestMeta.bodyLocked) failures.push("share-kit:body_locked_after_interest_click");
+    for (const name of SUBSCRIBE_EVENTS) {
+      if (interestState.events.some((event) => event.event === name)) failures.push(`share-kit:subscribe_event_emitted:${name}`);
+    }
     if (!interestState.dataLayer.some((entry) => entry.event === "fursay_product_interest_click")) failures.push("share-kit:data_layer_missing_product_interest_click");
   }
   if (eventApiCalls < 3) failures.push(`share-kit:event_api_stub_call_count:${eventApiCalls}`);
@@ -641,7 +636,7 @@ async function main() {
     affiliateEventPages: pages.filter((page) => page.affiliateEvent).length,
     outboundEventPages: pages.filter((page) => page.outboundEvent).length,
     productInfoEventPages: pages.filter((page) => page.productInfoEvent).length,
-    submitEventPages: pages.filter((page) => page.submitEvents.length).length,
+    noEmailPages: pages.filter((page) => page.noEmailChecked).length,
   };
   const expectations = await readReleaseExpectations(baseUrl);
   if (expectations.eventTrackingPages !== checks.openEventPages) {
@@ -656,8 +651,10 @@ async function main() {
   if (expectations.productInfoEventTrackingPages !== checks.productInfoEventPages) {
     failures.push(`release_product_info_event_tracking_pages:${expectations.productInfoEventTrackingPages ?? "none"}!=${checks.productInfoEventPages}`);
   }
-  if (expectations.eventTrackingSubmitPages !== checks.submitEventPages) {
-    failures.push(`release_event_tracking_submit_pages:${expectations.eventTrackingSubmitPages ?? "none"}!=${checks.submitEventPages}`);
+  // Legacy expectation name: pages that formerly exercised subscribe submit
+  // now assert no-email absence instead.
+  if (expectations.eventTrackingSubmitPages !== checks.noEmailPages) {
+    failures.push(`release_event_tracking_submit_pages:${expectations.eventTrackingSubmitPages ?? "none"}!=${checks.noEmailPages}`);
   }
 
   const report = {

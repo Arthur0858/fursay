@@ -22,9 +22,9 @@ const PACKS = {
     leadClass: "koko-lead-magnet",
     leadAttr: "data-koko-lead-magnet",
     leadVariant: "weekly-sample-v1",
-    promiseNeedles: ["at most one email a week", "story", "pack"],
-    zhPromiseNeedles: ["不定期，最多每週一封", "故事"],
-    arPromiseNeedles: ["رسائل غير منتظمة، بحد أقصى رسالة واحدة في الأسبوع", "قصة"],
+    promiseNeedles: ["story", "pack"],
+    zhPromiseNeedles: ["故事"],
+    arPromiseNeedles: ["قصة"],
   },
   noor: {
     campaign: "noor_story_funnel",

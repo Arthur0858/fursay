@@ -9,12 +9,10 @@ const ROOT = resolve(fileURLToPath(new URL("..", import.meta.url)));
 const SITE_DIR = resolve(ROOT, "fursay-optimized-site");
 const DEFAULT_OUT = "/tmp/fursay-noor-list-activation";
 const PAGES = ["/arabic", "/zh/arabic", "/ar/arabic"];
-const REQUIRED_SOURCES = [
-  "arabic_hero_weekly_pack",
-  "arabic_episode_story_pack",
-  "arabic_sample_pack_cta",
-  "arabic_story_pack_section",
-];
+// Arthur 2026-12-23: no email-related parts on public webpages. The four
+// former subscribe CTAs are now free-sample anchors to /sample/noor.
+const REQUIRED_SAMPLE_CTAS = 4;
+const EMAIL_UI_SELECTOR = '#subscribeModal, #subscribeForm, form[data-subscribe-placement], .inline-subscribe, [data-open-subscribe], [data-signup-source], [data-close-subscribe], input[type="email"], a[href^="mailto:"]';
 
 function parseArgs() {
   const args = process.argv.slice(2);
@@ -93,24 +91,24 @@ async function checkPage(browser, baseUrl, path) {
   }
   await page.waitForLoadState("networkidle", { timeout: 8000 }).catch(() => {});
 
-  const staticChecks = await page.evaluate((sources) => {
-    const ctas = [...document.querySelectorAll('[data-open-subscribe="noor"]')].map((el) => ({
+  const staticChecks = await page.evaluate((emailUiSelector) => {
+    const sampleCtas = [...document.querySelectorAll('a[href="/sample/noor"]')].map((el) => ({
       text: el.textContent.trim().replace(/\s+/g, " "),
-      source: el.getAttribute("data-signup-source") || "",
+      href: el.getAttribute("href") || "",
       tag: el.tagName.toLowerCase(),
     }));
-    const sourceSet = new Set(ctas.map((cta) => cta.source));
     return {
       title: document.title,
       lang: document.documentElement.lang || "",
       dir: document.documentElement.dir || "",
-      ctas,
-      missingSources: sources.filter((source) => !sourceSet.has(source)),
+      sampleCtas,
+      emailUiCount: document.querySelectorAll(emailUiSelector).length,
+      hasContactEmail: document.body.textContent.includes("contact@fursay.com"),
       hasNoorLeadMagnet: !!document.querySelector(".noor-lead-magnet"),
       leadMagnetVariant: document.querySelector(".noor-lead-magnet")?.getAttribute("data-noor-lead-magnet") || "",
       leadMagnetText: document.querySelector(".noor-lead-magnet")?.textContent.trim().replace(/\s+/g, " ") || "",
       leadMagnetItems: document.querySelectorAll(".noor-lead-magnet li").length,
-      sampleCtaGroup: document.querySelector('[data-signup-source="arabic_sample_pack_cta"]')?.getAttribute("data-open-subscribe") || "",
+      sampleCtaHref: document.querySelector(".noor-sample-cta")?.getAttribute("href") || "",
       sampleDownload: {
         href: document.querySelector('.noor-lead-magnet a[data-product-sample-download="noor"]')?.getAttribute("href") || "",
         download: document.querySelector('.noor-lead-magnet a[data-product-sample-download="noor"]')?.hasAttribute("download") || false,
@@ -122,60 +120,51 @@ async function checkPage(browser, baseUrl, path) {
         stage: document.querySelector('.noor-lead-magnet [data-product-interest="noor"]')?.getAttribute("data-interest-stage") || "",
         source: document.querySelector('.noor-lead-magnet [data-product-interest="noor"]')?.getAttribute("data-signup-source") || "",
       },
-      hasNoorCheckbox: !!document.querySelector('#subscribeModal input[name="groups"][value="noor"]'),
-      hasSubscribeForm: !!document.querySelector("#subscribeModal form"),
       horizontalOverflow: Math.max(0, document.documentElement.scrollWidth - document.documentElement.clientWidth),
     };
-  }, REQUIRED_SOURCES);
+  }, EMAIL_UI_SELECTOR);
 
   const clicked = await page.evaluate(() => {
-    const target = document.querySelector('[data-signup-source="arabic_episode_story_pack"]');
+    document.addEventListener("click", (event) => {
+      if (event.target.closest?.('a[href="/sample/noor"]')) event.preventDefault();
+    }, { capture: true, once: true });
+    const target = document.querySelector('a[href="/sample/noor"]');
     if (!target) return false;
     target.click();
     return true;
   });
-  const modalChecks = await page.evaluate(() => {
-    const modal = document.querySelector("#subscribeModal");
-    const noor = document.querySelector('#subscribeModal input[name="groups"][value="noor"]');
-    const koko = document.querySelector('#subscribeModal input[name="groups"][value="koko"]');
-    return {
-      modalOpen: modal?.classList.contains("open") || false,
-      signupSource: modal?.dataset.signupSource || "",
-      noorChecked: !!noor?.checked,
-      kokoChecked: !!koko?.checked,
-      bodyLocked: document.body.style.overflow === "hidden",
-    };
-  });
+  const afterClickChecks = await page.evaluate((emailUiSelector) => ({
+    emailUiCount: document.querySelectorAll(emailUiSelector).length,
+    bodyLocked: document.body.style.overflow === "hidden",
+  }), EMAIL_UI_SELECTOR);
 
   await page.close();
   const failures = [];
-  if (staticChecks.missingSources.length) failures.push(`missing_sources:${staticChecks.missingSources.join(",")}`);
+  if (staticChecks.sampleCtas.length < REQUIRED_SAMPLE_CTAS) failures.push(`missing_sample_ctas:${staticChecks.sampleCtas.length}<${REQUIRED_SAMPLE_CTAS}`);
+  if (staticChecks.sampleCtas.some((cta) => cta.href !== "/sample/noor" || !cta.text)) failures.push("bad_sample_cta");
+  if (staticChecks.emailUiCount) failures.push(`email_ui_present:${staticChecks.emailUiCount}`);
+  if (staticChecks.hasContactEmail) failures.push("contact_email_present");
   if (!staticChecks.hasNoorLeadMagnet) failures.push("missing_noor_lead_magnet");
   if (staticChecks.leadMagnetVariant !== "weekly-sample-v2") failures.push(`bad_lead_magnet_variant:${staticChecks.leadMagnetVariant || "none"}`);
   if (staticChecks.leadMagnetItems < 6) failures.push(`short_noor_lead_magnet:${staticChecks.leadMagnetItems}`);
-  if (staticChecks.sampleCtaGroup !== "noor") failures.push(`bad_sample_cta_group:${staticChecks.sampleCtaGroup || "none"}`);
+  if (staticChecks.sampleCtaHref !== "/sample/noor") failures.push(`bad_sample_cta_href:${staticChecks.sampleCtaHref || "none"}`);
   const expectedDownloadHref = "/download/noor-worksheet-sample?source_id=noor_lead_magnet_pdf&creator=fursay&placement=noor_lead_magnet_pdf";
   if (staticChecks.sampleDownload.href !== expectedDownloadHref) failures.push(`bad_sample_download_href:${staticChecks.sampleDownload.href || "none"}`);
   if (staticChecks.sampleDownload.href?.startsWith("/downloads/")) failures.push(`sample_download_uses_raw_pdf_href:${staticChecks.sampleDownload.href}`);
   if (!staticChecks.sampleDownload.download) failures.push("sample_download_missing_download_attr");
   if (staticChecks.sampleDownload.stage !== "noor_lead_magnet_pdf") failures.push(`bad_sample_download_stage:${staticChecks.sampleDownload.stage || "none"}`);
-  if (staticChecks.sampleDownload.source !== "noor_lead_magnet_pdf") failures.push(`bad_sample_download_source:${staticChecks.sampleDownload.source || "none"}`);
+  if (staticChecks.sampleDownload.source) failures.push(`sample_download_signup_source_present:${staticChecks.sampleDownload.source}`);
   if (staticChecks.sampleInterest.pack !== "noor") failures.push(`bad_sample_interest_pack:${staticChecks.sampleInterest.pack || "none"}`);
   if (staticChecks.sampleInterest.stage !== "lead_magnet_after_pdf") failures.push(`bad_sample_interest_stage:${staticChecks.sampleInterest.stage || "none"}`);
-  if (staticChecks.sampleInterest.source !== "noor_lead_magnet_interest_after_pdf") failures.push(`bad_sample_interest_source:${staticChecks.sampleInterest.source || "none"}`);
+  if (staticChecks.sampleInterest.source) failures.push(`sample_interest_signup_source_present:${staticChecks.sampleInterest.source}`);
   if (!/(sample pack|樣張|نموذج)/i.test(staticChecks.leadMagnetText)) failures.push("lead_magnet_missing_sample_copy");
   if (!/(ready|準備好|جاهزة)/i.test(staticChecks.leadMagnetText)) failures.push("lead_magnet_missing_delivery_copy");
   if (!/(free|免費|مجانية)/i.test(staticChecks.leadMagnetText)) failures.push("lead_magnet_missing_free_copy");
   if (!/(receive|收到|تصلكم|ستصلكم|ستصل)/i.test(staticChecks.leadMagnetText)) failures.push("lead_magnet_missing_receive_copy");
-  if (!staticChecks.hasNoorCheckbox) failures.push("missing_noor_checkbox");
-  if (!staticChecks.hasSubscribeForm) failures.push("missing_subscribe_form");
   if (staticChecks.horizontalOverflow > 2) failures.push(`horizontal_overflow:${staticChecks.horizontalOverflow}`);
-  if (!clicked) failures.push("episode_story_pack_cta_not_found");
-  if (!modalChecks.modalOpen) failures.push("modal_not_open");
-  if (modalChecks.signupSource !== "arabic_episode_story_pack") failures.push(`wrong_signup_source:${modalChecks.signupSource}`);
-  if (!modalChecks.noorChecked) failures.push("noor_not_preselected");
-  if (modalChecks.kokoChecked) failures.push("koko_unexpectedly_checked");
-  if (!modalChecks.bodyLocked) failures.push("body_not_locked");
+  if (!clicked) failures.push("sample_cta_not_found");
+  if (afterClickChecks.emailUiCount) failures.push(`email_ui_after_sample_click:${afterClickChecks.emailUiCount}`);
+  if (afterClickChecks.bodyLocked) failures.push("body_locked_after_sample_click");
   if (apiCalls.length) failures.push("api_called_before_submit");
   const pdf = await readBytes(baseUrl, "/downloads/noor-worksheet-sample.pdf");
   if (!pdf.ok) {
@@ -191,7 +180,7 @@ async function checkPage(browser, baseUrl, path) {
     ok: failures.length === 0,
     failures,
     staticChecks,
-    modalChecks,
+    afterClickChecks,
     safety: {
       noFormSubmit: true,
       noMailerLiteCall: apiCalls.length === 0,
@@ -215,7 +204,7 @@ async function main() {
     } catch (pageError) {
       const message = pageError instanceof Error ? pageError.message : String(pageError);
       errors.push({ path, error: message });
-      results.push({ path, ok: false, failures: ["page_check_exception"], staticChecks: {}, modalChecks: {},
+      results.push({ path, ok: false, failures: ["page_check_exception"], staticChecks: {}, afterClickChecks: {},
         safety: { noFormSubmit: true, noMailerLiteCall: true, noSecretRead: true, baseUrl } });
     } finally {
       if (browser) await browser.close().catch(() => {});

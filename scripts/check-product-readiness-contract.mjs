@@ -143,13 +143,13 @@ async function main() {
       requireContains(failures, pagePath, html, `data-product-sample-download="${spec.pack}"`, "tracked_download");
       requireContains(failures, pagePath, html, `data-product-interest="${spec.pack}"`, "interest_cta");
       requireContains(failures, pagePath, html, "data-interest-stage=", "interest_stage");
-      requireContains(failures, pagePath, html, "data-signup-source=", "signup_source");
+      if (html.includes("data-signup-source=")) failures.push(`${pagePath}:signup_source_present`);
       requireContains(failures, pagePath, html, "placement=presale_page_pdf_download", "download_placement");
       requireContains(failures, pagePath, html, "sample-preview", "sample_preview");
       requireContains(failures, pagePath, html, "brand-grid-3", "three_steps");
       requireContains(failures, pagePath, html, "brand-faq", "faq");
       requireContains(failures, pagePath, html, `${locale.prefix}/support`, "support_link");
-      requireContains(failures, pagePath, html, "id=\"subscribeModal\"", "subscribe_modal");
+      if (html.includes("subscribeModal")) failures.push(`${pagePath}:subscribe_modal_present`);
       if (count(html, /<link rel="alternate" hreflang=/g) !== 4) failures.push(`${pagePath}:hreflang_count`);
       const jsonLd = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((match) => JSON.parse(match[1]));
       const corpus = JSON.stringify(jsonLd);
@@ -168,7 +168,7 @@ async function main() {
       checkedPages.push(pagePath);
       checkNoCheckout(failures, pagePath, html);
       requireContains(failures, pagePath, html, "policy-brand-page", "policy_body");
-      requireContains(failures, pagePath, html, "contact@fursay.com", "support_email");
+      if (/contact@fursay\.com|mailto:/.test(html)) failures.push(`${pagePath}:support_email_present`);
       if (count(html, /<link rel="alternate" hreflang=/g) !== 4) failures.push(`${pagePath}:hreflang_count`);
       if (policy === "privacy") {
         const localizedNeedle = locale.key === "en" ? "Anonymous interaction signals" : locale.key === "zh" ? "匿名互動訊號" : "إشارات تفاعل مجهولة";

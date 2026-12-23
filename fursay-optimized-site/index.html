@@ -128,9 +128,9 @@
 <link rel="stylesheet" href="/css/editorial-20261102-v1.css"><link rel="stylesheet" href="/css/site-accessibility-20261002-v1.css"><link rel="stylesheet" href="/css/desktop-hero-layout-20261003-v1.css"><link rel="stylesheet" href="/css/home-fonts-20261004-v1.css"><style>@media (max-width: 900px) { html { --editorial-nav-height: 99px; } }
 @media (min-width: 1200px) { body.world-home .hero h1 { min-height: 3lh; } }
 .hp-field { position:absolute; width:1px; height:1px; margin:-1px; padding:0; border:0; overflow:hidden; clip:rect(0 0 0 0); clip-path:inset(50%); white-space:nowrap; }</style>
-<link rel="stylesheet" href="/css/inline-subscribe-20261101.css"><style>
+<style>
 #weekly-pack .story-pick-inner { display:block; }
-#weekly-pack .inline-subscribe { margin: 1.25rem auto; }
+
 .home-pack-cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin-top:1.5rem; }
 .home-pack-cards article { background:#fff; border-radius:16px; padding:1.25rem; }
 .home-pack-cards h3 { margin:0 0 .75rem; }
@@ -203,7 +203,7 @@
         <div class="hero-buttons">
           <a href="#channels" class="btn btn-primary">Choose a story</a>
           <a href="#weekly-pack" class="btn btn-secondary">Explore free samples</a>
-          <button class="btn btn-link" data-open-subscribe="koko" data-signup-source="home_koko_weekly_pack" aria-haspopup="dialog" aria-controls="subscribeModal">Get the Koko pack</button>
+          <a href="/sample/koko" class="btn btn-link">Get the Koko pack</a>
         </div>
         <a href="#channels" class="fs-scroll-hint">Scroll to explore both story worlds ↓</a>
       </div>
@@ -347,9 +347,9 @@
             <svg class="home-focus-icon" aria-hidden="true"><use href="/images/brand-icons.svg#sample"></use></svg><h3>Printable previews</h3>
             <p>Read family guides, try free PDF samples, and choose optional adult email updates.</p>
             <div class="home-explore-actions">
-              <a class="btn btn-outline" href="/products?utm_source=home&amp;utm_medium=site&amp;utm_campaign=product_interest_validation&amp;utm_content=home_product_info" data-product-info-link="all" data-interest-stage="info_page" data-signup-source="home_product_info">View both previews</a>
-              <button class="btn btn-outline home-koko-printable-interest" data-product-interest="koko" data-interest-stage="home_sample_printable_interest" data-signup-source="home_koko_sample_printable_interest" aria-haspopup="dialog" aria-controls="subscribeModal">Join waitlist</button>
-              <button class="btn btn-outline" data-product-interest="noor" data-interest-stage="waitlist" data-signup-source="product_interest_noor_worksheet" aria-haspopup="dialog" aria-controls="subscribeModal">Nour interest list</button>
+              <a class="btn btn-outline" href="/products?utm_source=home&amp;utm_medium=site&amp;utm_campaign=product_interest_validation&amp;utm_content=home_product_info" data-product-info-link="all" data-interest-stage="info_page">View both previews</a>
+              <button class="btn btn-outline home-koko-printable-interest" data-product-interest="koko" data-interest-stage="home_sample_printable_interest">Join waitlist</button>
+              <button class="btn btn-outline" data-product-interest="noor" data-interest-stage="waitlist">Nour interest list</button>
             </div>
           </article>
           <article class="home-explore-card reveal">
@@ -385,7 +385,7 @@
             <div class="faq-list">
               <details class="faq-item reveal">
                 <summary>Is it really free?</summary>
-                <div class="faq-answer">Yes. The story videos are free to watch, and the story pack is free to receive by email. If you want to help, share a story with another family.</div>
+                <div class="faq-answer">Yes. The story videos are free to watch, and the story pack is free to receive by use the support page. If you want to help, share a story with another family.</div>
               </details>
               <details class="faq-item reveal">
                 <summary>What ages is this for?</summary>
@@ -419,16 +419,16 @@
     <div class="fs-act-shell">
       <div class="fs-act-card">
         <div class="fs-act-kicker">Act 06 · Free Story Pack</div>
-        <div class="story-pick-inner reveal"><p>Download your free printable now with no email required, and join the email list below for occasional story packs and first access when the full product launches (Chinese-only, at most one email a week).</p>
+        <div class="story-pick-inner reveal"><p>Download your free printable now.</p>
           <div>
             <span class="story-pick-kicker">Free story-time sample</span>
             <h2>Try one story pack before you join anything.</h2>
             <p>Preview an activity, download the Koko PDF, or open Nour's story path. The free sample needs no email signup.</p>
           </div>
-          <section class="inline-subscribe" aria-labelledby="inline-subscribe-title"><h2 id="inline-subscribe-title">Get this week’s story pack</h2><p>One story, bilingual phrases, parent questions, and a printable activity.</p><form data-subscribe-placement="home_mid" data-signup-source="home_mid"><div class="hp-field" aria-hidden="true"><label for="inline-website">Website</label><input type="text" id="inline-website" name="website" tabindex="-1" autocomplete="off"></div><div class="modal-field"><label for="inline-email">Email address</label><input type="email" id="inline-email" autocomplete="email" required></div><fieldset><legend>Send me</legend><label><input type="checkbox" name="groups" value="koko" checked> Koko’s Forest story pack</label><label><input type="checkbox" name="groups" value="noor"> Arabic Kids Chinese story pack</label></fieldset><p class="subscription-note">For parents and caregivers aged 18+. Newsletter emails are in Chinese only — there is no English newsletter. Choose which story world you want updates about. Occasional, at most one email a week. We only use your email address to send these emails; unsubscribe any time. <a href="/privacy">Privacy</a>.</p><button type="submit" class="modal-submit">Send me the free story pack</button><p class="modal-note is-hidden" role="status" aria-live="polite" aria-atomic="true"></p></form></section>
+          
           <div class="home-pack-cards" aria-label="Choose a free story sample">
-            <article><h3>Koko</h3><a class="btn btn-newsletter home-sample-link" data-home-sample-link="koko" href="/product-samples/koko-printable?source_id=home_koko_sample_preview&amp;creator=fursay&amp;placement=home_weekly_pack">Get sample now</a><p><a class="home-koko-pdf-sample" href="/download/koko-printable-sample?source_id=home_koko_printable_pdf&amp;creator=fursay&amp;placement=home_weekly_pack" download data-product-sample-download="koko" data-interest-stage="home_sample_pdf_download" data-signup-source="home_koko_printable_pdf">Download Koko PDF</a></p><button class="home-pack-text" data-open-subscribe="koko" data-signup-source="home_weekly_pack_koko" aria-haspopup="dialog" aria-controls="subscribeModal">Get the Koko pack</button></article>
-            <article><h3>Nour</h3><a class="btn btn-newsletter home-sample-link" data-home-sample-link="noor" href="/product-samples/noor-worksheet?utm_source=home&amp;utm_medium=site&amp;utm_campaign=noor_story_funnel&amp;utm_content=home_noor_sample_link">Preview Nour sample</a><p><a class="home-noor-pdf-sample" href="/download/noor-worksheet-sample?source_id=home_noor_worksheet_pdf&amp;creator=fursay&amp;placement=home_weekly_pack" download data-product-sample-download="noor" data-interest-stage="home_sample_pdf_download" data-signup-source="home_noor_worksheet_pdf">Download Nour PDF</a></p><button class="home-pack-text" data-open-subscribe="noor" data-signup-source="home_weekly_pack_noor" aria-haspopup="dialog" aria-controls="subscribeModal">Get the Nour pack</button></article>
+            <article><h3>Koko</h3><a class="btn btn-newsletter home-sample-link" data-home-sample-link="koko" href="/product-samples/koko-printable?source_id=home_koko_sample_preview&amp;creator=fursay&amp;placement=home_weekly_pack">Get sample now</a><p><a class="home-koko-pdf-sample" href="/download/koko-printable-sample?source_id=home_koko_printable_pdf&amp;creator=fursay&amp;placement=home_weekly_pack" download data-product-sample-download="koko" data-interest-stage="home_sample_pdf_download">Download Koko PDF</a></p><a href="/sample/koko" class="home-pack-text">Get the Koko pack</a></article>
+            <article><h3>Nour</h3><a class="btn btn-newsletter home-sample-link" data-home-sample-link="noor" href="/product-samples/noor-worksheet?utm_source=home&amp;utm_medium=site&amp;utm_campaign=noor_story_funnel&amp;utm_content=home_noor_sample_link">Preview Nour sample</a><p><a class="home-noor-pdf-sample" href="/download/noor-worksheet-sample?source_id=home_noor_worksheet_pdf&amp;creator=fursay&amp;placement=home_weekly_pack" download data-product-sample-download="noor" data-interest-stage="home_sample_pdf_download">Download Nour PDF</a></p><a href="/sample/noor" class="home-pack-text">Get the Nour pack</a></article>
           </div>
         </div>
       </div>
@@ -439,7 +439,7 @@
   </main><footer>
     <div class="f-logo"><svg class="brand-icon" aria-hidden="true"><use href="/images/brand-icons.svg#paw"></use></svg> Fursay</div>
     <div class="footer-kicker">Parent-child bilingual stories, ready to read together</div>
-    <div class="f-links"><a href="/">Home</a><a href="/koko">Koko's Forest</a><a href="/arabic">Arabic Kids Chinese</a><a href="/products">Products</a><a href="/support">Support</a><a href="/privacy">Privacy</a><a href="mailto:contact@fursay.com">Contact</a></div>
+    <div class="f-links"><a href="/">Home</a><a href="/koko">Koko's Forest</a><a href="/arabic">Arabic Kids Chinese</a><a href="/products">Products</a><a href="/support">Support</a><a href="/privacy">Privacy</a></div>
     <div class="f-copy">© 2026 Fursay · fursay.com · Made for calm family story time</div>
   <a href="https://parenttechchecklist.com/?utm_source=fursay&amp;utm_medium=footer&amp;utm_campaign=sister_site">Sister site: ParentTech Checklist — family tech setup guides</a></footer>
 
@@ -464,40 +464,9 @@
   </aside>
 
   <!-- Subscribe Modal -->
-  <div id="subscribeModal" class="modal-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="subscribeModalTitle" tabindex="-1" aria-describedby="subscribeModalDescription">
-    <div class="modal-box">
-      <button class="modal-close" data-close-subscribe aria-label="Close">✕</button>
-      <span class="modal-emoji">📬</span>
-      <h3 class="modal-title" id="subscribeModalTitle">Get the story pack</h3>
-      <p class="modal-sub" id="subscribeModalDescription">One story, one bilingual phrase set, two parent questions, and one printable activity. No spam, ever.</p>
-      <form id="subscribe-form">
-        <div class="hp-field" aria-hidden="true"><label for="sub-website">Website</label><input type="text" id="sub-website" name="website" tabindex="-1" autocomplete="off"></div>
-        <div class="modal-field">
-          <label for="sub-email">Email address</label>
-          <input type="email" id="sub-email" placeholder="you@example.com" required />
-        </div>
-        <div class="modal-field">
-          <label>Send me</label>
-          <div class="modal-checks">
-            <label class="modal-check checked">
-              <input type="checkbox" name="groups" value="koko" checked />
-              <span class="check-dot"></span>
-              Koko's Forest story pack
-            </label>
-            <label class="modal-check">
-              <input type="checkbox" name="groups" value="noor" />
-              <span class="check-dot"></span>
-              Arabic Kids Chinese story pack
-            </label>
-          </div>
-        </div>
-        <p class="subscription-note">For parents and caregivers aged 18+. Newsletter emails are in Chinese only — there is no English newsletter. Choose which story world you want updates about. Occasional, at most one email a week. We only use your email address to send these emails; unsubscribe any time. <a href="/privacy">Privacy</a>.</p><button type="submit" class="modal-submit">Send me the pack</button>
-        <p id="sub-msg" class="modal-note is-hidden" role="status" aria-live="polite" aria-atomic="true"></p>
-      </form>
-    </div>
-  </div>
+  
 
-<script src="/js/site-shared-20261120m-click-inline.js"></script><script src="/js/turnstile-subscribe-20261110-v1.js" defer></script>
+<script src="/js/site-shared-20261120m-click-inline.js"></script>
 <script src="/js/modal-accessibility-20261002-v1.js"></script>
 <script src="/js/uravation-story-20261220-v3.js" defer></script>
 </body>

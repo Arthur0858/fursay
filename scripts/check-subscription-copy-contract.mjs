@@ -41,6 +41,7 @@ for (const page of pages) {
     const samplePromise = { en: /first email[^.]*sample[^.]*confirm/i, zh: /確認訂閱後[^。]*第一封[^。]*樣本/, ar: /الرسالة الأولى[^.]*نموذج قصير[^.]*تأكيد الاشتراك/ }[lang];
     if (samplePromise.test(note)) failures.push(`${page}: sample email promise in subscription note`);
   }
+  if (/mailto:|type="email"|contact@fursay\.com|data-open-subscribe|inline-subscribe/.test(html)) failures.push(`${page}: email UI must not appear on public pages`);
   // Inspect human-readable text, JSON-LD and descriptive attributes, not tracking IDs or URLs.
   const copy = [...html.matchAll(/>([^<>]+)</g)].map(m => m[1]).join('\n') + '\n' + [...html.matchAll(/\b(?:content|aria-label)="([^"]*)"/g)].map(m => m[1]).join('\n');
   const withoutLimit = copy.replace(/at most one email a week/gi, '').replace(/最多每週一封/g, '').replace(/بحد أقصى رسالة واحدة في الأسبوع/g, '');
@@ -50,6 +51,7 @@ for (const file of (await files(join(root, 'js'))).filter(p => p.endsWith('.js')
   const copy = await checkedRead(file);
   if (/weekly story pack|حزمة القصص الأسبوعية|pack (?:has been|was) delivered/i.test(copy)) failures.push(`${file}: invalid subscription copy`);
 }
-if (!forms) failures.push('no signup forms found');
+// Arthur 2026-12-23: no email-related parts on public webpages.
+if (forms) failures.push(`signup forms must not appear on public pages: ${forms}`);
 console.log(JSON.stringify({ ok: !failures.length, mode: baseUrl ? 'live' : 'local', pages: pages.length, forms, failures }, null, 2));
 if (failures.length) process.exitCode = 1;

@@ -6,16 +6,15 @@ import { chromium } from "playwright";
 
 const SITE_DIR = resolve(process.cwd(), "fursay-optimized-site");
 const DEFAULT_OUT = "/tmp/fursay-localized-cta-contract";
+// Arthur 2026-12-23: no email-related parts on public webpages. Subscribe
+// CTAs are free-sample anchors; any email UI in the live DOM is a failure.
+const EMAIL_UI_SELECTOR = '#subscribeModal, #subscribeForm, form[data-subscribe-placement], .inline-subscribe, [data-open-subscribe], [data-signup-source], [data-close-subscribe], input[type="email"], a[href^="mailto:"]';
 const PAGES = [
   {
     path: "/",
     lang: "en",
     kind: "home",
-    required: {
-      home_koko_weekly_pack: "koko",
-      home_weekly_pack_koko: "koko",
-      home_weekly_pack_noor: "noor",
-    },
+    sampleCounts: { koko: 2, noor: 1 },
     samples: {
       koko: {
         path: "/product-samples/koko-printable",
@@ -30,11 +29,7 @@ const PAGES = [
     path: "/zh/",
     lang: "zh-TW",
     kind: "home",
-    required: {
-      home_koko_weekly_pack: "koko",
-      home_weekly_pack_koko: "koko",
-      home_weekly_pack_noor: "noor",
-    },
+    sampleCounts: { koko: 2, noor: 1 },
     samples: {
       koko: {
         path: "/product-samples/koko-printable",
@@ -50,11 +45,7 @@ const PAGES = [
     lang: "ar",
     dir: "rtl",
     kind: "home",
-    required: {
-      home_koko_weekly_pack: "koko",
-      home_weekly_pack_koko: "koko",
-      home_weekly_pack_noor: "noor",
-    },
+    sampleCounts: { koko: 2, noor: 1 },
     samples: {
       koko: {
         path: "/product-samples/koko-printable",
@@ -69,66 +60,39 @@ const PAGES = [
     path: "/koko",
     lang: "en",
     kind: "koko",
-    required: {
-      koko_hero_weekly_pack: "koko",
-      koko_sample_pack_cta: "koko",
-      koko_story_pack_section: "koko",
-    },
+    sampleCounts: { koko: 3 },
   },
   {
     path: "/zh/koko",
     lang: "zh-TW",
     kind: "koko",
-    required: {
-      koko_hero_weekly_pack: "koko",
-      koko_sample_pack_cta: "koko",
-      koko_story_pack_section: "koko",
-    },
+    sampleCounts: { koko: 3 },
   },
   {
     path: "/ar/koko",
     lang: "ar",
     dir: "rtl",
     kind: "koko",
-    required: {
-      koko_hero_weekly_pack: "koko",
-      koko_sample_pack_cta: "koko",
-      koko_story_pack_section: "koko",
-    },
+    sampleCounts: { koko: 3 },
   },
   {
     path: "/arabic",
     lang: "en",
     kind: "noor",
-    required: {
-      arabic_hero_weekly_pack: "noor",
-      arabic_episode_story_pack: "noor",
-      arabic_sample_pack_cta: "noor",
-      arabic_story_pack_section: "noor",
-    },
+    sampleCounts: { noor: 4 },
   },
   {
     path: "/zh/arabic",
     lang: "zh-TW",
     kind: "noor",
-    required: {
-      arabic_hero_weekly_pack: "noor",
-      arabic_episode_story_pack: "noor",
-      arabic_sample_pack_cta: "noor",
-      arabic_story_pack_section: "noor",
-    },
+    sampleCounts: { noor: 4 },
   },
   {
     path: "/ar/arabic",
     lang: "ar",
     dir: "rtl",
     kind: "noor",
-    required: {
-      arabic_hero_weekly_pack: "noor",
-      arabic_episode_story_pack: "noor",
-      arabic_sample_pack_cta: "noor",
-      arabic_story_pack_section: "noor",
-    },
+    sampleCounts: { noor: 4 },
   },
 ];
 
@@ -208,53 +172,38 @@ async function checkPage(browser, baseUrl, spec) {
   await page.goto(`${baseUrl}${spec.path}`, { waitUntil: "domcontentloaded", timeout: 45000 });
   await page.waitForLoadState("networkidle", { timeout: 8000 }).catch(() => {});
 
-  const data = await page.evaluate((expected) => {
+  const data = await page.evaluate((emailUiSelector) => {
     const q = (selector) => [...document.querySelectorAll(selector)];
-    const ctas = q("[data-open-subscribe][data-signup-source]").map((el) => ({
-      pack: el.getAttribute("data-open-subscribe") || "",
-      source: el.getAttribute("data-signup-source") || "",
+    const sampleCtas = q('a[href="/sample/koko"], a[href="/sample/noor"]').map((el) => ({
+      pack: el.getAttribute("href").endsWith("/noor") ? "noor" : "koko",
+      href: el.getAttribute("href") || "",
       text: el.textContent.trim().replace(/\s+/g, " "),
     }));
     const sampleLinks = q(".home-sample-link[data-home-sample-link]").map((el) => ({
       pack: el.getAttribute("data-home-sample-link") || "",
       href: el.getAttribute("href") || "",
     }));
-    const groupInputs = q('#subscribeModal input[name="groups"]').map((input) => ({
-      value: input.getAttribute("value") || "",
-      checked: input.checked,
-    }));
-    const legacyChannelInputs = q('#subscribeModal input[name="channel"]').map((input) => input.getAttribute("value") || "");
-    const close = document.querySelector("#subscribeModal [data-close-subscribe]");
     return {
       lang: document.documentElement.lang || "",
       dir: document.documentElement.dir || "",
-      ctas,
+      sampleCtas,
       sampleLinks,
-      groupInputs,
-      legacyChannelInputs,
-      hasForm: !!document.querySelector("#subscribeModal form"),
-      closeLabel: close?.getAttribute("aria-label") || "",
-      submitText: document.querySelector("#subscribeModal [type='submit']")?.textContent.trim().replace(/\s+/g, " ") || "",
-      expected,
+      emailUiCount: q(emailUiSelector).length,
+      hasContactEmail: document.body.textContent.includes("contact@fursay.com"),
     };
-  }, spec);
+  }, EMAIL_UI_SELECTOR);
 
   const failures = [];
   if (data.lang !== spec.lang) failures.push(`bad_lang:${data.lang || "none"}`);
   if ((spec.dir || "") !== data.dir) failures.push(`bad_dir:${data.dir || "none"}`);
-  if (!data.hasForm) failures.push("missing_subscribe_form");
-  if (!data.closeLabel) failures.push("missing_modal_close_label");
-  if (!data.submitText) failures.push("missing_modal_submit_text");
-  if (data.legacyChannelInputs.length) failures.push(`legacy_channel_inputs:${data.legacyChannelInputs.join(",")}`);
-  const groupValues = data.groupInputs.map((input) => input.value).sort();
-  if (groupValues.join(",") !== "koko,noor") failures.push(`bad_group_values:${groupValues.join(",") || "none"}`);
-
-  for (const [source, pack] of Object.entries(spec.required)) {
-    const cta = data.ctas.find((item) => item.source === source);
-    if (!cta) {
-      failures.push(`missing_cta:${source}`);
-    } else if (cta.pack !== pack) {
-      failures.push(`bad_cta_pack:${source}:${cta.pack || "none"}`);
+  if (data.emailUiCount) failures.push(`email_ui_present:${data.emailUiCount}`);
+  if (data.hasContactEmail) failures.push("contact_email_present");
+  for (const [pack, count] of Object.entries(spec.sampleCounts)) {
+    const found = data.sampleCtas.filter((cta) => cta.pack === pack);
+    if (found.length < count) failures.push(`missing_sample_cta:${pack}:${found.length}<${count}`);
+    for (const cta of found) {
+      if (cta.href !== `/sample/${pack}`) failures.push(`bad_sample_cta_href:${pack}:${cta.href || "none"}`);
+      if (!cta.text) failures.push(`empty_sample_cta_text:${pack}`);
     }
   }
 
@@ -279,34 +228,38 @@ async function checkPage(browser, baseUrl, spec) {
     }
   }
 
-  for (const [source, pack] of Object.entries(spec.required)) {
-    await page.evaluate((ctaSource) => {
-      document.querySelector(`[data-signup-source="${ctaSource}"]`)?.click();
-    }, source);
-    const modal = await page.evaluate(() => ({
-      open: document.querySelector("#subscribeModal")?.classList.contains("open") || false,
-      signupSource: document.querySelector("#subscribeModal")?.dataset.signupSource || "",
-      preselect: document.querySelector("#subscribeModal")?.dataset.preselect || "",
-      checked: [...document.querySelectorAll('#subscribeModal input[name="groups"]:checked')].map((input) => input.value).sort(),
-    }));
-    if (!modal.open) failures.push(`modal_not_open:${source}`);
-    if (modal.signupSource !== source) failures.push(`bad_signup_source:${source}:${modal.signupSource || "none"}`);
-    if (modal.preselect !== pack) failures.push(`bad_preselect:${source}:${modal.preselect || "none"}`);
-    if (modal.checked.join(",") !== pack) failures.push(`bad_checked_group:${source}:${modal.checked.join(",") || "none"}`);
-    await page.evaluate(() => window.closeSubscribeModal && window.closeSubscribeModal());
+  // Clicking a free-sample CTA must not open any email UI (navigation is
+  // blocked in-page so the check stays on the localized landing page).
+  for (const pack of Object.keys(spec.sampleCounts)) {
+    const clicked = await page.evaluate((ctaPack) => {
+      document.addEventListener("click", (event) => {
+        if (event.target.closest?.('a[href^="/sample/"]')) event.preventDefault();
+      }, { capture: true, once: true });
+      const target = document.querySelector(`a[href="/sample/${ctaPack}"]`);
+      if (!target) return false;
+      target.click();
+      return true;
+    }, pack);
+    if (!clicked) failures.push(`sample_cta_not_clickable:${pack}`);
+    const afterClick = await page.evaluate((emailUiSelector) => ({
+      emailUiCount: document.querySelectorAll(emailUiSelector).length,
+      bodyLocked: document.body.style.overflow === "hidden",
+    }), EMAIL_UI_SELECTOR);
+    if (afterClick.emailUiCount) failures.push(`email_ui_after_sample_click:${pack}:${afterClick.emailUiCount}`);
+    if (afterClick.bodyLocked) failures.push(`body_locked_after_sample_click:${pack}`);
   }
 
+  // Legacy ?subscribe= deep links must land on the page with no email UI.
   await page.goto(`${baseUrl}${spec.path}?subscribe=${spec.kind === "noor" ? "noor" : "koko"}`, { waitUntil: "domcontentloaded", timeout: 45000 });
   await page.waitForTimeout(250);
-  const deepLink = await page.evaluate(() => ({
-    open: document.querySelector("#subscribeModal")?.classList.contains("open") || false,
-    checked: [...document.querySelectorAll('#subscribeModal input[name="groups"]:checked')].map((input) => input.value).sort(),
-    source: document.querySelector("#subscribeModal")?.dataset.signupSource || "",
-  }));
-  const expectedDeepLinkPack = spec.kind === "noor" ? "noor" : "koko";
-  if (!deepLink.open) failures.push("deeplink_modal_not_open");
-  if (deepLink.checked.join(",") !== expectedDeepLinkPack) failures.push(`deeplink_bad_checked:${deepLink.checked.join(",") || "none"}`);
-  if (deepLink.source !== `url_subscribe_${expectedDeepLinkPack}`) failures.push(`deeplink_bad_source:${deepLink.source || "none"}`);
+  const deepLink = await page.evaluate((emailUiSelector) => ({
+    emailUiCount: document.querySelectorAll(emailUiSelector).length,
+    sampleCtaCount: document.querySelectorAll('a[href="/sample/koko"], a[href="/sample/noor"]').length,
+    bodyLocked: document.body.style.overflow === "hidden",
+  }), EMAIL_UI_SELECTOR);
+  if (deepLink.emailUiCount) failures.push(`deeplink_email_ui_present:${deepLink.emailUiCount}`);
+  if (!deepLink.sampleCtaCount) failures.push("deeplink_missing_sample_cta");
+  if (deepLink.bodyLocked) failures.push("deeplink_body_locked");
   if (apiCalls.length) failures.push("api_called_before_submit");
 
   await page.close();

@@ -8,7 +8,7 @@ const PAGES = [
     path: "/",
     file: "index.html",
     lang: "en",
-    footer: ["/", "/koko", "/arabic", "mailto:contact@fursay.com"],
+    footer: ["/", "/koko", "/arabic"],
     sections: ["channels", "recommended-books", "rhythm", "weekly-pack", "explore-more", "parents", "faq"],
     absentSections: ["videos", "printable-packs", "booklist"],
     navAnchors: ["channels", "rhythm", "weekly-pack"],
@@ -26,7 +26,7 @@ const PAGES = [
     path: "/zh/",
     file: "zh/index.html",
     lang: "zh-TW",
-    footer: ["/zh/", "/zh/koko", "/zh/arabic", "mailto:contact@fursay.com"],
+    footer: ["/zh/", "/zh/koko", "/zh/arabic"],
     sections: ["channels", "recommended-books", "rhythm", "weekly-pack", "explore-more", "parents", "faq"],
     absentSections: ["home-learning-plan", "bilingual-search-guide", "videos", "printable-packs", "booklist"],
     navAnchors: ["channels", "rhythm", "weekly-pack"],
@@ -45,7 +45,7 @@ const PAGES = [
     file: "ar/index.html",
     lang: "ar",
     dir: "rtl",
-    footer: ["/ar/", "/ar/koko", "/ar/arabic", "mailto:contact@fursay.com"],
+    footer: ["/ar/", "/ar/koko", "/ar/arabic"],
     sections: ["channels", "recommended-books", "rhythm", "weekly-pack", "explore-more", "parents", "faq"],
     absentSections: ["videos", "printable-packs", "booklist"],
     navAnchors: ["channels", "rhythm", "weekly-pack"],
@@ -64,7 +64,7 @@ const PAGES = [
     file: "koko.html",
     lang: "en",
     pack: "koko",
-    footer: ["/", "/koko", "/arabic", "mailto:contact@fursay.com"],
+    footer: ["/", "/koko", "/arabic"],
     sections: ["videos", "learn", "characters", "subscribe", "booklist"],
     navAnchors: ["videos", "learn", "characters", "subscribe"],
     leadSelector: "koko-lead-magnet",
@@ -77,7 +77,7 @@ const PAGES = [
     file: "zh/koko.html",
     lang: "zh-TW",
     pack: "koko",
-    footer: ["/zh/", "/zh/koko", "/zh/arabic", "mailto:contact@fursay.com"],
+    footer: ["/zh/", "/zh/koko", "/zh/arabic"],
     sections: ["videos", "learn", "characters", "subscribe", "booklist"],
     navAnchors: ["videos", "learn", "characters", "subscribe"],
     leadSelector: "koko-lead-magnet",
@@ -91,7 +91,7 @@ const PAGES = [
     lang: "ar",
     dir: "rtl",
     pack: "koko",
-    footer: ["/ar/", "/ar/koko", "/ar/arabic", "mailto:contact@fursay.com"],
+    footer: ["/ar/", "/ar/koko", "/ar/arabic"],
     sections: ["videos", "learn", "characters", "subscribe", "booklist"],
     navAnchors: ["videos", "learn", "characters", "subscribe"],
     leadSelector: "koko-lead-magnet",
@@ -111,7 +111,7 @@ const PAGES = [
     file: "arabic.html",
     lang: "en",
     pack: "noor",
-    footer: ["/", "/koko", "/arabic", "mailto:contact@fursay.com"],
+    footer: ["/", "/koko", "/arabic"],
     sections: ["episodes", "learn", "characters", "subscribe", "booklist"],
     navAnchors: ["episodes", "learn", "characters", "subscribe"],
     leadSelector: "noor-lead-magnet",
@@ -124,7 +124,7 @@ const PAGES = [
     file: "zh/arabic.html",
     lang: "zh-TW",
     pack: "noor",
-    footer: ["/zh/", "/zh/koko", "/zh/arabic", "mailto:contact@fursay.com"],
+    footer: ["/zh/", "/zh/koko", "/zh/arabic"],
     sections: ["episodes", "learn", "characters", "subscribe", "booklist"],
     navAnchors: ["episodes", "learn", "characters", "subscribe"],
     leadSelector: "noor-lead-magnet",
@@ -138,7 +138,7 @@ const PAGES = [
     lang: "ar",
     dir: "rtl",
     pack: "noor",
-    footer: ["/ar/", "/ar/koko", "/ar/arabic", "mailto:contact@fursay.com"],
+    footer: ["/ar/", "/ar/koko", "/ar/arabic"],
     sections: ["episodes", "learn", "characters", "subscribe", "booklist"],
     navAnchors: ["episodes", "learn", "characters", "subscribe"],
     leadSelector: "noor-lead-magnet",
@@ -253,6 +253,8 @@ function checkPage(page, html) {
   for (const href of page.footer || []) {
     if (!footerHrefs.includes(href)) failures.push(`footer_missing:${href}`);
   }
+  // Arthur 2026-12-23: no email-related parts on public webpages.
+  if (/mailto:|type="email"|contact@fursay\.com/.test(html)) failures.push("email_ui_present");
 
   if (page.leadSelector) {
     const leadOpen = html.match(new RegExp(`<[^>]+class=(["'])[^"']*${page.leadSelector}[^"']*\\1[^>]*>`, "i"))?.[0] || "";

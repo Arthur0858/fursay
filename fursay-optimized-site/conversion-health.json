@@ -2,11 +2,11 @@
   "site": "Fursay",
   "origin": "https://fursay.com",
   "platform": "cloudflare-workers-static-assets",
-  "updatedAt": "2026-11-20",
+  "updatedAt": "2026-12-23",
   "source": {
-    "branch": "codex/o3-ga4-20261120",
-    "commit": "cb1c20a",
-    "summary": "Merge pull request #64 from Arthur0858/n2-koko-layout"
+    "branch": "main",
+    "commit": "b4526f1",
+    "summary": "feat: P0-2 zh free-story-pack + P0-3 ar parents landing pages (agy)"
   },
   "measurement": {
     "anonymousEventEndpoint": "https://fursay.com/api/event",

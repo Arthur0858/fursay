@@ -506,7 +506,7 @@ publicShareCopied: 'Share link copied'
 }
 
 function subscribeActionHtml(text, pack, label, source) {
-return '<button type="button" class="share-subscribe" data-open-subscribe="' + pack + '" data-signup-source="' + source + '">' + label + '</button>';
+return '<a class="share-subscribe" href="/sample/' + pack + '">' + label + '</a>'; // no-email free sample CTA (Arthur 2026-12-23)
 }
 
 function shareUrl() {

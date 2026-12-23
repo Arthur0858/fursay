@@ -85,7 +85,7 @@ async function mainRun() {
     if (editorialLinks < 2 || editorialLinks > 4) failures.push(`${path}:editorial_links:${editorialLinks}`);
     const schemaItems = schemas(html); const types = new Set(schemaItems.map((item) => item["@type"]));
     const org = schemaItems.find((item) => item["@type"] === "Organization"); const article = schemaItems.find((item) => item["@type"] === "Article");
-    if (!types.has("Article") || !types.has("BreadcrumbList") || !org?.contactPoint || !article?.datePublished || !article?.dateModified) failures.push(`${path}:schema_types_or_responsibility`);
+    if (!types.has("Article") || !types.has("BreadcrumbList") || !org?.url || org?.email || org?.contactPoint?.email || !article?.datePublished || !article?.dateModified) failures.push(`${path}:schema_types_or_responsibility`);
     const revision = html.match(/<p data-guide-revision>([\s\S]*?)<\/p>/i)?.[1] || "";
     if (!revision || revisions.has(revision)) failures.push(`${path}:revision_missing_or_duplicate`); else revisions.add(revision);
   }

@@ -278,6 +278,36 @@
       }
     },
     {
+      "key": "guide-nour-name-in-chinese",
+      "route": "/guides/nour-name-in-chinese",
+      "type": "editorialGuide",
+      "localizedRoutes": {
+        "en": "/guides/nour-name-in-chinese",
+        "zh-TW": "/zh/guides/nour-name-in-chinese",
+        "ar": "/ar/guides/nour-name-in-chinese"
+      }
+    },
+    {
+      "key": "guide-nour-and-zayd",
+      "route": "/guides/nour-and-zayd",
+      "type": "editorialGuide",
+      "localizedRoutes": {
+        "en": "/guides/nour-and-zayd",
+        "zh-TW": "/zh/guides/nour-and-zayd",
+        "ar": "/ar/guides/nour-and-zayd"
+      }
+    },
+    {
+      "key": "guide-do-you-write-tone-marks",
+      "route": "/guides/do-you-write-tone-marks",
+      "type": "editorialGuide",
+      "localizedRoutes": {
+        "en": "/guides/do-you-write-tone-marks",
+        "zh-TW": "/zh/guides/do-you-write-tone-marks",
+        "ar": "/ar/guides/do-you-write-tone-marks"
+      }
+    },
+    {
       "key": "guide-bilingual-bedtime-books-for-toddlers",
       "route": "/guides/bilingual-bedtime-books-for-toddlers",
       "type": "editorialGuide",

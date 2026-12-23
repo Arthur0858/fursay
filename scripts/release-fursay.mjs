@@ -9,6 +9,7 @@ import { writeBrandProductsBundle } from "./fursay-brand-pages.mjs";
 import { editorialSitemapEntries, writeEditorialBundle } from "./fursay-editorial-pages.mjs";
 import { writeLandingBundle } from "./fursay-landing-pages.mjs";
 import { generateSitemapLastmods } from "./generate-sitemap-lastmods.mjs";
+import { stripEmailUi } from "./strip-email-ui.mjs";
 
 const stamp = new Date().toISOString().replace(/[:.]/g, "-");
 
@@ -448,6 +449,40 @@ function applyHomeKokoInlineSubscribe(siteDir) {
   }
 }
 
+// Arthur 2026-12-23: no email-related parts on public webpages (contact
+// email, newsletter/subscription blocks, footer email). Strip after all
+// generators run so regeneration cannot re-add them; subscribe CTAs become
+// no-email free-sample links.
+function applyStripEmailUi(siteDir) {
+  for (const relativePath of htmlFilesUnder(siteDir).sort()) {
+    const file = resolve(siteDir, relativePath);
+    let html = stripEmailUi(readFileSync(file, "utf8"));
+    const locale = relativePath.startsWith("zh/") ? "zh" : relativePath.startsWith("ar/") ? "ar" : "en";
+    const freePack = locale === "zh" ? "/zh/free-story-pack" : locale === "ar" ? "/ar/free-chinese-story-pack" : "/products";
+    html = html
+      .replace(/\sdata-signup-source="[^"]*"/g, "")
+      .replace(/\saria-haspopup="dialog"\saria-controls="subscribeModal"/g, "")
+      .replace(/\saria-controls="subscribeModal"/g, "")
+      .replaceAll('href="#inline-subscribe-title"', `href="${freePack}"`)
+      .replaceAll('href="#parent-email"', `href="${freePack}"`)
+      .replace(/contact@fursay\.com/g, "")
+      .replace(/emailing\s*\./g, "using the support page.")
+      .replace(/email\s*\./g, "use the support page.")
+      .replace(/寄信至\s*，/g, "透過支援頁聯絡，")
+      .replace(/寄信至\s*。/g, "透過支援頁聯絡。")
+      .replace(/راسلوا\s*\./g, "استخدموا صفحة الدعم.")
+      .replace(/عبر\s*\./g, "عبر صفحة الدعم.")
+      .replace("Download your free printable now with no email required, and join the email list below for occasional story packs and first access when the full product launches (Chinese-only, at most one email a week).", "Download your free printable now.")
+      .replaceAll("先領一份免費故事包，再決定要不要訂閱", "先領一份免費故事包")
+      .replaceAll("先領一份免費樣本，再決定要不要訂閱", "先領一份免費樣本")
+      .replaceAll("18+ 家長 email 訂閱", "免費故事包")
+      .replaceAll("家長 email 表單", "免費故事包")
+      .replace("General contact Email and include", "General contact Use the support page and include")
+      .replace("Email and include the page URL", "Use the support page and include the page URL");
+    writeFileSync(file, html);
+  }
+}
+
 function writeReleaseManifest({ localArtifactsOnly = false } = {}) {
   const siteDir = resolve(process.cwd(), "fursay-optimized-site");
   const siteStructure = readJson(resolve(siteDir, "data/site-structure.json"));
@@ -695,9 +730,8 @@ function writeReleaseManifest({ localArtifactsOnly = false } = {}) {
   writeSiteHealthManifest(siteDir);
   applyAccessibilityEnhancements(siteDir);
   applyDesktopHeroLayout(siteDir);
-  applyHomeKokoInlineSubscribe(siteDir);
-  applyTurnstileSubscribeAsset(siteDir);
   unifyNavigation(siteDir);
+  applyStripEmailUi(siteDir);
   // Generated and hand-maintained public HTML share the same GA head.
   const gaHead = "<script async src=\"https://www.googletagmanager.com/gtag/js?id=G-4CVTMWFRQN\"></script>\n<script defer src=\"/js/ga4-20261120o.js\"></script>\n";
   for (const relative of htmlFilesUnder(siteDir)) {

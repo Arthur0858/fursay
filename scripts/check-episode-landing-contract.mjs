@@ -216,7 +216,8 @@ function checkEpisode(episode, html) {
   for (const word of episode.words) {
     if (!words.includes(word)) failures.push(`${episode.path}:missing_word:${word}`);
   }
-  if (!html.includes(`data-open-subscribe="${episode.pack}"`)) failures.push(`${episode.path}:missing_subscribe_cta`);
+  if (!html.includes(`/sample/${episode.pack}`)) failures.push(`${episode.path}:missing_free_sample_cta`);
+  if (/data-open-subscribe|mailto:|type="email"|contact@fursay\.com/.test(html)) failures.push(`${episode.path}:email_ui_present`);
   if (!html.includes(`utm_campaign=${episode.campaign}`)) failures.push(`${episode.path}:missing_campaign`);
   if (episode.pack === "koko") {
     const expectedSource = episode.lang === "zh-TW"
@@ -226,7 +227,7 @@ function checkEpisode(episode, html) {
         : "episode_koko_feelings_printable_interest";
     if (!html.includes('data-product-interest="koko"')) failures.push(`${episode.path}:missing_koko_product_interest_cta`);
     if (!html.includes('data-interest-stage="episode_pack_interest"')) failures.push(`${episode.path}:missing_episode_pack_interest_stage`);
-    if (!html.includes(`data-signup-source="${expectedSource}"`)) failures.push(`${episode.path}:missing_episode_pack_interest_source`);
+    if (html.includes("data-signup-source=")) failures.push(`${episode.path}:signup_source_present`);
   }
   const links = bookLinks(html);
   if (links.length < 2) failures.push(`${episode.path}:book_link_count:${links.length}<2`);

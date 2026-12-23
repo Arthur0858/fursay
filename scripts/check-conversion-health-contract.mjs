@@ -26,9 +26,10 @@ const PAGES = [
   { path: "/zh/episodes/noor-greetings" },
   { path: "/ar/episodes/noor-greetings" },
 ];
+// Arthur 2026-12-23: no email-related parts on public webpages, so pages
+// must not emit subscribe events; the manifest list below still records the
+// full historical event vocabulary.
 const BASE_REQUIRED_EVENTS = [
-  "fursay_subscribe_open_click",
-  "fursay_subscribe_modal_open",
   "fursay_affiliate_click",
   "fursay_outbound_click",
   "fursay_share_click",
@@ -36,6 +37,19 @@ const BASE_REQUIRED_EVENTS = [
 ];
 const PRODUCT_INTEREST_EVENT = "fursay_product_interest_click";
 const PRODUCT_SAMPLE_DOWNLOAD_EVENT = "fursay_product_sample_download_click";
+const MANIFEST_REQUIRED_EVENTS = [
+  "fursay_subscribe_open_click",
+  "fursay_subscribe_modal_open",
+  ...BASE_REQUIRED_EVENTS,
+];
+const SUBSCRIBE_EVENTS = [
+  "fursay_subscribe_open_click",
+  "fursay_subscribe_modal_open",
+  "fursay_subscribe_submit_attempt",
+  "fursay_subscribe_submit_success",
+  "fursay_subscribe_submit_failure",
+];
+const EMAIL_UI_SELECTOR = '#subscribeModal, #subscribeForm, form[data-subscribe-placement], .inline-subscribe, [data-open-subscribe], [data-signup-source], [data-close-subscribe], input[type="email"], a[href^="mailto:"]';
 const PRIVATE_NEEDLES = ["event-contract@example.com", "Ada Parent", "email", "name", "phone", "address"];
 
 function parseArgs() {
@@ -113,7 +127,7 @@ function privateNeedles(events) {
 async function clickVisible(page, selector) {
   return page.evaluate((sel) => {
     document.addEventListener("click", (event) => {
-      const link = event.target.closest?.("a.book-link, a[data-fursay-outbound]");
+      const link = event.target.closest?.('a.book-link, a[data-fursay-outbound], a[href="/sample/koko"], a[href="/sample/noor"]');
       if (link) event.preventDefault();
     }, { capture: true, once: true });
     const candidates = [...document.querySelectorAll(sel)];
@@ -142,14 +156,25 @@ async function checkPage(browser, baseUrl, spec) {
     }
     await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ success: true }) });
   });
+  let subscribeApiCalls = 0;
   await page.route("**/api/subscribe", async (route) => {
+    subscribeApiCalls += 1;
     await route.fulfill({ status: 503, contentType: "application/json", body: JSON.stringify({ success: false }) });
   });
   await page.goto(`${baseUrl}${pathname}`, { waitUntil: "domcontentloaded", timeout: 45000 });
   await page.waitForLoadState("networkidle", { timeout: 8000 }).catch(() => {});
 
+  const emailUi = await page.evaluate((emailUiSelector) => ({
+    emailUiCount: document.querySelectorAll(emailUiSelector).length,
+    sampleCtaCount: document.querySelectorAll('a[href="/sample/koko"], a[href="/sample/noor"]').length,
+    hasContactEmail: document.body.textContent.includes("contact@fursay.com"),
+  }), EMAIL_UI_SELECTOR);
+  if (emailUi.emailUiCount) failures.push(`${pathname}:email_ui_present:${emailUi.emailUiCount}`);
+  if (!emailUi.sampleCtaCount) failures.push(`${pathname}:missing_sample_cta`);
+  if (emailUi.hasContactEmail) failures.push(`${pathname}:contact_email_present`);
+
   const selectors = [
-    "[data-open-subscribe]",
+    'a[href="/sample/koko"], a[href="/sample/noor"]',
     "a[data-fursay-outbound]",
     "[data-share-fursay]",
     "[data-copy-sample-link]",
@@ -170,6 +195,10 @@ async function checkPage(browser, baseUrl, spec) {
   for (const name of requiredEvents) {
     if (!eventNames.has(name)) failures.push(`${pathname}:missing_event:${name}`);
   }
+  for (const name of SUBSCRIBE_EVENTS) {
+    if (eventNames.has(name)) failures.push(`${pathname}:subscribe_event_emitted:${name}`);
+  }
+  if (subscribeApiCalls) failures.push(`${pathname}:subscribe_api_called:${subscribeApiCalls}`);
   const privateValues = privateNeedles(events);
   if (privateValues.length) failures.push(`${pathname}:private_value_in_events:${privateValues.join(",")}`);
   await page.close();
@@ -223,7 +252,7 @@ async function main() {
     if (!noorVariantSourceIds.has(sourceId)) failures.push(`missing_noor_variant_source_id:${sourceId}`);
   }
   if (conversionHealth.events?.length !== release.liveExpectations?.anonymousConversionEvents) failures.push("event_count_expectation_mismatch");
-  for (const name of [...BASE_REQUIRED_EVENTS, PRODUCT_INTEREST_EVENT, PRODUCT_SAMPLE_DOWNLOAD_EVENT, "fursay_product_sample_download_request"]) {
+  for (const name of [...MANIFEST_REQUIRED_EVENTS, PRODUCT_INTEREST_EVENT, PRODUCT_SAMPLE_DOWNLOAD_EVENT, "fursay_product_sample_download_request"]) {
     if (!conversionHealth.events?.includes(name)) failures.push(`manifest_missing_event:${name}`);
   }
 

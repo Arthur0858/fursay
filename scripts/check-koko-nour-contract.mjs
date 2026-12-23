@@ -9,7 +9,7 @@ const locales = {
 for (const [prefix, [sample, product, get, join, story, worksheet, use]] of Object.entries(locales)) {
   for (const path of ['koko.html', 'index.html', 'products/koko-printable.html']) {
     const html = readFileSync(root + prefix + path, 'utf8');
-    const productPhrase = prefix === '' && path === 'index.html' ? 'Download your free printable now with no email required, and join the email list below for occasional story packs and first access when the full product launches (Chinese-only, at most one email a week).' : product;
+    const productPhrase = prefix === '' && path === 'index.html' ? 'Download your free printable now.' : product;
     for (const value of [get, join, ...(path === 'products/koko-printable.html' ? [] : [productPhrase, ...(path === 'index.html' ? [] : [sample])])]) assert.ok(html.includes(value), `${prefix}${path}: ${value}`);
     assert.ok(!html.includes(`${sample} · `), `${prefix}${path}: duplicated sample heading`);
     assert.doesNotMatch(html, /I want the full 3-page printable|我想要完整 3 頁可列印包|نريد حزمة كوكو الكاملة من 3 صفحات/i);
@@ -20,7 +20,8 @@ for (const [prefix, [sample, product, get, join, story, worksheet, use]] of Obje
   const sampleActions = world.match(/<div class="koko-sample-actions">([\s\S]*?)<\/div>/)?.[1] || '';
   const source = `${prefix.replace('/', '_')}koko_lead_magnet_printable_interest`;
   assert.match(sampleActions, /koko-sample-download[\s\S]*koko-printable-interest-cta/);
-  for (const attribute of ['data-product-interest="koko"', 'data-interest-stage="lead_magnet_printable_interest"', `data-signup-source="${source}"`, 'aria-haspopup="dialog"', 'aria-controls="subscribeModal"']) assert.ok(sampleActions.includes(attribute), `${prefix}koko.html: ${attribute}`);
+  for (const attribute of ['data-product-interest="koko"', 'data-interest-stage="lead_magnet_printable_interest"']) assert.ok(sampleActions.includes(attribute), `${prefix}koko.html: ${attribute}`);
+  assert.doesNotMatch(sampleActions, /data-signup-source|subscribeModal|mailto:|type="email"/, `${prefix}koko.html: email UI must not appear`);
   for (const path of ['arabic.html', 'index.html']) {
     const html = readFileSync(root + prefix + path, 'utf8');
     for (const value of [story, worksheet, use]) assert.ok(html.includes(value), `${prefix}${path}: ${value}`);
