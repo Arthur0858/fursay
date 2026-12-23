@@ -1090,7 +1090,8 @@
     <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://fursay.com/zh/free-story-pack"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://fursay.com/zh/free-story-pack"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://fursay.com/ar/free-chinese-story-pack"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fursay.com/zh/free-story-pack"/>
   </url>
 
@@ -1101,5 +1102,15 @@
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ar" href="https://fursay.com/ar/parents/chinese-for-kids"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fursay.com/ar/parents/chinese-for-kids"/>
+  </url>
+
+  <url>
+    <loc>https://fursay.com/ar/free-chinese-story-pack</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://fursay.com/zh/free-story-pack"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://fursay.com/ar/free-chinese-story-pack"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fursay.com/zh/free-story-pack"/>
   </url>
 </urlset>

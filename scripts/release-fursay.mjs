@@ -645,7 +645,7 @@ function writeReleaseManifest({ localArtifactsOnly = false } = {}) {
       productFamilyGuidePages: 6,
       policyPages: 18,
       editorialGuidePages: 42,
-      sitemapUrls: 101,
+      sitemapUrls: 102,
       ownedProductSpecs: 2,
       productValidationPlans: 2,
       productSamplePreviewPages: 2,
@@ -1007,12 +1007,18 @@ function writeSitemap(siteDir) {
     }),
     ...editorialSitemapEntries(sitemapUrl),
     sitemapUrl("https://fursay.com/zh/free-story-pack", {
-      "zh-TW": "https://fursay.com/zh/free-story-pack",
+      "zh-Hant": "https://fursay.com/zh/free-story-pack",
+      ar: "https://fursay.com/ar/free-chinese-story-pack",
       "x-default": "https://fursay.com/zh/free-story-pack",
     }, "0.7"),
     sitemapUrl("https://fursay.com/ar/parents/chinese-for-kids", {
       ar: "https://fursay.com/ar/parents/chinese-for-kids",
       "x-default": "https://fursay.com/ar/parents/chinese-for-kids",
+    }, "0.7"),
+    sitemapUrl("https://fursay.com/ar/free-chinese-story-pack", {
+      "zh-Hant": "https://fursay.com/zh/free-story-pack",
+      ar: "https://fursay.com/ar/free-chinese-story-pack",
+      "x-default": "https://fursay.com/zh/free-story-pack",
     }, "0.7"),
   ];
   const sitemap = [

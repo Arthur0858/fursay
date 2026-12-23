@@ -51,10 +51,28 @@ function faqList(items) {
   return `<div class="brand-faq">${items.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div>`;
 }
 
-function renderHead({ lang, dir = "ltr", path, title, description, ogImage, ogImageAlt, ogLocale }) {
+function renderHead({
+  lang,
+  dir = "ltr",
+  path,
+  title,
+  description,
+  ogImage,
+  ogImageAlt,
+  ogLocale,
+  alternates,
+  ogLocaleAlternates = [],
+}) {
   const canonical = `${ORIGIN}${path}`;
   const image = `${ORIGIN}${ogImage}`;
   const cssTags = STYLESHEETS.map((href) => `<link rel="stylesheet" href="${href}">`).join("");
+  const hreflangMap = alternates || { [lang]: canonical, "x-default": canonical };
+  const alternateTags = Object.entries(hreflangMap).map(
+    ([hreflang, href]) => `<link rel="alternate" hreflang="${hreflang}" href="${href}">`,
+  );
+  const ogAlternateLocaleTags = ogLocaleAlternates.map(
+    (locale) => `<meta property="og:locale:alternate" content="${locale}">`,
+  );
   return [
     `<!doctype html><html lang="${lang}"${dir === "rtl" ? ' dir="rtl"' : ""}><head>`,
     '<meta charset="UTF-8">',
@@ -63,8 +81,7 @@ function renderHead({ lang, dir = "ltr", path, title, description, ogImage, ogIm
     `<meta name="description" content="${esc(description)}">`,
     `<meta name="google-adsense-account" content="${ADSENSE_ACCOUNT}">`,
     `<link rel="canonical" href="${canonical}">`,
-    `<link rel="alternate" hreflang="${lang}" href="${canonical}">`,
-    `<link rel="alternate" hreflang="x-default" href="${canonical}">`,
+    ...alternateTags,
     '<link rel="icon" href="/favicon.svg">',
     '<meta name="theme-color" content="#2d6a4f">',
     '<meta property="og:type" content="website">',
@@ -77,6 +94,7 @@ function renderHead({ lang, dir = "ltr", path, title, description, ogImage, ogIm
     '<meta property="og:image:height" content="630">',
     `<meta property="og:image:alt" content="${esc(ogImageAlt)}">`,
     `<meta property="og:locale" content="${ogLocale}">`,
+    ...ogAlternateLocaleTags,
     '<meta name="twitter:card" content="summary_large_image">',
     `<meta name="twitter:title" content="${esc(title)}">`,
     `<meta name="twitter:description" content="${esc(description)}">`,
@@ -89,6 +107,12 @@ function renderHead({ lang, dir = "ltr", path, title, description, ogImage, ogIm
     "</head>",
   ].join("");
 }
+
+const FREE_STORY_PACK_ALTERNATES = {
+  "zh-Hant": `${ORIGIN}/zh/free-story-pack`,
+  ar: `${ORIGIN}/ar/free-chinese-story-pack`,
+  "x-default": `${ORIGIN}/zh/free-story-pack`,
+};
 
 function buildZhFreeStoryPackPage() {
   const path = "/zh/free-story-pack";
@@ -149,6 +173,8 @@ function buildZhFreeStoryPackPage() {
     ogImage: "/og-image.png",
     ogImageAlt,
     ogLocale: "zh_TW",
+    alternates: FREE_STORY_PACK_ALTERNATES,
+    ogLocaleAlternates: ["ar_SA"],
   });
 
   const nav = [
@@ -493,6 +519,264 @@ function buildArParentsChinesePage() {
   ].join("");
 }
 
+function buildArFreeChineseStoryPackPage(siteDir) {
+  const path = "/ar/free-chinese-story-pack";
+  const title = "حزمة قصة صينية مجانية للأطفال | عيّنة قابلة للطباعة دون بريد إلكتروني – Fursay";
+  const description = "حمّلوا عيّنة قصة صينية مجانية للأطفال (3–6 سنوات) مع نور وزيد: قصة قصيرة، عبارة 你好 بالبينيين وتلميح النطق العربي، ونشاط «ضع دائرة حول الوجه» دون بريد إلكتروني.";
+  const ogImageAlt = "حزمة قصة صينية مجانية للأطفال مع نور وزيد قابلة للطباعة دون بريد إلكتروني";
+  const noorDownload = "/download/noor-worksheet-sample?source_id=ar_free_chinese_story_pack_noor&amp;creator=fursay&amp;placement=ar_free_chinese_story_pack";
+  const routineGuideExists = siteDir
+    ? existsSync(resolve(siteDir, "ar/guides/three-minute-chinese-routine.html"))
+    : true;
+  const routineHref = routineGuideExists ? "/ar/guides/three-minute-chinese-routine" : "/ar/parents/chinese-for-kids";
+  const routineLabel = routineGuideExists
+    ? "اقرأوا دليل الروتين الصيني في 3 دقائق"
+    : "تصفّحوا صفحة تعلّم الصينية للأطفال للأهل";
+
+  const faqItems = [
+    [
+      "هل أحتاج إلى بريد إلكتروني لتحميل العيّنة المجانية؟",
+      "لا. العيّنة مجانية بالكامل ويمكن تحميلها مباشرة بضغطة واحدة دون بريد إلكتروني أو حساب أو بطاقة دفع.",
+    ],
+    [
+      "هل أحتاج إلى طابعة أو معرفة مسبقة بالصينية؟",
+      "لا. يمكنكم فتح العيّنة على هاتف الأهل وتطبيق نشاط «ضع دائرة حول الوجه» على ورقة بيضاء عادية أو بالإشارة على الشاشة، كما تتضمّن العيّنة البينيين وتلميح النطق العربي لعبارة 你好 (Nǐ hǎo — نِي هَاو).",
+    ],
+    [
+      "هل النشرة البريدية باللغة العربية؟",
+      "لا، النشرة بالصينية فقط حاليًا. يمكنكم الاستغناء تمامًا عن الاشتراك بالبريد والاكتفاء بالعيّنة المجانية وقائمة تشغيل يوتيوب @ArabicKidsChinese أو حفظ هذه الصفحة في المفضّلة.",
+    ],
+    [
+      "هل تجمعون بيانات عن الأطفال؟",
+      "لا. هذه الصفحة موجّهة للأهل ومقدّمي الرعاية البالغين (18+) فقط، ولا نطلب أو نجمع أي بيانات شخصية عن الأطفال.",
+    ],
+  ];
+
+  const schemaGraph = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        name: title,
+        description,
+        url: `${ORIGIN}${path}`,
+        inLanguage: "ar",
+        publisher: { "@id": `${ORIGIN}/#organization` },
+      },
+      ORGANIZATION_SCHEMA,
+      {
+        "@type": "FAQPage",
+        mainEntity: faqItems.map(([q, a]) => ({
+          "@type": "Question",
+          name: q,
+          acceptedAnswer: { "@type": "Answer", text: a },
+        })),
+      },
+    ],
+  };
+
+  const head = renderHead({
+    lang: "ar",
+    dir: "rtl",
+    path,
+    title,
+    description,
+    ogImage: "/og-noor.png",
+    ogImageAlt,
+    ogLocale: "ar_SA",
+    alternates: FREE_STORY_PACK_ALTERNATES,
+    ogLocaleAlternates: ["zh_TW"],
+  });
+
+  const nav = [
+    '<nav class="brand-nav" aria-label="عربي">',
+    '<div class="brand-shell brand-nav__inner">',
+    `<a class="brand-nav__logo" href="/ar/">${icon("paw")}<span>Fursay</span></a>`,
+    `<div class="brand-nav__links"><a href="/ar/#channels">${icon("story")}عوالم القصص</a><a href="/ar/guides">دليل الوالدين</a><a href="/ar/products">${icon("sample")}المنتجات</a><a href="/ar/about">من نحن</a></div>`,
+    `<div class="brand-language" aria-label="اللغة"><a href="/">EN home</a><a href="/zh/">中文首頁</a><a href="${path}" aria-current="page">عربي</a></div>`,
+    "</div>",
+    "</nav>",
+  ].join("");
+
+  const hero = [
+    '<section class="brand-hero brand-hero--noor">',
+    '<div class="brand-shell brand-hero__grid">',
+    "<div>",
+    `<p class="brand-kicker">${icon("story")}عيّنة نور وزيد المجانية · للأهل الناطقين بالعربية</p>`,
+    "<h1>عيّنة مجانية: قصة واحدة، عبارة واحدة، نشاط واحد</h1>",
+    '<p class="brand-hero__lede">عيّنة قابلة للطباعة ومجانية بالكامل للأهل ومقدّمي الرعاية البالغين (18+) مع أطفالهم من 3 إلى 6 سنوات. حمّلوا العيّنة فورًا دون بريد إلكتروني وجرّبوها في ثلاث دقائق هادئة.</p>',
+    '<div class="brand-actions">',
+    `<a class="brand-btn" href="${noorDownload}" download data-product-sample-download="noor">${icon("sample")}حمّلوا العيّنة المجانية الآن (دون بريد إلكتروني)</a>`,
+    '<a class="brand-btn brand-btn--secondary" href="#sample-contents">اطّلعوا على محتوى العيّنة</a>',
+    "</div>",
+    '<p><a class="hub-more" href="#download-sample">منطقة التحميل المباشر</a> · <a href="#no-printer">فكرة اللعب دون طابعة</a> · <a href="#how-to-use">كيف نستخدمها في 3 دقائق؟</a></p>',
+    "</div>",
+    '<div class="brand-hero__art"><picture><source srcset="/images/chars/arabic_nour_zayd_together.avif" type="image/avif"><img src="/images/chars/arabic_nour_zayd_together.webp" alt="نور وزيد في عيّنة قصة صينية مجانية للأطفال" width="1380" height="752"></picture></div>',
+    "</div>",
+    "</section>",
+  ].join("");
+
+  const sampleContentsSection = [
+    '<section class="brand-section brand-section--soft" id="sample-contents">',
+    '<div class="brand-shell">',
+    `<div class="trust-strip"><div class="trust-strip__item">${icon("sample")}<span>عيّنة مجانية دون بريد إلكتروني</span></div><div class="trust-strip__item">${icon("trust")}<span>موجّهة للأهل البالغين (18+)</span></div><div class="trust-strip__item">${icon("privacy")}<span>لا نجمع بيانات الأطفال</span></div></div>`,
+    '<div class="brand-section-head"><h2>محتوى العيّنة المجانية</h2><p>كل ما تحتاجونه للبدء في جلسة واحدة لطيفة دون تحضير مسبق أو خلفية في اللغة الصينية.</p></div>',
+    '<div class="sample-preview__copy editorial-body">',
+    '<ul class="brand-checklist">',
+    "<li><strong>قصة واحدة مع نور وزيد:</strong> موقف قصصي قصير مناسب لعمر 3 إلى 6 سنوات يمهّد للتحية بالعربية ثم يقدّم الصينية بلطف.</li>",
+    '<li><strong>عبارة واحدة — <span lang="zh-Hant">你好</span> (<span lang="zh-Latn" dir="ltr">Nǐ hǎo</span>):</strong> تعني «مرحبًا»، مرفقة بالبينيين وتلميح النطق العربي التقريبي (<strong>نِي هَاو</strong>) حتى ينطقها الأهل بسهولة دون توتّر.</li>',
+    "<li><strong>نشاط واحد — ضع دائرة حول الوجه:</strong> ورقة نشاط بسيطة يدعو فيها الأهل الطفل إلى تأمّل الوجوه ووضع دائرة حول الوجه المناسب أثناء ترديد التحية مع نور وزيد.</li>",
+    "<li><strong>ملاحظات للأهل البالغين (18+):</strong> سؤالان قصيران بالعربية لمشاركة الطفل من دون حفظ أو اختبار، ودون جمع أي بيانات عن الأطفال.</li>",
+    "</ul>",
+    '<p>هل تبحثون عن نظرة أوسع قبل التحميل؟ تفضّلوا إلى <a href="/ar/parents/chinese-for-kids">صفحة الأهل: تعلّم الصينية للأطفال مع نور وزيد</a>.</p>',
+    "</div>",
+    "</div>",
+    "</section>",
+  ].join("");
+
+  const downloadSection = [
+    '<section class="brand-section" id="download-sample">',
+    '<div class="brand-shell">',
+    '<div class="brand-section-head"><h2>منطقة التحميل المجاني</h2><p>العيّنة مجانية تمامًا ولا تحتاج إلى إدخال بريد إلكتروني أو إنشاء حساب. حمّلوا الملف الآن وابدأوا متى شئتم.</p></div>',
+    '<div class="brand-actions brand-actions--centered">',
+    `<a class="brand-btn" href="${noorDownload}" download data-product-sample-download="noor">${icon("sample")}تحميل العيّنة القابلة للطباعة (دون بريد إلكتروني)</a>`,
+    '<a class="brand-btn brand-btn--secondary" href="/ar/parents/chinese-for-kids">تعرّفوا إلى قصص نور وزيد للأهل</a>',
+    "</div>",
+    "</div>",
+    "</section>",
+  ].join("");
+
+  const noPrinterSection = [
+    '<section class="brand-section brand-section--soft" id="no-printer">',
+    '<div class="brand-shell editorial-body">',
+    '<div class="brand-section-head"><h2>لا توجد طابعة؟ فكرة لعب بديلة فورًا</h2><p>الطباعة اختيارية تمامًا؛ يمكنكم تطبيق العيّنة نفسها خلال دقائق باستخدام الهاتف أو ورقة عادية.</p></div>',
+    '<div class="editorial-today">',
+    "<h3>طريقة اللعب من دون طابعة</h3>",
+    '<p>افتحوا العيّنة على هاتف أحد الوالدين أو الجهاز اللوحي واقرأوا موقف نور وزيد معًا، ثم ردّدوا <span lang="zh-Hant">你好</span> (<span lang="zh-Latn" dir="ltr">Nǐ hǎo</span> — <strong>نِي هَاو</strong>). في نشاط «ضع دائرة حول الوجه»، يكفي أن يشير الطفل بإصبعه إلى الوجه المبتسم على الشاشة، أو أن ترسموا وجهين بسيطين على ورقة بيضاء عادية في المنزل ليضع الطفل دائرة حول الوجه الذي يحيّي به صديقه.</p>',
+    "</div>",
+    "</div>",
+    "</section>",
+  ].join("");
+
+  const howToUseSection = [
+    '<section class="brand-section" id="how-to-use">',
+    '<div class="brand-shell">',
+    '<div class="brand-section-head"><h2>كيف تستخدمون العيّنة في 3 دقائق؟</h2><p>ثلاث خطوات قصيرة تحافظ على متعة الطفل وهدوء الأهل.</p></div>',
+    '<div class="brand-grid-3">',
+    '<article class="brand-info-card"><span class="brand-info-card__number">1</span><h3>الدقيقة 1: اقرأوا القصة القصيرة</h3><p>قدّموا موقف نور وزيد باللغة العربية أولًا حتى يفهم الطفل السياق ويشعر بالألفة.</p></article>',
+    '<article class="brand-info-card"><span class="brand-info-card__number">2</span><h3>الدقيقة 2: قولوا 你好 معًا</h3><p>انطقوا <span lang="zh-Hant">你好</span> (<span lang="zh-Latn" dir="ltr">Nǐ hǎo</span> — نِي هَاو) بهدوء مرّة أو مرّتين مع ابتسامة وتلويح باليد.</p></article>',
+    '<article class="brand-info-card"><span class="brand-info-card__number">3</span><h3>الدقيقة 3: ضعوا دائرة حول الوجه</h3><p>اختموا بنشاط «ضع دائرة حول الوجه» على الورقة أو الشاشة، وتوقفوا بينما لا يزال الطفل مستمتعًا.</p></article>',
+    "</div>",
+    '<div class="brand-actions brand-actions--centered">',
+    `<a class="hub-more" href="${routineHref}">${routineLabel}</a>`,
+    "</div>",
+    "</div>",
+    "</section>",
+  ].join("");
+
+  const nextPackSection = [
+    '<section class="brand-section brand-section--soft" id="next-pack">',
+    '<div class="brand-shell">',
+    '<div class="brand-section-head"><h2>ماذا بعد هذه العيّنة؟</h2><p>يمكنكم متابعة قصص نور وزيد من دون أي اشتراك بريدي: شاهدوا قائمة التشغيل على يوتيوب أو احفظوا هذه الصفحة في المفضّلة للعودة إليها لاحقًا.</p></div>',
+    '<div class="brand-actions brand-actions--centered">',
+    '<a class="brand-btn brand-btn--secondary" href="https://www.youtube.com/@ArabicKidsChinese/playlists" target="_blank" rel="noopener">قائمة تشغيل قصص نور على يوتيوب</a>',
+    '<a class="brand-btn brand-btn--secondary" href="https://www.youtube.com/@ArabicKidsChinese" target="_blank" rel="noopener">قناة يوتيوب @ArabicKidsChinese</a>',
+    '<a class="brand-btn brand-btn--secondary" href="/ar/parents/chinese-for-kids">صفحة الأهل: تعلّم الصينية للأطفال</a>',
+    "</div>",
+    '<div class="editorial-body">',
+    '<div class="editorial-today">',
+    "<h3>تنبيه اختياري حول البريد الإلكتروني (النشرة بالصينية فقط حاليًا)</h3>",
+    "<p>الاشتراك بالبريد الإلكتروني غير مطلوب للحصول على العيّنة المجانية وموضعه هنا اختياري فقط. يرجى الانتباه إلى أن <strong>النشرة بالصينية فقط حاليًا</strong>، وموجّهة إلى الأهل ومقدّمي الرعاية البالغين (18+) دون جمع أي بيانات للأطفال. إن كنتم تفضّلون المتابعة دون رسائل بالصينية، نوصي بقائمة تشغيل يوتيوب أعلاه أو بحفظ هذه الصفحة في المفضّلة.</p>",
+    "</div>",
+    inlineSubscribe("ar", "ar_free_chinese_story_pack", "", "noor"),
+    "</div>",
+    "</div>",
+    "</section>",
+  ].join("");
+
+  const faqSection = [
+    '<section class="brand-section" id="faq">',
+    '<div class="brand-shell">',
+    `<div class="brand-section-head"><h2>${icon("faq")} أسئلة شائعة</h2></div>`,
+    faqList(faqItems),
+    "</div>",
+    "</section>",
+  ].join("");
+
+  const waitlistSection = [
+    '<section class="brand-section brand-section--soft" id="waitlist">',
+    '<div class="brand-shell editorial-body">',
+    "<h2>النسخة الكاملة غير متاحة بعد</h2>",
+    '<p>النسخة الكاملة غير متاحة بعد، ولا يوجد بيع أو دفع حاليًا. ابدأوا بالعيّنة المجانية أعلاه، وإذا رغبتم في متابعة التحديثات القادمة لقائمة الانتظار يمكنكم زيارة <a href="/arabic">صفحة نور وزيد وقائمة الانتظار (صفحة بالإنجليزية / English)</a>، أو العودة إلى <a href="/ar/parents/chinese-for-kids">دليل الأهل بالعربية</a>.</p>',
+    "</div>",
+    "</section>",
+  ].join("");
+
+  const footer = [
+    '<footer class="brand-footer">',
+    '<div class="brand-shell brand-footer__inner">',
+    `<strong>Fursay · ${icon("story")} قصص للحظات العائلية الصغيرة</strong>`,
+    `<div class="brand-footer__links"><a href="/ar/about">من نحن</a><a href="/ar/editorial-method">منهج التحرير</a><a href="/ar/contact">التواصل والتصحيح</a><a href="/ar/privacy">الخصوصية</a><a href="/ar/terms">الشروط</a><a href="/ar/support">الدعم</a>${sisterSiteLink("ar")}</div>`,
+    "</div>",
+    "</footer>",
+  ].join("");
+
+  return [
+    head,
+    '<body class="brand-surface products-brand-page">',
+    '<a class="skip-link" href="#main-content">تخطي إلى المحتوى</a>',
+    nav,
+    '<main id="main-content" tabindex="-1">',
+    hero,
+    sampleContentsSection,
+    downloadSection,
+    noPrinterSection,
+    howToUseSection,
+    nextPackSection,
+    faqSection,
+    waitlistSection,
+    "</main>",
+    footer,
+    `<script type="application/ld+json">${JSON.stringify(schemaGraph)}</script>`,
+    FOOTER_SCRIPTS,
+    "</body></html>",
+  ].join("");
+}
+
+function patchZhFeelingsGuide(siteDir) {
+  const file = resolve(siteDir, "zh/guides/feelings-words-through-stories.html");
+  if (!existsSync(file)) throw new Error(`missing_zh_feelings_guide:${file}`);
+  const html = readFileSync(file, "utf8");
+  const marker = "<!-- landing-cta:zh-feelings-free-story-pack -->";
+  if (html.includes(marker)) return;
+
+  const topAnchor = '<section id="section-2" data-guide-section>';
+  const topIndex = html.indexOf(topAnchor);
+  if (topIndex < 0) throw new Error(`missing_section_2_anchor:${file}`);
+
+  const topCta = [
+    marker,
+    '<aside class="editorial-today" data-landing-cta="zh-feelings-free-story-pack">',
+    "<h2>先拿免費故事包，把情緒詞帶進今晚共讀</h2>",
+    "<p>免填 email 就能直接下載 Koko 樣本，包含一則故事、一句英文情緒短句、兩個中文親子提問與一張情緒臉活動頁；若之後想收電子報再由 18+ 家長自行決定（電子報僅以中文寄送，不定期，最多每週一封）。</p>",
+    '<div class="editorial-next">',
+    '<a class="brand-btn" href="/zh/free-story-pack">免費故事包，免填 email 下載樣本</a>',
+    '<a class="brand-btn brand-btn--secondary" href="/zh/koko">前往 Koko 故事世界</a>',
+    "</div>",
+    "</aside>",
+  ].join("");
+
+  let updated = `${html.slice(0, topIndex)}${topCta}${html.slice(topIndex)}`;
+
+  const bodyAnchor = '<section id="section-7" data-guide-section>';
+  const bodySectionEnd = updated.lastIndexOf("</section>", updated.indexOf(bodyAnchor));
+  if (bodySectionEnd < 0) throw new Error(`missing_section_6_end_anchor:${file}`);
+
+  const bodyLinkParagraph = '<p>想直接帶孩子從一張現成情緒臉開始玩？可以先到<a href="/zh/free-story-pack">免費故事包頁</a>免填 email 下載 Koko 樣本，印出來或對著手機畫面就能一起畫、一起指圖。</p>';
+  updated = `${updated.slice(0, bodySectionEnd)}${bodyLinkParagraph}${updated.slice(bodySectionEnd)}`;
+  writeFileSync(file, updated);
+}
+
 function patchZhStorytimeGuide(siteDir) {
   const file = resolve(siteDir, "zh/guides/english-storytime-without-fluent-english.html");
   if (!existsSync(file)) throw new Error(`missing_zh_storytime_guide:${file}`);
@@ -544,6 +828,8 @@ function writePage(siteDir, relativePath, html) {
 export function writeLandingBundle(siteDir) {
   writePage(siteDir, "zh/free-story-pack.html", buildZhFreeStoryPackPage());
   writePage(siteDir, "ar/parents/chinese-for-kids.html", buildArParentsChinesePage());
+  writePage(siteDir, "ar/free-chinese-story-pack.html", buildArFreeChineseStoryPackPage(siteDir));
   patchZhStorytimeGuide(siteDir);
+  patchZhFeelingsGuide(siteDir);
   patchArabicEntryBanner(siteDir);
 }
