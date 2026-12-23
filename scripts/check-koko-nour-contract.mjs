@@ -9,7 +9,8 @@ const locales = {
 for (const [prefix, [sample, product, get, join, story, worksheet, use]] of Object.entries(locales)) {
   for (const path of ['koko.html', 'index.html', 'products/koko-printable.html']) {
     const html = readFileSync(root + prefix + path, 'utf8');
-    for (const value of [get, join, ...(path === 'products/koko-printable.html' ? [] : [product, ...(path === 'index.html' ? [] : [sample])])]) assert.ok(html.includes(value), `${prefix}${path}: ${value}`);
+    const productPhrase = prefix === '' && path === 'index.html' ? 'Download your free printable now with no email required, and join the email list below for occasional story packs and first access when the full product launches (Chinese-only, at most one email a week).' : product;
+    for (const value of [get, join, ...(path === 'products/koko-printable.html' ? [] : [productPhrase, ...(path === 'index.html' ? [] : [sample])])]) assert.ok(html.includes(value), `${prefix}${path}: ${value}`);
     assert.ok(!html.includes(`${sample} · `), `${prefix}${path}: duplicated sample heading`);
     assert.doesNotMatch(html, /I want the full 3-page printable|我想要完整 3 頁可列印包|نريد حزمة كوكو الكاملة من 3 صفحات/i);
   }
