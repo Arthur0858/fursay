@@ -15,23 +15,17 @@ function htmlFiles(dir, prefix = "") {
   });
 }
 
-test("every page with a subscribe form loads the Turnstile helper exactly once, after the shared script", () => {
-  let formPages = 0;
-  for (const rel of htmlFiles(SITE)) {
+test("no public page contains subscribe UI, loads the Turnstile helper, or hardcodes Turnstile", () => {
+  const pages = htmlFiles(SITE);
+  assert.ok(pages.length >= 60, `expected at least 60 HTML pages, got ${pages.length}`);
+  for (const rel of pages) {
     const html = readFileSync(join(SITE, rel), "utf8");
-    const hasForm = html.includes('id="subscribeModal"') || html.includes("data-subscribe-placement=");
-    const count = html.split(TAG).length - 1;
-    if (!hasForm) {
-      assert.equal(count, 0, `${rel} has no form but loads the helper`);
-      continue;
-    }
-    formPages += 1;
-    assert.equal(count, 1, `${rel} must load the helper once`);
-    const shared = html.search(/<script src="\/js\/site-shared-20261120m-click(?:-inline)?\.js"><\/script>/);
-    assert.ok(shared >= 0 && shared < html.indexOf(TAG), `${rel} helper must follow the shared script`);
+    assert.equal(html.includes('id="subscribeModal"'), false, `${rel} must not contain id="subscribeModal"`);
+    assert.equal(html.includes("data-subscribe-placement="), false, `${rel} must not contain data-subscribe-placement=`);
+    assert.equal(html.includes(TAG), false, `${rel} must not load the Turnstile helper script tag`);
+    assert.equal(html.includes(HELPER), false, `${rel} must not reference the Turnstile helper`);
     assert.equal(html.includes("challenges.cloudflare.com"), false, `${rel} must not hardcode the Turnstile api.js`);
   }
-  assert.ok(formPages >= 60, `expected the modal + inline form pages, got ${formPages}`);
 });
 
 test("the helper uses the Fursay newsletter sitekey, explicit render, and the subscribe action", () => {
