@@ -159,7 +159,7 @@ async function collectLayout(page) {
     const h1 = document.querySelector("h1");
     const hero = document.querySelector(".hero, .brand-hero");
     const nav = document.querySelector("nav");
-    const primaryCtas = [...document.querySelectorAll(".hero [data-open-subscribe], .brand-hero .brand-btn")].filter(isVisible);
+    const primaryCtas = [...document.querySelectorAll(".hero [data-open-subscribe], .brand-hero .brand-btn, .hero .hero-buttons a.btn, .hero .hero-btns a.btn")].filter(isVisible);
     const heroImages = [...document.querySelectorAll(".hero img")].filter(isVisible).map((element, index) => ({
       index,
       alt: element.getAttribute("alt") || "",
@@ -216,6 +216,7 @@ async function collectLayout(page) {
       actionables,
       primaryCtas: primaryCtas.map((element, index) => ({
         index,
+        subscribe: element.hasAttribute("data-open-subscribe"),
         pack: element.getAttribute("data-open-subscribe") || "",
         source: element.getAttribute("data-signup-source") || "",
         text: labelFor(element),
@@ -359,7 +360,7 @@ function checkLayout(spec, viewport, layout) {
     const mustBeInFirstView = !spec.product && (!spec.sample || cta.stage === "sample_preview_waitlist");
     if (mustBeInFirstView && cta.rect.top > viewport.height) failures.push(`${prefix}:cta_below_first_view:${cta.pack || cta.index}:${Math.round(cta.rect.top)}`);
     if (cta.rect.width < 44 || cta.rect.height < 36) failures.push(`${prefix}:cta_touch_target:${cta.pack || cta.index}:${Math.round(cta.rect.width)}x${Math.round(cta.rect.height)}`);
-    if (!spec.brand && !cta.source) failures.push(`${prefix}:cta_missing_signup_source:${cta.pack || cta.index}`);
+    if (!spec.brand && cta.subscribe && !cta.source) failures.push(`${prefix}:cta_missing_signup_source:${cta.pack || cta.index}`);
     if (spec.product && !["waitlist", "validation_pdf_interest", "sample_card_interest"].includes(cta.stage)) failures.push(`${prefix}:product_cta_stage:${cta.pack || cta.index}:${cta.stage || "none"}`);
     if (spec.product && cta.stage === "validation_pdf_interest" && cta.source !== `product_validation_interest_${cta.pack}`) {
       failures.push(`${prefix}:product_validation_cta_contract:${cta.pack || "none"}:${cta.source || "none"}`);
