@@ -18,20 +18,20 @@
   ],
   "executionState": {
     "status": "readiness_review_required",
-    "headline": "Nour subscriber signal is observed; review readiness before more outreach.",
+    "headline": "Nour audience signal is observed; review readiness before more outreach.",
     "canDoNow": [
       "Run the anonymous 7-day and 30-day event report.",
       "Run the Nour sprint review and keep only aggregate evidence.",
-      "Prepare a Nour subscriber readiness review without sending a newsletter yet."
+      "Prepare a Nour audience readiness review without launching outreach yet."
     ],
     "waitingFor": [
-      "Nour subscriber list readiness confirmation before newsletter changes.",
+      "Nour audience readiness confirmation before outreach changes.",
       "Aggregate attribution review before marking a new outreach day complete."
     ],
     "mustNotDo": [
-      "Do not send a Nour newsletter while readiness is safe_wait_subscriber_empty.",
+      "Do not launch Nour outreach while readiness is safe_wait_audience_empty.",
       "Do not add payment, price, checkout, or product purchase language.",
-      "Do not record email, name, phone, address, subscriber IDs, or MailerLite IDs."
+      "Do not record contact details, name, phone, address, audience IDs, or third-party IDs."
     ]
   },
   "sprint": {
@@ -39,7 +39,7 @@
     "status": "signal_observed",
     "readinessStatus": "safe_wait_subscriber_empty",
     "analyticsStatus": "pending_cloudflare_credentials_or_enablement",
-    "goal": "Get the first real Nour subscriber signal without sending a newsletter or enabling checkout.",
+    "goal": "Get the first real Nour audience signal without launching outreach or enabling checkout.",
     "successMetric": "at_least_one_noor_subscribe_submit_success",
     "windowDays": 7,
     "logStatus": "signal_observed",
@@ -49,16 +49,16 @@
     "day": 2,
     "label": "Nour readiness review",
     "placement": "readiness_review",
-    "action": "Review Nour subscriber readiness and aggregate attribution before running more outreach.",
+    "action": "Review Nour audience readiness and aggregate attribution before running more outreach.",
     "primaryLink": "https://fursay.com/conversion-health",
     "followupLink": "https://fursay.com/noor-sprint-status",
     "reportQuery": "noor_growth_signals_7d",
     "expectedSignal": "Existing Nour submit success aggregate evidence remains non-identifying and should be reviewed before new outreach is marked complete.",
     "localizedCopy": {
       "ar": "",
-      "en": "A Nour subscriber signal has already been observed. Review readiness before attributing new outreach or sending a newsletter."
+      "en": "A Nour audience signal has already been observed. Review readiness before attributing new outreach or starting a campaign."
     },
-    "copy": "A Nour subscriber signal has already been observed. Review readiness before attributing new outreach or sending a newsletter.",
+    "copy": "A Nour audience signal has already been observed. Review readiness before attributing new outreach or starting a campaign.",
     "reviewCommand": "npm run noor:sprint:review",
     "recorderPostedCommand": "",
     "recorderPostedApplyCommand": "",
@@ -69,7 +69,7 @@
       "id": "copy_confirm",
       "label": "Copy the planned parent note",
       "action": "Use the Arabic parent copy from the next-action handoff without adding price, checkout, or payment language.",
-      "evidence": "The shared message contains the planned tracked Fursay link and no personal subscriber data."
+      "evidence": "The shared message contains the planned tracked Fursay link and no personal visitor data."
     },
     {
       "id": "open_link_check",
@@ -81,18 +81,18 @@
       "id": "record_posted",
       "label": "Record the posted state",
       "action": "Do not record a new posted outreach day until the Nour readiness review is complete.",
-      "evidence": "The current log already has an aggregate subscriber signal; avoid attributing it to a new unposted placement."
+      "evidence": "The current log already has an aggregate audience signal; avoid attributing it to a new unposted placement."
     },
     {
       "id": "review_report",
       "label": "Review anonymous aggregate results",
       "action": "npm run noor:sprint:review",
-      "evidence": "Use noor_growth_signals_7d or the listed report query; record signal evidence only as aggregate counts, never names or emails."
+      "evidence": "Use noor_growth_signals_7d or the listed report query; record signal evidence only as aggregate counts, never names or contact details."
     }
   ],
   "privacy": {
     "piiAllowed": false,
-    "boundary": "Record anonymous aggregate evidence only; do not store email, name, phone, address, subscriber IDs, or MailerLite IDs.",
+    "boundary": "Record anonymous aggregate evidence only; do not store contact details, name, phone, address, audience IDs, or third-party IDs.",
     "allowedEvidence": [
       "anonymous event query name",
       "source_id",

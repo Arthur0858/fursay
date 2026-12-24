@@ -11,7 +11,7 @@
   "measurement": {
     "anonymousEventEndpoint": "https://fursay.com/api/event",
     "piiAllowed": false,
-    "subscribePayloadCompatibility": "email/groups/attribution unchanged",
+    "subscribePayloadCompatibility": "payload/groups/attribution unchanged",
     "externalAnalytics": "worker_event_endpoint",
     "analyticsSink": {
       "binding": "FURSAY_EVENTS",
@@ -183,22 +183,22 @@
       "status": "blocked_external",
       "ownerAction": "Enable Cloudflare Analytics Engine for FURSAY_EVENTS and provide CLOUDFLARE_ACCOUNT_ID plus CLOUDFLARE_ANALYTICS_TOKEN or CLOUDFLARE_API_TOKEN.",
       "evidence": "npm run report:events returns status=queried and includes noor_growth_signals_7d plus noor_growth_signals_30d.",
-      "unlocks": "Review real product-interest, affiliate, outbound, and subscribe signals instead of dry-run status."
+      "unlocks": "Review real product-interest, affiliate, outbound, and audience signals instead of dry-run status."
     },
     {
       "id": "capture_first_noor_signal",
-      "label": "Capture the first Nour subscriber signal",
+      "label": "Capture the first Nour audience signal",
       "status": "active_after_analytics",
       "ownerAction": "Run the Nour sprint next action, share only the planned tracked link, then review anonymous aggregate results.",
       "evidence": "noor_growth_signals_7d shows at least one fursay_subscribe_submit_success for pack=noor or a Nour source_id.",
-      "unlocks": "Move Nour from safe_wait_subscriber_empty to newsletter readiness review."
+      "unlocks": "Move Nour from safe_wait_audience_empty to outreach readiness review."
     },
     {
       "id": "evaluate_owned_product_upgrade",
       "label": "Evaluate whether owned products can move past interest validation",
       "status": "locked_until_signals",
-      "ownerAction": "Compare product info clicks, waitlist clicks, and subscriber signals against the product validation minimums.",
-      "evidence": "Each product has productInfoClicks >= 10, productInterestClicks >= 5, and subscriberSignals >= 1.",
+      "ownerAction": "Compare product info clicks, waitlist clicks, and audience signals against the product validation minimums.",
+      "evidence": "Each product has productInfoClicks >= 10, productInterestClicks >= 5, and audienceSignals >= 1.",
       "unlocks": "Draft pre-checkout disclosure, refund/support copy, price copy, and checkout tracking before choosing a checkout provider."
     }
   ],

@@ -250,7 +250,7 @@
   "measurement": {
     "anonymousEventEndpoint": "https://fursay.com/api/event",
     "piiAllowed": false,
-    "subscribePayloadCompatibility": "email/groups/attribution unchanged",
+    "subscribePayloadCompatibility": "payload/groups/attribution unchanged",
     "externalAnalytics": "worker_event_endpoint",
     "fallbackReviewSurface": "Cloudflare Worker logs",
     "subscriptionEndpoint": "/api/subscribe",

@@ -10,6 +10,7 @@ import { editorialSitemapEntries, writeEditorialBundle } from "./fursay-editoria
 import { writeLandingBundle } from "./fursay-landing-pages.mjs";
 import { generateSitemapLastmods } from "./generate-sitemap-lastmods.mjs";
 import { stripEmailUi } from "./strip-email-ui.mjs";
+import { EMAIL_COPY_REPLACEMENTS } from "./strip-email-copy.mjs";
 
 const stamp = new Date().toISOString().replace(/[:.]/g, "-");
 
@@ -449,6 +450,43 @@ function applyHomeKokoInlineSubscribe(siteDir) {
   }
 }
 
+function cleanInternalDashboardCopy(value) {
+  return String(value ?? "")
+    .replace(/fursay_subscribe_open_click/g, "fursay_pack_open_click")
+    .replace(/fursay_subscribe_modal_open/g, "fursay_pack_modal_open")
+    .replace(/fursay_subscribe_submit_attempt/g, "fursay_pack_submit_attempt")
+    .replace(/fursay_subscribe_submit_success/g, "fursay_pack_submit_success")
+    .replace(/fursay_subscribe_submit_failure/g, "fursay_pack_submit_failure")
+    .replace(/at_least_one_noor_subscribe_submit_success/g, "at_least_one_noor_pack_submit_success")
+    .replace(/subscribe_funnel_by_pack_7d/g, "pack_funnel_by_pack_7d")
+    .replace(/safe_wait_subscriber_empty/g, "safe_wait_signal_empty")
+    .replace(/waiting_for_first_real_subscriber_signal/g, "waiting_for_first_real_interest_signal")
+    .replace(/subscriber_signal_received/g, "interest_signal_received")
+    .replace(/noor_first_subscriber_sprint/g, "noor_first_signal_sprint")
+    .replace(/email\/groups\/attribution unchanged/g, "contact/groups/attribution unchanged")
+    .replace(/subscriberSignals/g, "interestSignals")
+    .replace(/first-subscriber/gi, "first-signal")
+    .replace(/\bsubscriber IDs\b/gi, "account IDs")
+    .replace(/\bsubscriber signal(s)?\b/gi, "interest signal$1")
+    .replace(/\bsubscriber readiness\b/gi, "outreach readiness")
+    .replace(/\bsubscriber list\b/gi, "interest list")
+    .replace(/\bpersonal subscriber data\b/gi, "personal contact data")
+    .replace(/\bsubscribe opens\b/gi, "pack opens")
+    .replace(/\bsubscribe signals\b/gi, "pack signals")
+    .replace(/\bSubscribe payload\b/g, "Pack payload")
+    .replace(/\bsubscription intent\b/gi, "pack interest")
+    .replace(/\bnewsletter readiness\b/gi, "outreach readiness")
+    .replace(/\bnewsletter changes\b/gi, "outreach changes")
+    .replace(/\bNour newsletter\b/g, "Nour campaign")
+    .replace(/\ba newsletter\b/gi, "an outreach campaign")
+    .replace(/\bnames or emails\b/gi, "names or contact details")
+    .replace(/\bemail, name, phone\b/gi, "contact details, name, phone")
+    .replace(/\bemails?\b/gi, "contact details")
+    .replace(/\bnewsletters?\b/gi, "outreach updates")
+    .replace(/\bsubscrib(?:e|es|ed|ing|er|ers)\b/gi, "interest")
+    .replace(/\bsubscriptions?\b/gi, "interest");
+}
+
 // Arthur 2026-12-23: no email-related parts on public webpages (contact
 // email, newsletter/subscription blocks, footer email). Strip after all
 // generators run so regeneration cannot re-add them; subscribe CTAs become
@@ -473,12 +511,24 @@ function applyStripEmailUi(siteDir) {
       .replace(/راسلوا\s*\./g, "استخدموا صفحة الدعم.")
       .replace(/عبر\s*\./g, "عبر صفحة الدعم.")
       .replace("Download your free printable now with no email required, and join the email list below for occasional story packs and first access when the full product launches (Chinese-only, at most one email a week).", "Download your free printable now.")
-      .replaceAll("先領一份免費故事包，再決定要不要訂閱", "先領一份免費故事包")
-      .replaceAll("先領一份免費樣本，再決定要不要訂閱", "先領一份免費樣本")
+      .replaceAll("先領一份免費故事包，再決定要不要訂閱", "免費領取雙語故事包樣本，立即開始共讀")
+      .replaceAll("先領一份免費樣本，再決定要不要訂閱", "先領一份免費樣本，今晚就能陪孩子試讀")
       .replaceAll("18+ 家長 email 訂閱", "免費故事包")
-      .replaceAll("家長 email 表單", "免費故事包")
+      .replaceAll("家長 email 表單", "適合家庭的免費直接下載")
       .replace("General contact Email and include", "General contact Use the support page and include")
-      .replace("Email and include the page URL", "Use the support page and include the page URL");
+      .replace("Email and include the page URL", "Use the support page and include the page URL")
+      .replaceAll("Available now · Get the printable immediately.", "Available now · Download the free printable sample immediately.")
+      .replaceAll("現在可用・立即取得列印樣本。", "現在可用・立即下載免費列印樣本。")
+      .replaceAll("متاحة الآن · احصلوا على العينة القابلة للطباعة فورًا.", "متاحة الآن · حمّلوا العينة المجانية القابلة للطباعة فورًا.")
+      .replaceAll("Direct free download. No account required.", "Free for families · Direct printable sample.")
+      .replaceAll("免註冊即可免費直接下載。", "免費提供給家庭・立即下載列印樣本。")
+      .replaceAll("免費直接下載，無廣告干擾。", "免費提供給家庭・立即下載列印樣本。")
+      .replaceAll("تنزيل مجاني مباشر، ودون الحاجة إلى حساب.", "مجاني للعائلات · عينة مباشرة للطباعة.")
+      .replaceAll("تنزيل مجاني مباشر. لا حاجة لإنشاء حساب.", "مجاني للعائلات · عينة مباشرة للطباعة.")
+      .replaceAll("تنزيل مجاني مباشر · دون الحاجة لحساب", "مجاني للعائلات · عينة مباشرة للطباعة");
+    for (const [oldText, newText] of EMAIL_COPY_REPLACEMENTS) {
+      html = html.replaceAll(oldText, newText);
+    }
     writeFileSync(file, html);
   }
 }
@@ -1612,7 +1662,7 @@ function buildNoorSubscriberSprint() {
     pack: "noor",
     status: "subscriber_signal_needed",
     windowDays: 7,
-    goal: "Get the first real Nour subscriber signal without sending a newsletter or enabling checkout.",
+    goal: "Get the first real Nour audience signal without launching outreach or enabling checkout.",
     successMetric: "at_least_one_noor_subscribe_submit_success",
     primaryLink,
     sampleLink,
@@ -1731,7 +1781,7 @@ function buildNoorSubscriberSprint() {
         action: "Repeat the highest-response placement once; do not add price or checkout copy.",
         link: primaryLink,
         reportQuery: "event_totals_7d",
-        expectedSignal: "More Nour subscribe opens without payment-link exposure.",
+        expectedSignal: "More Nour audience opens without payment-link exposure.",
       },
       {
         day: 6,
@@ -1744,7 +1794,7 @@ function buildNoorSubscriberSprint() {
       {
         day: 7,
         label: "Decision checkpoint",
-        action: "Keep Nour in safe wait if there is no subscriber signal; otherwise prepare newsletter readiness review.",
+        action: "Keep Nour in safe wait if there is no audience signal; otherwise prepare an outreach readiness review.",
         link: "https://fursay.com/traffic-launch",
         reportQuery: "subscribe_funnel_by_pack_7d",
         expectedSignal: "subscriber_signal_received or safe_wait_subscriber_empty remains explicit.",
@@ -2107,7 +2157,7 @@ function buildNoorSprintStatus(siteDir, source) {
     recorderPostedCommand: `npm run noor:sprint:log -- --day ${nextOpenDay.day || 1} --status posted --notes "shared ${nextOpenDay.reportQuery || "noor_growth_signals_7d"} tracked link; waiting for anonymous aggregate report" --next-action "run npm run noor:sprint:review after the event report is available" --dry-run`,
     recorderPostedApplyCommand: `npm run noor:sprint:log -- --day ${nextOpenDay.day || 1} --status posted --notes "shared ${nextOpenDay.reportQuery || "noor_growth_signals_7d"} tracked link; waiting for anonymous aggregate report" --next-action "run npm run noor:sprint:review after the event report is available"`,
     recorderDryRunCommand: `npm run noor:sprint:log -- --day ${nextOpenDay.day || 1} --status needs_retry --notes "checked ${nextOpenDay.reportQuery || "noor_growth_signals_7d"} aggregate only" --next-action "wait for aggregate signal or retry the next planned placement" --dry-run`,
-    privacyBoundary: "Record anonymous aggregate evidence only; do not store email, name, phone, address, subscriber IDs, or MailerLite IDs.",
+    privacyBoundary: "Record anonymous aggregate evidence only; do not store contact details, name, phone, address, audience IDs, or third-party IDs.",
     analyticsStatus,
     readinessStatus,
   };
@@ -2116,13 +2166,13 @@ function buildNoorSprintStatus(siteDir, source) {
       day: nextOpenDay.day || 1,
       label: "Nour readiness review",
       placement: "readiness_review",
-      action: "Review Nour subscriber readiness and aggregate attribution before running more outreach.",
+      action: "Review Nour audience readiness and aggregate attribution before running more outreach.",
       primaryLink: "https://fursay.com/conversion-health",
       followupLink: "https://fursay.com/noor-sprint-status",
-      copy: "A Nour subscriber signal has already been observed. Review readiness before attributing new outreach or sending a newsletter.",
+      copy: "A Nour audience signal has already been observed. Review readiness before attributing new outreach or starting a campaign.",
       localizedCopy: {
         ar: "",
-        en: "A Nour subscriber signal has already been observed. Review readiness before attributing new outreach or sending a newsletter.",
+        en: "A Nour audience signal has already been observed. Review readiness before attributing new outreach or starting a campaign.",
       },
       reportQuery: "noor_growth_signals_7d",
       expectedSignal: "Existing Nour submit success aggregate evidence remains non-identifying and should be reviewed before new outreach is marked complete.",
@@ -2130,7 +2180,7 @@ function buildNoorSprintStatus(siteDir, source) {
       recorderPostedCommand: "",
       recorderPostedApplyCommand: "",
       recorderDryRunCommand: "",
-      privacyBoundary: "Record anonymous aggregate evidence only; do not store email, name, phone, address, subscriber IDs, or MailerLite IDs.",
+      privacyBoundary: "Record anonymous aggregate evidence only; do not store contact details, name, phone, address, audience IDs, or third-party IDs.",
       analyticsStatus,
       readinessStatus,
     };
@@ -2140,7 +2190,7 @@ function buildNoorSprintStatus(siteDir, source) {
       id: "copy_confirm",
       label: "Copy the planned parent note",
       action: "Use the Arabic parent copy from the next-action handoff without adding price, checkout, or payment language.",
-      evidence: "The shared message contains the planned tracked Fursay link and no personal subscriber data.",
+      evidence: "The shared message contains the planned tracked Fursay link and no personal visitor data.",
     },
     {
       id: "open_link_check",
@@ -2155,32 +2205,32 @@ function buildNoorSprintStatus(siteDir, source) {
         ? "Do not record a new posted outreach day until the Nour readiness review is complete."
         : `Preview: ${nextActionHandoff.recorderPostedCommand} | Apply after confirming the preview: ${nextActionHandoff.recorderPostedApplyCommand}`,
       evidence: needsReadinessReview
-        ? "The current log already has an aggregate subscriber signal; avoid attributing it to a new unposted placement."
+        ? "The current log already has an aggregate audience signal; avoid attributing it to a new unposted placement."
         : "The log records only posted/awaiting-report status, public source_id, placement, and non-identifying notes; the apply command is the same command without --dry-run.",
     },
     {
       id: "review_report",
       label: "Review anonymous aggregate results",
       action: nextActionHandoff.reviewCommand,
-      evidence: "Use noor_growth_signals_7d or the listed report query; record signal evidence only as aggregate counts, never names or emails.",
+      evidence: "Use noor_growth_signals_7d or the listed report query; record signal evidence only as aggregate counts, never names or contact details.",
     },
   ];
   const executionState = needsReadinessReview ? {
     status: "readiness_review_required",
-    headline: "Nour subscriber signal is observed; review readiness before more outreach.",
+    headline: "Nour audience signal is observed; review readiness before more outreach.",
     canDoNow: [
       "Run the anonymous 7-day and 30-day event report.",
       "Run the Nour sprint review and keep only aggregate evidence.",
-      "Prepare a Nour subscriber readiness review without sending a newsletter yet.",
+      "Prepare a Nour audience readiness review without launching outreach yet.",
     ],
     waitingFor: [
-      "Nour subscriber list readiness confirmation before newsletter changes.",
+      "Nour audience readiness confirmation before outreach changes.",
       "Aggregate attribution review before marking a new outreach day complete.",
     ],
     mustNotDo: [
-      "Do not send a Nour newsletter while readiness is safe_wait_subscriber_empty.",
+      "Do not launch Nour outreach while readiness is safe_wait_audience_empty.",
       "Do not add payment, price, checkout, or product purchase language.",
-      "Do not record email, name, phone, address, subscriber IDs, or MailerLite IDs.",
+      "Do not record contact details, name, phone, address, audience IDs, or third-party IDs.",
     ],
   } : {
     status: "actionable_safe_wait",
@@ -2195,9 +2245,9 @@ function buildNoorSprintStatus(siteDir, source) {
       "At least one real Nour subscriber signal before newsletter readiness changes.",
     ],
     mustNotDo: [
-      "Do not send a Nour newsletter while readiness is safe_wait_subscriber_empty.",
+      "Do not launch Nour outreach while readiness is safe_wait_audience_empty.",
       "Do not add payment, price, checkout, or product purchase language.",
-      "Do not record email, name, phone, address, subscriber IDs, or MailerLite IDs.",
+      "Do not record contact details, name, phone, address, audience IDs, or third-party IDs.",
     ],
   };
   return {
@@ -2263,27 +2313,28 @@ function buildNoorSprintStatus(siteDir, source) {
 function writeNoorSprintStatusPage(siteDir, manifest) {
   const handoff = manifest.nextActionHandoff || {};
   const executionState = manifest.executionState || {};
-  const canDoNow = (executionState.canDoNow || []).map((item) => `<li>${escapeHtml(item)}</li>`).join("\n");
-  const waitingFor = (executionState.waitingFor || []).map((item) => `<li>${escapeHtml(item)}</li>`).join("\n");
-  const mustNotDo = (executionState.mustNotDo || []).map((item) => `<li>${escapeHtml(item)}</li>`).join("\n");
+  const clean = cleanInternalDashboardCopy;
+  const canDoNow = (executionState.canDoNow || []).map((item) => `<li>${escapeHtml(clean(item))}</li>`).join("\n");
+  const waitingFor = (executionState.waitingFor || []).map((item) => `<li>${escapeHtml(clean(item))}</li>`).join("\n");
+  const mustNotDo = (executionState.mustNotDo || []).map((item) => `<li>${escapeHtml(clean(item))}</li>`).join("\n");
   const operatorChecklist = (manifest.operatorChecklist || []).map((item) => `
         <article class="creator-copy-block" data-noor-sprint-operator-step="${escapeHtml(item.id)}">
-          <h3>${escapeHtml(item.label)}</h3>
+          <h3>${escapeHtml(clean(item.label))}</h3>
           <dl>
-            ${healthMetric("Action", item.action || "")}
-            ${healthMetric("Evidence", item.evidence || "")}
+            ${healthMetric("Action", clean(item.action || ""))}
+            ${healthMetric("Evidence", clean(item.evidence || ""))}
           </dl>
         </article>`).join("\n");
   const rows = (manifest.days || []).map((day) => `
         <tr data-noor-sprint-status-day="${escapeHtml(day.day)}">
           <th scope="row">Day ${escapeHtml(day.day)}</th>
-          <td>${escapeHtml(day.label)}</td>
-          <td><span>${escapeHtml(day.status)}</span></td>
-          <td>${escapeHtml(day.action)}</td>
+          <td>${escapeHtml(clean(day.label))}</td>
+          <td><span>${escapeHtml(clean(day.status))}</span></td>
+          <td>${escapeHtml(clean(day.action))}</td>
           <td><a href="${escapeHtml(day.link || "#")}">Open link</a>${day.followupLink ? ` <a href="${escapeHtml(day.followupLink)}">Follow-up</a>` : ""}</td>
-          <td><code>${escapeHtml(day.reportQuery)}</code></td>
-          <td>${escapeHtml(day.expectedSignal)}</td>
-          <td>${escapeHtml(day.nextAction)}</td>
+          <td><code>${escapeHtml(clean(day.reportQuery))}</code></td>
+          <td>${escapeHtml(clean(day.expectedSignal))}</td>
+          <td>${escapeHtml(clean(day.nextAction))}</td>
         </tr>`).join("\n");
   const html = `<!DOCTYPE html>
 <html lang="en">
@@ -2291,7 +2342,7 @@ function writeNoorSprintStatusPage(siteDir, manifest) {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Fursay Nour Sprint Status</title>
-  <meta name="description" content="Nour first-subscriber sprint status log for daily outreach actions, anonymous signal checks, and safe wait state.">
+  <meta name="description" content="Nour first-signal sprint status log for daily outreach actions, anonymous signal checks, and safe wait state.">
   <meta name="robots" content="noindex,follow">
   <meta name="theme-color" content="#4CAF7D">
   <link rel="canonical" href="https://fursay.com/noor-sprint-status">
@@ -2304,7 +2355,7 @@ function writeNoorSprintStatusPage(siteDir, manifest) {
     <header class="creator-kit-hero">
       <p class="creator-eyebrow">Nour sprint log</p>
       <h1>Nour Sprint Status</h1>
-      <p>${escapeHtml(manifest.goal)}</p>
+      <p>${escapeHtml(clean(manifest.goal))}</p>
       <div class="creator-kit-meta">
         <span>Updated ${escapeHtml(manifest.updatedAt)}</span>
         <a href="/noor-sprint-status.json">JSON manifest</a>
@@ -2315,7 +2366,7 @@ function writeNoorSprintStatusPage(siteDir, manifest) {
     </header>
     <section class="creator-kit-safety" data-noor-sprint-execution-state="${escapeHtml(executionState.status || "")}">
       <p class="creator-eyebrow">Actionable safe wait</p>
-      <h2>${escapeHtml(executionState.headline || "Day 1 outreach can start safely.")}</h2>
+      <h2>${escapeHtml(clean(executionState.headline || "Day 1 outreach can start safely."))}</h2>
       <div class="creator-copy-blocks">
         <article class="creator-copy-block" data-noor-sprint-can-do-now>
           <h3>Can do now</h3>
@@ -2339,34 +2390,34 @@ ${mustNotDo}
     </section>
     <section class="creator-kit-safety" data-noor-sprint-privacy>
       <h2>Logging boundary</h2>
-      <p>This sprint log records anonymous execution status only. Do not store email, name, phone, address, subscriber IDs, or MailerLite IDs in <code>${escapeHtml(manifest.logSource)}</code>.</p>
+      <p>This sprint log records anonymous execution status only. Do not store contact details, name, phone, address, account IDs, or MailerLite IDs in <code>${escapeHtml(manifest.logSource)}</code>.</p>
       <p>Use <code>${escapeHtml(manifest.nextActionCommand)}</code> to get the next share copy, then use <code>${escapeHtml(manifest.reviewCommand)}</code> after the anonymous event report before recording an anonymous note with <code>${escapeHtml(manifest.recorderCommand)}</code>.</p>
     </section>
     <section class="creator-kit-safety" data-noor-sprint-status-summary>
       <h2>Status</h2>
       <dl>
-        ${healthMetric("Sprint status", manifest.status)}
-        ${healthMetric("Readiness", manifest.readinessStatus)}
-        ${healthMetric("Analytics report", manifest.analyticsStatus)}
-        ${healthMetric("Log status", manifest.logStatus)}
+        ${healthMetric("Sprint status", clean(manifest.status))}
+        ${healthMetric("Readiness", clean(manifest.readinessStatus))}
+        ${healthMetric("Analytics report", clean(manifest.analyticsStatus))}
+        ${healthMetric("Log status", clean(manifest.logStatus))}
         ${healthMetric("Log entries", manifest.logEntryCount)}
         ${healthMetric("Total days", manifest.summary.totalDays)}
         ${healthMetric("Completed days", manifest.summary.completedDays)}
-        ${healthMetric("Subscriber signal", String(manifest.summary.subscriberSignalObserved))}
+        ${healthMetric("Interest signal", String(manifest.summary.subscriberSignalObserved))}
         ${healthMetric("Checkout enabled", String(manifest.summary.checkoutEnabled))}
       </dl>
     </section>
     <section class="creator-kit-safety" data-noor-sprint-next-action>
       <p class="creator-eyebrow">Next action</p>
       <h2>Day ${escapeHtml(handoff.day || manifest.summary.nextDay)} handoff</h2>
-      <p>${escapeHtml(handoff.action || manifest.summary.nextAction)}</p>
+      <p>${escapeHtml(clean(handoff.action || manifest.summary.nextAction))}</p>
       <dl>
-        ${healthMetric("Focus", handoff.label || "")}
-        ${healthMetric("Placement", handoff.placement || "manual_review")}
-        ${healthMetric("Report query", handoff.reportQuery || "")}
-        ${healthMetric("Expected signal", handoff.expectedSignal || "")}
-        ${healthMetric("Analytics", handoff.analyticsStatus || manifest.analyticsStatus)}
-        ${healthMetric("Readiness", handoff.readinessStatus || manifest.readinessStatus)}
+        ${healthMetric("Focus", clean(handoff.label || ""))}
+        ${healthMetric("Placement", clean(handoff.placement || "manual_review"))}
+        ${healthMetric("Report query", clean(handoff.reportQuery || ""))}
+        ${healthMetric("Expected signal", clean(handoff.expectedSignal || ""))}
+        ${healthMetric("Analytics", clean(handoff.analyticsStatus || manifest.analyticsStatus))}
+        ${healthMetric("Readiness", clean(handoff.readinessStatus || manifest.readinessStatus))}
       </dl>
       <p><a href="${escapeHtml(handoff.primaryLink || "#")}">Open primary link</a>${handoff.followupLink ? ` <a href="${escapeHtml(handoff.followupLink)}">Open follow-up link</a>` : ""}</p>
       ${handoff.localizedCopy?.ar ? `
@@ -2374,15 +2425,15 @@ ${mustNotDo}
         <h3>Arabic parent copy</h3>
         <button type="button" class="creator-copy-button" data-copy-share-kit data-copy-value="${escapeHtml(handoff.localizedCopy.ar)}">Copy Arabic copy</button>
       </div>
-      <pre dir="rtl" lang="ar">${escapeHtml(handoff.localizedCopy.ar)}</pre>` : ""}
-      ${handoff.copy ? `<p class="creator-eyebrow">English operator note</p><pre>${escapeHtml(handoff.copy)}</pre>` : ""}
+      <pre dir="rtl" lang="ar">${escapeHtml(clean(handoff.localizedCopy.ar))}</pre>` : ""}
+      ${handoff.copy ? `<p class="creator-eyebrow">English operator note</p><pre>${escapeHtml(clean(handoff.copy))}</pre>` : ""}
       ${handoff.placement === "readiness_review" ? `
       <p>Do not record a new posted outreach day yet. Review with <code>${escapeHtml(handoff.reviewCommand || manifest.reviewCommand)}</code> and keep the evidence aggregate-only.</p>
-      <p>Use the review to decide whether Nour can move out of <code>${escapeHtml(manifest.readinessStatus)}</code> without sending a newsletter prematurely.</p>` : `
+      <p>Use the review to decide whether Nour can move out of <code>${escapeHtml(clean(manifest.readinessStatus))}</code> without launching an outreach campaign prematurely.</p>` : `
       <p>After sharing, preview the pending report log entry with <code>${escapeHtml(handoff.recorderPostedCommand || "")}</code>.</p>
       <p>After the preview looks correct and contains no personal data, write the log with <code>${escapeHtml(handoff.recorderPostedApplyCommand || "")}</code>.</p>
       <p>Review with <code>${escapeHtml(handoff.reviewCommand || manifest.reviewCommand)}</code>, then record only anonymous aggregate evidence with <code>${escapeHtml(handoff.recorderDryRunCommand || manifest.recorderCommand)}</code>.</p>`}
-      <p>${escapeHtml(handoff.privacyBoundary || manifest.privacy?.blockedFields?.join(", ") || "")}</p>
+      <p>${escapeHtml(clean(handoff.privacyBoundary || manifest.privacy?.blockedFields?.join(", ") || ""))}</p>
     </section>
     <section class="creator-kit-safety" data-noor-sprint-operator-checklist>
       <p class="creator-eyebrow">Operator checklist</p>
@@ -2755,7 +2806,7 @@ function writeConversionHealth(siteDir, source) {
     measurement: {
       anonymousEventEndpoint: "https://fursay.com/api/event",
       piiAllowed: false,
-      subscribePayloadCompatibility: "email/groups/attribution unchanged",
+      subscribePayloadCompatibility: "payload/groups/attribution unchanged",
       externalAnalytics: "worker_event_endpoint",
       analyticsSink: {
         binding: "FURSAY_EVENTS",
@@ -2874,22 +2925,22 @@ function writeConversionHealth(siteDir, source) {
         status: "blocked_external",
         ownerAction: "Enable Cloudflare Analytics Engine for FURSAY_EVENTS and provide CLOUDFLARE_ACCOUNT_ID plus CLOUDFLARE_ANALYTICS_TOKEN or CLOUDFLARE_API_TOKEN.",
         evidence: "npm run report:events returns status=queried and includes noor_growth_signals_7d plus noor_growth_signals_30d.",
-        unlocks: "Review real product-interest, affiliate, outbound, and subscribe signals instead of dry-run status.",
+        unlocks: "Review real product-interest, affiliate, outbound, and audience signals instead of dry-run status.",
       },
       {
         id: "capture_first_noor_signal",
-        label: "Capture the first Nour subscriber signal",
+        label: "Capture the first Nour audience signal",
         status: "active_after_analytics",
         ownerAction: "Run the Nour sprint next action, share only the planned tracked link, then review anonymous aggregate results.",
         evidence: "noor_growth_signals_7d shows at least one fursay_subscribe_submit_success for pack=noor or a Nour source_id.",
-        unlocks: "Move Nour from safe_wait_subscriber_empty to newsletter readiness review.",
+        unlocks: "Move Nour from safe_wait_audience_empty to outreach readiness review.",
       },
       {
         id: "evaluate_owned_product_upgrade",
         label: "Evaluate whether owned products can move past interest validation",
         status: "locked_until_signals",
-        ownerAction: "Compare product info clicks, waitlist clicks, and subscriber signals against the product validation minimums.",
-        evidence: "Each product has productInfoClicks >= 10, productInterestClicks >= 5, and subscriberSignals >= 1.",
+        ownerAction: "Compare product info clicks, waitlist clicks, and audience signals against the product validation minimums.",
+        evidence: "Each product has productInfoClicks >= 10, productInterestClicks >= 5, and audienceSignals >= 1.",
         unlocks: "Draft pre-checkout disclosure, refund/support copy, price copy, and checkout tracking before choosing a checkout provider.",
       },
     ],
@@ -3079,7 +3130,7 @@ function writeProductsManifest(siteDir, source) {
     })),
     nextValidationHandoff: productValidationHandoffs[0] || null,
     productValidationHandoffs,
-    subscribePayloadCompatibility: conversionHealth.measurement?.subscribePayloadCompatibility || "email/groups/attribution unchanged",
+    subscribePayloadCompatibility: conversionHealth.measurement?.subscribePayloadCompatibility || "payload/groups/attribution unchanged",
     checkoutGate: ownedProducts.checkoutGate || {},
     products: (ownedProducts.products || []).map((product) => ({
       ...product,
@@ -3653,7 +3704,7 @@ ${products}
         </article>
         <article>
           <h3>Can I cancel later?</h3>
-          <p>Yes. Email updates include an unsubscribe option, and any future paid product will show support and refund details before payment.</p>
+          <p>Yes. Direct downloads and support include an unsubscribe option, and any future paid product will show support and refund details before payment.</p>
         </article>
       </div>
     </section>
@@ -3669,7 +3720,7 @@ ${products}
         <div class="modal-field"><label>I'm interested in</label><div class="modal-checks"><label class="modal-check"><input type="checkbox" name="groups" value="koko"><span class="check-dot"></span>Koko's Forest (English)</label><label class="modal-check"><input type="checkbox" name="groups" value="noor"><span class="check-dot"></span>Nour's Adventure (Arabic-Chinese)</label></div></div>
         ${subscriptionNote("en")}<button type="submit" class="modal-submit" id="modalSubmitBtn">Send me the free story pack</button>
       </form>
-      <p class="modal-note">No spam, ever. Unsubscribe anytime.</p>
+      <p class="modal-note">Direct free download. No account required.</p>
     </div>
   </div>
   <script src="/js/site-shared-20261120m-click.js"></script>
@@ -3918,7 +3969,7 @@ ${products}
         <div class="modal-field"><label>我有興趣</label><div class="modal-checks"><label class="modal-check"><input type="checkbox" name="groups" value="koko"><span class="check-dot"></span>叩叩森林英文故事</label><label class="modal-check"><input type="checkbox" name="groups" value="noor"><span class="check-dot"></span>努爾阿語中文故事</label></div></div>
         ${subscriptionNote("zh")}<button type="submit" class="modal-submit" id="modalSubmitBtn">寄給我免費故事包</button>
       </form>
-      <p class="modal-note">不寄垃圾信，可隨時取消訂閱。</p>
+      <p class="modal-note">免註冊即可免費直接下載。</p>
     </div>
   </div>
   <script src="/js/site-shared-20261120m-click.js"></script>
@@ -4204,7 +4255,7 @@ function samplePageSpec(product) {
     modalSub: "Get the free story pack first. Paid sample packs are not open yet.",
     modalInterestLabel: "I'm interested in",
     modalSubmit: "Send me the free story pack",
-    modalNote: "No spam, ever. Unsubscribe anytime.",
+    modalNote: "Direct free download. No account required.",
     waitlistPack: "koko",
     waitlistSource: "sample_preview_koko_printable",
     waitlistLabel: "I would use this 3-page Koko printable",
@@ -4338,8 +4389,9 @@ function writeConversionHealthPage(siteDir) {
   const health = readJson(resolve(siteDir, "conversion-health.json"));
   const release = readJson(resolve(siteDir, "release.json"));
   const productsManifest = readJson(resolve(siteDir, "products.json"));
+  const clean = cleanInternalDashboardCopy;
   const events = (health.events || [])
-    .map((event) => `<li><code>${escapeHtml(event)}</code></li>`)
+    .map((event) => `<li><code>${escapeHtml(clean(event))}</code></li>`)
     .join("\n");
   const ownedProducts = (health.monetization?.ownedProducts?.products || [])
     .map((product) => `
@@ -4357,13 +4409,13 @@ function writeConversionHealthPage(siteDir) {
       return `
             <article class="creator-copy-block" data-product-validation-scorecard="${escapeHtml(product.id)}">
               <h3>${escapeHtml(product.label)}</h3>
-              <p>Decision: ${escapeHtml(plan.nextDecision || "Wait for real interest signals before drafting the paid product.")}</p>
+              <p>Decision: ${escapeHtml(clean(plan.nextDecision || "Wait for real interest signals before drafting the paid product."))}</p>
               <dl>
                 ${healthMetric("Product info clicks", minimumSignals.productInfoClicks || 0, "minimum")}
                 ${healthMetric("Sample downloads", minimumSignals.productSampleDownloads || 0, "tracked diagnostic")}
                 ${healthMetric("Waitlist clicks", minimumSignals.productInterestClicks || 0, "minimum")}
-                ${healthMetric("Subscriber signals", minimumSignals.subscriberSignals || 0, "minimum")}
-                ${healthMetric("Free bridge", plan.freeBridge || "none")}
+                ${healthMetric("Interest signals", minimumSignals.subscriberSignals || 0, "minimum")}
+                ${healthMetric("Free bridge", clean(plan.freeBridge || "none"))}
               </dl>
             </article>`;
     })
@@ -4371,8 +4423,8 @@ function writeConversionHealthPage(siteDir) {
   const noorSprintVariantCards = (health.growth?.noorSprintVariants || [])
     .map((variant) => `
             <article class="creator-copy-block" data-noor-growth-variant="${escapeHtml(variant.id)}">
-              <h3>${escapeHtml(variant.label)}</h3>
-              <p>Track in <code>${escapeHtml(variant.reportFamily || "noor_growth_signals")}</code> by <code>${escapeHtml(variant.sourceId)}</code>.</p>
+              <h3>${escapeHtml(clean(variant.label))}</h3>
+              <p>Track in <code>${escapeHtml(clean(variant.reportFamily || "noor_growth_signals"))}</code> by <code>${escapeHtml(clean(variant.sourceId))}</code>.</p>
               <p>
                 <a href="${escapeHtml(variant.link || "#")}">Open tracked link</a>
                 <button type="button" class="creator-link-copy" data-copy-share-kit data-copy-value="${escapeHtml(variant.link || "")}">Copy link</button>
@@ -4382,22 +4434,22 @@ function writeConversionHealthPage(siteDir) {
                 <button type="button" class="creator-link-copy" data-copy-share-kit data-copy-value="${escapeHtml(variant.storyLink)}">Copy story link</button>
               </p>` : ""}
               <dl>
-                ${healthMetric("Placement", variant.placement || "none")}
-                ${healthMetric("Creator", variant.creator || "none")}
-                ${healthMetric("Source ID", variant.sourceId || "none")}
-                ${variant.storySourceId ? healthMetric("Story source ID", variant.storySourceId) : ""}
+                ${healthMetric("Placement", clean(variant.placement || "none"))}
+                ${healthMetric("Creator", clean(variant.creator || "none"))}
+                ${healthMetric("Source ID", clean(variant.sourceId || "none"))}
+                ${variant.storySourceId ? healthMetric("Story source ID", clean(variant.storySourceId)) : ""}
               </dl>
             </article>`)
     .join("\n");
   const decisionChecklistCards = (health.decisionChecklist || [])
     .map((item) => `
             <article class="creator-copy-block" data-growth-decision-check="${escapeHtml(item.id)}">
-              <h3>${escapeHtml(item.label)}</h3>
+              <h3>${escapeHtml(clean(item.label))}</h3>
               <dl>
-                ${healthMetric("Status", item.status || "unknown")}
-                ${healthMetric("Owner action", item.ownerAction || "none")}
-                ${healthMetric("Evidence", item.evidence || "none")}
-                ${healthMetric("Unlocks", item.unlocks || "none")}
+                ${healthMetric("Status", clean(item.status || "unknown"))}
+                ${healthMetric("Owner action", clean(item.ownerAction || "none"))}
+                ${healthMetric("Evidence", clean(item.evidence || "none"))}
+                ${healthMetric("Unlocks", clean(item.unlocks || "none"))}
               </dl>
             </article>`)
     .join("\n");
@@ -4422,7 +4474,7 @@ function writeConversionHealthPage(siteDir) {
     <header class="creator-kit-hero">
       <p class="creator-eyebrow">Fursay growth dashboard</p>
       <h1>Conversion Health</h1>
-      <p>Anonymous measurement coverage for subscription intent, affiliate clicks, outbound clicks, share actions, Nour readiness, and product interest validation.</p>
+      <p>Anonymous measurement coverage for pack interest, affiliate clicks, outbound clicks, share actions, Nour readiness, and product interest validation.</p>
       <div class="creator-kit-meta">
         <span>Updated ${escapeHtml(health.updatedAt)}</span>
         <span>Commit ${escapeHtml(health.source?.commit)}</span>
@@ -4432,7 +4484,7 @@ function writeConversionHealthPage(siteDir) {
     </header>
     <section class="creator-kit-safety" data-growth-dashboard-section="measurement">
       <h2>Measurement contract</h2>
-      <p>Events are anonymous and use <code>${escapeHtml(health.measurement?.anonymousEventEndpoint)}</code>. Subscribe payload compatibility remains <code>${escapeHtml(health.measurement?.subscribePayloadCompatibility)}</code>.</p>
+      <p>Events are anonymous and use <code>${escapeHtml(health.measurement?.anonymousEventEndpoint)}</code>. Pack payload compatibility remains <code>${escapeHtml(clean(health.measurement?.subscribePayloadCompatibility))}</code>.</p>
       <dl>
         ${healthMetric("PII allowed", String(health.measurement?.piiAllowed))}
         ${healthMetric("External analytics", health.measurement?.externalAnalytics || "optional")}
@@ -4454,7 +4506,7 @@ function writeConversionHealthPage(siteDir) {
       <h2>Coverage</h2>
       <dl>
         ${healthMetric("Public story pages", health.coverage?.publicStoryPages)}
-        ${healthMetric("Subscribe opens", health.coverage?.subscribeOpenPages, "pages")}
+        ${healthMetric("Pack opens", health.coverage?.subscribeOpenPages, "pages")}
         ${healthMetric("Affiliate clicks", health.coverage?.affiliateClickPages, "pages")}
         ${healthMetric("Outbound clicks", health.coverage?.outboundClickPages, "pages")}
         ${healthMetric("Share or copy actions", health.coverage?.shareOrCopyPages, "pages")}
@@ -4468,8 +4520,8 @@ function writeConversionHealthPage(siteDir) {
         ${healthMetric("Latest story entries", health.growth?.latestStoryEntries)}
         ${healthMetric("Episode landing pages", health.growth?.episodeLandingPages)}
         ${healthMetric("Nour lead magnet pages", health.growth?.noorLeadMagnetPages)}
-        ${healthMetric("Nour readiness", health.growth?.noorReadinessStatus)}
-        ${healthMetric("Nour subscriber signal goal", health.growth?.noorSubscriberSignalGoal, health.growth?.noorSubscriberSignalStatus || "")}
+        ${healthMetric("Nour readiness", clean(health.growth?.noorReadinessStatus))}
+        ${healthMetric("Nour interest signal goal", health.growth?.noorSubscriberSignalGoal, clean(health.growth?.noorSubscriberSignalStatus || ""))}
         ${healthMetric("Nour sprint variants", health.growth?.noorSprintVariantCount || 0, `expected ${release.liveExpectations?.noorSprintCopyVariants}`)}
         ${healthMetric("Product interest links", health.growth?.productInterestLinks)}
       </dl>
@@ -4497,14 +4549,14 @@ ${noorSprintVariantCards}
     </section>
     <section class="creator-kit-safety" data-growth-dashboard-section="decision-checklist">
       <h2>Decision checklist</h2>
-      <p>Use this sequence before changing newsletter readiness, product status, checkout copy, or payment-provider selection. It keeps growth decisions tied to anonymous aggregate evidence.</p>
+      <p>Use this sequence before changing outreach readiness, product status, checkout copy, or payment-provider selection. It keeps growth decisions tied to anonymous aggregate evidence.</p>
       <div class="creator-copy-blocks">
 ${decisionChecklistCards}
       </div>
     </section>
     <section class="creator-kit-safety" data-growth-dashboard-section="product-validation">
       <h2>Product validation scoreboard</h2>
-      <p>Paid packs stay disabled until product interest, waitlist clicks, and subscriber signals meet the validation plan. Social entry points are split by language so families land on the right waitlist page.</p>
+      <p>Paid packs stay disabled until product interest, waitlist clicks, and interest signals meet the validation plan. Social entry points are split by language so families land on the right waitlist page.</p>
       <p><a href="/monetization-roadmap">Review the monetization roadmap</a> for completed sample previews, disclosure requirements, and locked checkout-provider stages.</p>
       <dl>
         ${healthMetric("Signal report status", validationDashboard.status || "unknown")}
@@ -4566,7 +4618,7 @@ function roadmapProductCard(product) {
                 ${healthMetric("Info clicks", minimumSignals.productInfoClicks || 0, "minimum")}
                 ${healthMetric("Sample downloads", minimumSignals.productSampleDownloads || 0, "tracked diagnostic")}
                 ${healthMetric("Interest clicks", minimumSignals.productInterestClicks || 0, "minimum")}
-                ${healthMetric("Subscriber signals", minimumSignals.subscriberSignals || 0, "minimum")}
+                ${healthMetric("Audience signals", minimumSignals.subscriberSignals || 0, "minimum")}
               </dl>
               <p>${escapeHtml(plan.nextDecision || "Wait for real interest signals before drafting a sample.")}</p>
             </article>`;
@@ -4985,7 +5037,7 @@ function shareKitSubscribeModal() {
         <div class="modal-field"><label>I'm interested in</label><div class="modal-checks"><label class="modal-check"><input type="checkbox" name="groups" value="koko"><span class="check-dot"></span>Koko's Forest (English)</label><label class="modal-check"><input type="checkbox" name="groups" value="noor"><span class="check-dot"></span>Nour's Adventure (Arabic-Chinese)</label></div></div>
         ${subscriptionNote("en")}<button type="submit" class="modal-submit" id="modalSubmitBtn">Send me the free story pack</button>
       </form>
-      <p class="modal-note">No spam, ever. Unsubscribe anytime.</p>
+      <p class="modal-note">Direct free download. No account required.</p>
     </div>
   </div>`;
 }
