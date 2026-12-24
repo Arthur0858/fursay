@@ -1370,7 +1370,17 @@ async function checkDiscoveryFiles(baseUrl) {
   for (const loc of expectedSitemapLocs) {
     if (!sitemapLocs.includes(loc)) failures.push(`sitemap_missing_loc:${loc}`);
   }
-  if (sitemapAlternateCount !== expectedSitemapLocs.length * 4) failures.push(`sitemap_alternate_count:${sitemapAlternateCount}`);
+  // Non-trilingual P0 pages have fewer than 4 hreflang alternates.
+  const sitemapAlternateCountExceptions = new Map([
+    ["https://fursay.com/zh/free-story-pack", 3], // zh-Hant, ar, x-default
+    ["https://fursay.com/ar/parents/chinese-for-kids", 2], // ar, x-default
+    ["https://fursay.com/ar/free-chinese-story-pack", 3], // zh-Hant, ar, x-default
+  ]);
+  const expectedSitemapAlternateCount = expectedSitemapLocs.reduce(
+    (sum, loc) => sum + (sitemapAlternateCountExceptions.get(loc) ?? 4),
+    0,
+  );
+  if (sitemapAlternateCount !== expectedSitemapAlternateCount) failures.push(`sitemap_alternate_count:${sitemapAlternateCount}`);
   for (const productLoc of ["https://fursay.com/products", "https://fursay.com/zh/products", "https://fursay.com/ar/products"]) {
     const start = sitemap.indexOf(`<loc>${productLoc}</loc>`);
     const block = start >= 0 ? sitemap.slice(start, sitemap.indexOf("</url>", start)) : "";
