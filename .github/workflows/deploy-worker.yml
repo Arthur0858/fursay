@@ -53,7 +53,7 @@ jobs:
           retention-days: 14
 
   deploy-production:
-    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
+    if: github.event_name == 'workflow_dispatch'
     needs: validate
     runs-on: ubuntu-latest
     environment:
@@ -92,3 +92,71 @@ jobs:
             /tmp/fursay-event-analytics-report
           if-no-files-found: warn
           retention-days: 14
+
+  preview:
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
+    needs: validate
+    runs-on: ubuntu-latest
+    environment:
+      name: preview
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Setup Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Install dependencies
+        run: npm ci && npx playwright install --with-deps chromium
+      - name: Upload preview version
+        id: upload-preview
+        shell: bash
+        run: |
+          set -euo pipefail
+          LOG_FILE="/tmp/wrangler-preview-upload.log"
+          NO_COLOR=1 npx wrangler versions upload --preview-alias preview-20261224 2>&1 | tee "$LOG_FILE"
+          CLEAN_LOG="$(sed -E 's/\x1B\[[0-9;]*[A-Za-z]//g' "$LOG_FILE")"
+          VERSION_ID="$(printf '%s\n' "$CLEAN_LOG" | sed -nE 's/.*[Vv]ersion[[:space:]]+[Ii][Dd]:[[:space:]]*([0-9a-zA-Z-]+).*/\1/p' | head -n 1 || true)"
+          PREVIEW_URL="$(printf '%s\n' "$CLEAN_LOG" | grep -oE 'https://preview-20261224-fursay\.[a-zA-Z0-9.-]+\.workers\.dev' | head -n 1 || true)"
+          PREVIEW_URL="${PREVIEW_URL%/}"
+          if [ -z "$VERSION_ID" ]; then echo "ERROR: Failed to extract Version ID" >&2; exit 1; fi
+          if [ -z "$PREVIEW_URL" ]; then echo "ERROR: Failed to extract preview URL" >&2; exit 1; fi
+          echo "Version ID: ${VERSION_ID}"
+          echo "Preview URL: ${PREVIEW_URL}"
+          { echo "## Preview Deployment"; echo "- **Version ID**: \`${VERSION_ID}\`"; echo "- **Preview URL**: ${PREVIEW_URL}"; } >> "$GITHUB_STEP_SUMMARY"
+          { echo "version_id=${VERSION_ID}"; echo "preview_url=${PREVIEW_URL}"; } >> "$GITHUB_OUTPUT"
+      - name: Verify preview endpoints
+        shell: bash
+        env:
+          PREVIEW_URL: ${{ steps.upload-preview.outputs.preview_url }}
+        run: |
+          set -euo pipefail
+          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+          for path in "/" "/zh/" "/ar/" "/ar/free-chinese-story-pack/"; do
+            url="${PREVIEW_URL%/}${path}"; ok=0
+            for i in $(seq 1 12); do
+              status="$(curl -sS -A "$UA" -o /tmp/body.html -w "%{http_code}" "$url" || true)"
+              if [ "$status" = "403" ]; then echo "ERROR 403 $url" >&2; exit 1; fi
+              if [ "$status" = "200" ]; then
+                if grep -Fq "mailto:" /tmp/body.html; then echo "ERROR mailto $url" >&2; exit 1; fi
+                if grep -Fq "Newsletter" /tmp/body.html; then echo "ERROR Newsletter $url" >&2; exit 1; fi
+                ok=1; break
+              fi
+              sleep 10
+            done
+            if [ "$ok" != "1" ]; then echo "ERROR not 200 $url" >&2; exit 1; fi
+          done
+          url="${PREVIEW_URL%/}/go/koko-sample"; ok=0
+          for i in $(seq 1 12); do
+            status="$(curl -sS -A "$UA" -o /dev/null -w "%{http_code}" "$url" || true)"
+            if [ "$status" = "403" ]; then echo "ERROR 403 $url" >&2; exit 1; fi
+            if [ "$status" = "301" ] || [ "$status" = "302" ]; then ok=1; break; fi
+            sleep 10
+          done
+          if [ "$ok" != "1" ]; then echo "ERROR redirect $url" >&2; exit 1; fi
