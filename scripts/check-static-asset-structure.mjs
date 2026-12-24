@@ -58,6 +58,9 @@ const RETAINED_ASSETS = new Set([
   // Retained immutable v2 story script for pages cached before the 2026-12-20 polish; no current page loads it.
   "/js/uravation-story-20261219-v2.js",
   "/css/uravation-story-20261219-v2.css",
+  // Retained immutable subscribe assets for pages cached before the email/subscribe UI removal; no current page loads them.
+  "/css/inline-subscribe-20261101.css",
+  "/js/turnstile-subscribe-20261110-v1.js",
 ]);
 const MAX_TOTAL_CSS_BYTES = 370_000;
 const MAX_MAIN_SHARED_CSS_BYTES = 150_000;

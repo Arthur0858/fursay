@@ -191,3 +191,12 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .brand-btn:hover { transform: none; }
 }
+
+p.brand-mt-16 { margin-top: 16px; }
+p.brand-mt-12 { margin-top: 12px; }
+p.brand-mt-10 { margin-top: 10px; }
+p.brand-center-mt-24 { text-align: center; margin-top: 24px; }
+p.brand-text-muted { color: var(--brand-muted); }
+.brand-narrow { max-width: 780px; }
+.brand-narrow-center { max-width: 780px; margin: 0 auto; }
+div.editorial-today.brand-entry-banner { margin: 84px auto 12px; }

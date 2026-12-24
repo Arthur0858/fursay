@@ -198,7 +198,7 @@ function buildZhFreeStoryPackPage() {
     `<a class="brand-btn" href="${kokoDownload}" download data-product-sample-download="koko">${icon("sample")}免費下載 Koko 樣本（免填 email）</a>`,
     `<a class="brand-btn brand-btn--secondary" href="${noorDownload}" download data-product-sample-download="noor">免費下載 Nour 樣本（免填 email）</a>`,
     "</div>",
-    '<p style="margin-top:16px"><a class="hub-more" href="#choose-world">比較兩個故事世界</a> · <a href="#sample-contents">看看樣本裡有什麼</a> · <a href="#parent-email">18+ 家長 email 訂閱</a></p>',
+    '<p class="brand-mt-16"><a class="hub-more" href="#choose-world">比較兩個故事世界</a> · <a href="#sample-contents">看看樣本裡有什麼</a> · <a href="#parent-email">18+ 家長 email 訂閱</a></p>',
     "</div>",
     '<div class="brand-hero__art"><picture><source srcset="/images/chars/koko.avif" type="image/avif"><img src="/images/chars/koko.webp" alt="Koko 森林故事角色插畫" width="1380" height="752"></picture></div>',
     "</div>",
@@ -219,7 +219,7 @@ function buildZhFreeStoryPackPage() {
     "<p>給想用溫和方式陪 2–8 歲孩子認識英文情緒詞與日常短句的華語家庭，爸媽英文不流利也能輕鬆陪讀。</p>",
     "<ul><li>一個 Koko 森林短篇故事情境</li><li>一句生活可用的英文情緒雙語短句</li><li>兩個用中文就能聊開的家長問題</li><li>一張可列印或對螢幕使用的 printable 活動</li></ul>",
     `<a class="brand-btn" href="${kokoDownload}" download data-product-sample-download="koko">${icon("sample")}免費下載 Koko 樣本（免填 email）</a>`,
-    '<p style="margin-top:12px"><a class="hub-more" href="/zh/koko">前往 Koko 故事世界</a> · <a class="hub-more" href="https://www.youtube.com/@KokosForest" target="_blank" rel="noopener">看 Koko YouTube 頻道</a></p>',
+    '<p class="brand-mt-12"><a class="hub-more" href="/zh/koko">前往 Koko 故事世界</a> · <a class="hub-more" href="https://www.youtube.com/@KokosForest" target="_blank" rel="noopener">看 Koko YouTube 頻道</a></p>',
     "</div>",
     "</article>",
     '<article class="product-choice product-choice--noor" data-product-card="noor-worksheet-pack">',
@@ -230,7 +230,7 @@ function buildZhFreeStoryPackPage() {
     "<p>陪 3–6 歲孩子透過 Nour 與 Zayd 的短篇情境認識基礎中文詞語、拼音與簡單親子互動。</p>",
     "<ul><li>一個 Nour 與 Zayd 的短篇中文故事情境</li><li>一組附拼音的日常中文問候短句</li><li>兩個引導親子對話的家長問題</li><li>一張 3 分鐘就能上手的 printable 學習單</li></ul>",
     `<a class="brand-btn" href="${noorDownload}" download data-product-sample-download="noor">${icon("sample")}免費下載 Nour 樣本（免填 email）</a>`,
-    '<p style="margin-top:12px"><a class="hub-more" href="/zh/arabic">前往 Nour 故事世界</a> · <a class="hub-more" href="/zh/products">比較全部免費樣本</a></p>',
+    '<p class="brand-mt-12"><a class="hub-more" href="/zh/arabic">前往 Nour 故事世界</a> · <a class="hub-more" href="/zh/products">比較全部免費樣本</a></p>',
     "</div>",
     "</article>",
     "</div>",
@@ -242,7 +242,7 @@ function buildZhFreeStoryPackPage() {
     '<section class="brand-section" id="sample-contents">',
     '<div class="brand-shell">',
     '<div class="brand-section-head"><h2>樣本裡有什麼</h2><p>每份免費樣本都整理成四個小步驟，讓大人五分鐘內就能開始，不必從零備課。</p></div>',
-    '<div class="sample-preview__copy" style="max-width:780px;margin:0 auto">',
+    '<div class="sample-preview__copy brand-narrow-center">',
     '<ul class="brand-checklist">',
     "<li><strong>故事：</strong>一個短篇故事情境，聚焦單一生活感受或日常招呼，讓孩子很快進入畫面。</li>",
     "<li><strong>雙語短句：</strong>精選一句容易放進日常對話的雙語短句，不必一次背誦長串單字表。</li>",
@@ -267,9 +267,9 @@ function buildZhFreeStoryPackPage() {
 
   const waitlistSection = [
     '<section class="brand-section" id="waitlist">',
-    '<div class="brand-shell" style="max-width:780px">',
+    '<div class="brand-shell brand-narrow">',
     "<h2>完整版尚未上市</h2>",
-    '<p style="color:var(--brand-muted)">完整版尚未上市，目前沒有販售、價格或結帳連結。若想在未來推出時收到消息，可先試用上方免費樣本，再前往 <a href="/zh/koko">在 Koko 頁加入等候名單</a>，或到 <a href="/zh/arabic">Nour 故事頁追蹤後續資訊</a>。</p>',
+    '<p class="brand-text-muted">完整版尚未上市，目前沒有販售、價格或結帳連結。若想在未來推出時收到消息，可先試用上方免費樣本，再前往 <a href="/zh/koko">在 Koko 頁加入等候名單</a>，或到 <a href="/zh/arabic">Nour 故事頁追蹤後續資訊</a>。</p>',
     "</div>",
     "</section>",
   ].join("");
@@ -393,7 +393,7 @@ function buildArParentsChinesePage() {
     `<a class="brand-btn" href="${noorDownload}" download data-product-sample-download="noor">${icon("sample")}حمّلوا العيّنة المجانية الآن</a>`,
     '<a class="brand-btn brand-btn--secondary" href="#try-now">جرّبوا 3 عبارات صينية الآن</a>',
     "</div>",
-    '<p style="margin-top:16px"><a class="hub-more" href="#who-is-it-for">لمن هذا؟</a> · <a href="#how-to-use">كيف نستخدم قصة واحدة؟</a> · <a href="#free-pack">الحزمة المجانية</a></p>',
+    '<p class="brand-mt-16"><a class="hub-more" href="#who-is-it-for">لمن هذا؟</a> · <a href="#how-to-use">كيف نستخدم قصة واحدة؟</a> · <a href="#free-pack">الحزمة المجانية</a></p>',
     "</div>",
     '<div class="brand-hero__art"><picture><source srcset="/images/chars/arabic_nour_zayd_together.avif" type="image/avif"><img src="/images/chars/arabic_nour_zayd_together.webp" alt="نور وزيد في قصة صينية قصيرة للأطفال" width="1380" height="752"></picture></div>',
     "</div>",
@@ -405,7 +405,7 @@ function buildArParentsChinesePage() {
     '<div class="brand-shell">',
     `<div class="trust-strip"><div class="trust-strip__item">${icon("sample")}<span>عيّنة مجانية دون بريد إلكتروني</span></div><div class="trust-strip__item">${icon("trust")}<span>موجّهة للأهل البالغين (18+)</span></div><div class="trust-strip__item">${icon("privacy")}<span>لا نجمع بيانات الأطفال</span></div></div>`,
     '<div class="brand-section-head"><h2>لمن هذا؟</h2><p>للعائلات الناطقة بالعربية التي ترغب في تعريف أطفالها من عمر 3 إلى 6 سنوات باللغة الصينية بهدوء ومن دون دروس طويلة.</p></div>',
-    '<div style="max-width:780px;margin:0 auto">',
+    '<div class="brand-narrow-center">',
     "<p>لا يحتاج الأهل إلى معرفة الصينية أو البينيين مسبقًا. تتولى العربية شرح الموقف والأسئلة العائلية، بينما تضيف القصة عبارات صينية قصيرة وواضحة يمكن ترديدها في المنزل من دون ضغط أو اختبار.</p>",
     '<p>تعرّفوا أكثر إلى الشخصيات والقصص في <a href="/ar/arabic">صفحة عالم نور وزيد بالعربية</a>.</p>',
     "</div>",
@@ -422,7 +422,7 @@ function buildArParentsChinesePage() {
     '<article class="brand-info-card"><span class="brand-info-card__number">2</span><h3>اشرحوا بالعربية وردّدوا بالبينيين</h3><p>استخدموا الترجمة العربية للفهم، ثم ردّدوا العبارة الصينية معًا بلطف ودون تصحيح قاسٍ.</p></article>',
     '<article class="brand-info-card"><span class="brand-info-card__number">3</span><h3>أنهوا بنشاط في 3 دقائق</h3><p>اسألوا سؤالًا بسيطًا أو ارسموا معًا من ورقة النشاط، وتوقفوا بينما لا يزال الطفل مستمتعًا.</p></article>',
     "</div>",
-    '<p style="text-align:center;margin-top:24px"><a class="hub-more" href="/ar/guides/three-minute-chinese-routine">اقرأوا دليل الروتين الصيني في 3 دقائق</a></p>',
+    '<p class="brand-center-mt-24"><a class="hub-more" href="/ar/guides/three-minute-chinese-routine">اقرأوا دليل الروتين الصيني في 3 دقائق</a></p>',
     "</div>",
     "</section>",
   ].join("");
@@ -448,7 +448,7 @@ function buildArParentsChinesePage() {
     '<section class="brand-section" id="free-pack">',
     '<div class="brand-shell">',
     '<div class="brand-section-head"><h2>الحزمة المجانية</h2><p>جرّبوا العيّنة الكاملة مجانًا قبل أي اشتراك أو التزام.</p></div>',
-    '<div class="sample-preview__copy" style="max-width:780px;margin:0 auto">',
+    '<div class="sample-preview__copy brand-narrow-center">',
     '<ul class="brand-checklist">',
     "<li>موقف قصصي قصير مع نور وزيد مناسب لعمر 3–6 سنوات</li>",
     "<li>عبارات صينية مع البينيين والترجمة العربية للأهل</li>",
@@ -464,7 +464,7 @@ function buildArParentsChinesePage() {
   const emailSection = [
     '<section class="brand-section brand-section--soft" id="email-updates">',
     '<div class="brand-shell">',
-    '<div class="brand-section-head"><h2>ماذا عن البريد الإلكتروني؟</h2><p>تحميل العيّنة المجانية أعلاه لا يتطلّب أي بريد إلكتروني. يرجى الانتباه إلى أن النشرة بالصينية فقط حاليًا، والاشتراك اختياري بالكامل للأهل الذين يرغبون في تلقي التحديثات بالصينية.</p><p style="margin-top:10px">هذه الصفحة موجّهة إلى الأهل ومقدّمي الرعاية البالغين (18+). لا نجمع بيانات الأطفال.</p></div>',
+    '<div class="brand-section-head"><h2>ماذا عن البريد الإلكتروني؟</h2><p>تحميل العيّنة المجانية أعلاه لا يتطلّب أي بريد إلكتروني. يرجى الانتباه إلى أن النشرة بالصينية فقط حاليًا، والاشتراك اختياري بالكامل للأهل الذين يرغبون في تلقي التحديثات بالصينية.</p><p class="brand-mt-10">هذه الصفحة موجّهة إلى الأهل ومقدّمي الرعاية البالغين (18+). لا نجمع بيانات الأطفال.</p></div>',
     inlineSubscribe("ar", "ar_parents_chinese", "", "noor"),
     "</div>",
     "</section>",
@@ -481,9 +481,9 @@ function buildArParentsChinesePage() {
 
   const waitlistSection = [
     '<section class="brand-section brand-section--soft" id="waitlist">',
-    '<div class="brand-shell" style="max-width:780px">',
+    '<div class="brand-shell brand-narrow">',
     "<h2>النسخة الكاملة غير متاحة بعد</h2>",
-    '<p style="color:var(--brand-muted)">النسخة الكاملة غير متاحة بعد، ولا يوجد بيع أو دفع حاليًا. يمكنكم البدء بالعيّنة المجانية أعلاه، وإذا رغبتم في متابعة التحديثات القادمة تفضّلوا عبر الصفحة الإنجليزية: <a href="/arabic">سجّلوا اهتمامكم (صفحة بالإنجليزية)</a>، أو تصفّحوا <a href="/ar/arabic">صفحة نور وزيد بالعربية</a>.</p>',
+    '<p class="brand-text-muted">النسخة الكاملة غير متاحة بعد، ولا يوجد بيع أو دفع حاليًا. يمكنكم البدء بالعيّنة المجانية أعلاه، وإذا رغبتم في متابعة التحديثات القادمة تفضّلوا عبر الصفحة الإنجليزية: <a href="/arabic">سجّلوا اهتمامكم (صفحة بالإنجليزية)</a>، أو تصفّحوا <a href="/ar/arabic">صفحة نور وزيد بالعربية</a>.</p>',
     "</div>",
     "</section>",
   ].join("");
@@ -813,7 +813,7 @@ function patchArabicEntryBanner(siteDir) {
   const mainMatch = html.match(/<main\b[^>]*>/i);
   if (!mainMatch) throw new Error(`missing_main_tag:${file}`);
 
-  const banner = `<div class="editorial-today brand-shell" ${marker} dir="rtl" lang="ar" style="margin:84px auto 12px"><p>للأهل الناطقين بالعربية: خصّصنا لكم صفحة كاملة بالعربية لقصص نور وزيد وحزمة العيّنة المجانية. <a href="/ar/parents/chinese-for-kids">تعلّم الصينية للأطفال مع نور وزيد (بالعربية)</a></p></div>`;
+  const banner = `<div class="editorial-today brand-shell brand-entry-banner" ${marker} dir="rtl" lang="ar"><p>للأهل الناطقين بالعربية: خصّصنا لكم صفحة كاملة بالعربية لقصص نور وزيد وحزمة العيّنة المجانية. <a href="/ar/parents/chinese-for-kids">تعلّم الصينية للأطفال مع نور وزيد (بالعربية)</a></p></div>`;
   const insertPos = mainMatch.index + mainMatch[0].length;
   const updated = `${html.slice(0, insertPos)}${banner}${html.slice(insertPos)}`;
   writeFileSync(file, updated);
