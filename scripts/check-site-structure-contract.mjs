@@ -322,10 +322,12 @@ async function validateHtmlRoutes(structure, stories, context, failures, data) {
   seenCss.add(productsCss);
   for (const asset of sharedCss) {
     if (TOOL_ONLY_CSS.has(asset)) continue;
+    if (asset === "/css/inline-subscribe-20261101.css") continue; // Retained immutable URL for cached pages after subscribe UI removal.
     if (!seenCss.has(asset)) failures.push(`shared_css_not_referenced_by_main_routes:${asset}`);
   }
   for (const asset of sharedJs) {
     if (/site-shared-20261111-click(?:-inline)?\.js$/.test(asset)) continue; // Retained immutable URLs for existing caches.
+    if (asset === "/js/turnstile-subscribe-20261110-v1.js") continue; // Retained immutable URL for cached pages after subscribe UI removal.
     if (!seenJs.has(asset)) failures.push(`shared_js_not_referenced_by_main_routes:${asset}`);
   }
 }
