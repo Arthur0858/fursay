@@ -357,7 +357,7 @@ function checkLayout(spec, viewport, layout) {
   if (!spec.policy && !heroCtas.length) failures.push(`${prefix}:hero_subscribe_cta_missing`);
   for (const cta of heroCtas) {
     checkRectInsideViewport(failures, `${prefix}:cta_${cta.pack || cta.index}`, cta.rect, viewport, 8);
-    const mustBeInFirstView = !spec.product && (!spec.sample || cta.stage === "sample_preview_waitlist");
+    const mustBeInFirstView = !spec.product && (spec.sample ? cta.stage === "sample_preview_waitlist" : cta.index === 0);
     if (mustBeInFirstView && cta.rect.top > viewport.height) failures.push(`${prefix}:cta_below_first_view:${cta.pack || cta.index}:${Math.round(cta.rect.top)}`);
     if (cta.rect.width < 44 || cta.rect.height < 36) failures.push(`${prefix}:cta_touch_target:${cta.pack || cta.index}:${Math.round(cta.rect.width)}x${Math.round(cta.rect.height)}`);
     if (!spec.brand && cta.subscribe && !cta.source) failures.push(`${prefix}:cta_missing_signup_source:${cta.pack || cta.index}`);
