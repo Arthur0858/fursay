@@ -43,7 +43,7 @@ for (const page of pages) {
   }
   if (/mailto:|type="email"|contact@fursay\.com|data-open-subscribe|inline-subscribe/.test(html)) failures.push(`${page}: email UI must not appear on public pages`);
   // Inspect human-readable text, JSON-LD and descriptive attributes, not tracking IDs or URLs.
-  const copy = [...html.matchAll(/>([^<>]+)</g)].map(m => m[1]).join('\n') + '\n' + [...html.matchAll(/\b(?:content|aria-label)="([^"]*)"/g)].map(m => m[1]).join('\n');
+  const copy = ([...html.matchAll(/>([^<>]+)</g)].map(m => m[1]).join('\n') + '\n' + [...html.matchAll(/\b(?:content|aria-label)="([^"]*)"/g)].map(m => m[1]).join('\n')).replace(/https?:\/\/\S+/g, '');
   const withoutLimit = copy.replace(/at most one email a week/gi, '').replace(/最多每週一封/g, '').replace(/بحد أقصى رسالة واحدة في الأسبوع/g, '');
   if (/\bweekly\s+(?:email|newsletter|story pack|pack)|\b(?:email|newsletter|story pack|pack)s?\s+(?:every week|weekly)|每週(?:收到|寄|故事|陪讀|雙語)|(?:الحزمة|حزمة القصة|رسالتنا)\s+الأسبوعية/i.test(withoutLimit)) failures.push(`${page}: weekly delivery promise`);
   if (/email|newsletter|unsubscribe|inbox|電子郵件|電子報|信箱|寄給我|寄到|郵件|退訂|收信|寄信|نشرة|بريد/i.test(copy)) failures.push(`${page}: visible email copy must not appear`);

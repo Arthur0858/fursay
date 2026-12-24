@@ -142,18 +142,18 @@ function validateStatus(status, log, failures) {
   const requiredExecutionItems = readinessReview ? [
     "Run the anonymous 7-day and 30-day event report.",
     "Run the Nour sprint review and keep only aggregate evidence.",
-    "Prepare a Nour subscriber readiness review without sending a newsletter yet.",
-    "Nour subscriber list readiness confirmation before newsletter changes.",
+    "Prepare a Nour audience readiness review without launching outreach yet.",
+    "Nour audience readiness confirmation before outreach changes.",
     "Aggregate attribution review before marking a new outreach day complete.",
-    "Do not send a Nour newsletter while readiness is safe_wait_subscriber_empty.",
+    "Do not launch Nour outreach while readiness is safe_wait_audience_empty.",
     "Do not add payment, price, checkout, or product purchase language.",
-    "Do not record email, name, phone, address, subscriber IDs, or MailerLite IDs.",
+    "Do not record contact details, name, phone, address, audience IDs, or third-party IDs.",
   ] : [
     "Cloudflare Analytics Engine credentials or enablement for aggregate reporting.",
     "At least one real Nour subscriber signal before newsletter readiness changes.",
-    "Do not send a Nour newsletter while readiness is safe_wait_subscriber_empty.",
+    "Do not launch Nour outreach while readiness is safe_wait_audience_empty.",
     "Do not add payment, price, checkout, or product purchase language.",
-    "Do not record email, name, phone, address, subscriber IDs, or MailerLite IDs.",
+    "Do not record contact details, name, phone, address, audience IDs, or third-party IDs.",
   ];
   for (const item of requiredExecutionItems) {
     const values = [
@@ -294,7 +294,7 @@ async function main() {
     if (!html.includes(`Share only the Day ${status.summary?.nextDay || 1}`)) failures.push("page_missing_next_day_can_do_now");
     if (!html.includes("At least one real Nour subscriber signal")) failures.push("page_missing_subscriber_wait_state");
   }
-  if (!html.includes("Do not send a Nour newsletter")) failures.push("page_missing_newsletter_do_not_do");
+  if (!html.includes("Do not launch Nour outreach")) failures.push("page_missing_newsletter_do_not_do");
   if (!html.includes("Do not add payment, price, checkout, or product purchase language")) failures.push("page_missing_payment_do_not_do");
   if (!html.includes("data-noor-sprint-privacy")) failures.push("page_missing_privacy_boundary");
   if (!html.includes("Logging boundary")) failures.push("page_missing_logging_boundary_heading");

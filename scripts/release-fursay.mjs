@@ -450,41 +450,34 @@ function applyHomeKokoInlineSubscribe(siteDir) {
   }
 }
 
+// Clean visible prose on noindex internal dashboards only. Machine
+// identifiers (reportQuery, event names, source IDs, status codes, JSON
+// keys) must render verbatim so pages match their JSON manifests and
+// contract checks; the boundary guards keep snake_case, camelCase,
+// kebab-case, dotted, and path identifiers untouched.
 function cleanInternalDashboardCopy(value) {
   return String(value ?? "")
-    .replace(/fursay_subscribe_open_click/g, "fursay_pack_open_click")
-    .replace(/fursay_subscribe_modal_open/g, "fursay_pack_modal_open")
-    .replace(/fursay_subscribe_submit_attempt/g, "fursay_pack_submit_attempt")
-    .replace(/fursay_subscribe_submit_success/g, "fursay_pack_submit_success")
-    .replace(/fursay_subscribe_submit_failure/g, "fursay_pack_submit_failure")
-    .replace(/at_least_one_noor_subscribe_submit_success/g, "at_least_one_noor_pack_submit_success")
-    .replace(/subscribe_funnel_by_pack_7d/g, "pack_funnel_by_pack_7d")
-    .replace(/safe_wait_subscriber_empty/g, "safe_wait_signal_empty")
-    .replace(/waiting_for_first_real_subscriber_signal/g, "waiting_for_first_real_interest_signal")
-    .replace(/subscriber_signal_received/g, "interest_signal_received")
-    .replace(/noor_first_subscriber_sprint/g, "noor_first_signal_sprint")
     .replace(/email\/groups\/attribution unchanged/g, "contact/groups/attribution unchanged")
-    .replace(/subscriberSignals/g, "interestSignals")
-    .replace(/first-subscriber/gi, "first-signal")
-    .replace(/\bsubscriber IDs\b/gi, "account IDs")
-    .replace(/\bsubscriber signal(s)?\b/gi, "interest signal$1")
-    .replace(/\bsubscriber readiness\b/gi, "outreach readiness")
-    .replace(/\bsubscriber list\b/gi, "interest list")
-    .replace(/\bpersonal subscriber data\b/gi, "personal contact data")
-    .replace(/\bsubscribe opens\b/gi, "pack opens")
-    .replace(/\bsubscribe signals\b/gi, "pack signals")
-    .replace(/\bSubscribe payload\b/g, "Pack payload")
-    .replace(/\bsubscription intent\b/gi, "pack interest")
-    .replace(/\bnewsletter readiness\b/gi, "outreach readiness")
-    .replace(/\bnewsletter changes\b/gi, "outreach changes")
-    .replace(/\bNour newsletter\b/g, "Nour campaign")
-    .replace(/\ba newsletter\b/gi, "an outreach campaign")
-    .replace(/\bnames or emails\b/gi, "names or contact details")
-    .replace(/\bemail, name, phone\b/gi, "contact details, name, phone")
-    .replace(/\bemails?\b/gi, "contact details")
-    .replace(/\bnewsletters?\b/gi, "outreach updates")
-    .replace(/\bsubscrib(?:e|es|ed|ing|er|ers)\b/gi, "interest")
-    .replace(/\bsubscriptions?\b/gi, "interest");
+    .replace(/(?<![\w/.@-])first-subscriber(?![\w/-])/gi, "first-signal")
+    .replace(/(?<![\w/.@-])subscriber IDs(?![\w/-])/gi, "account IDs")
+    .replace(/(?<![\w/.@-])subscriber signal(s)?(?![\w/-])/gi, "interest signal$1")
+    .replace(/(?<![\w/.@-])subscriber readiness(?![\w/-])/gi, "outreach readiness")
+    .replace(/(?<![\w/.@-])subscriber list(?![\w/-])/gi, "interest list")
+    .replace(/(?<![\w/.@-])personal subscriber data(?![\w/-])/gi, "personal contact data")
+    .replace(/(?<![\w/.@-])subscribe opens(?![\w/-])/gi, "pack opens")
+    .replace(/(?<![\w/.@-])subscribe signals(?![\w/-])/gi, "pack signals")
+    .replace(/(?<![\w/.@-])Subscribe payload(?![\w/-])/gi, "Pack payload")
+    .replace(/(?<![\w/.@-])subscription intent(?![\w/-])/gi, "pack interest")
+    .replace(/(?<![\w/.@-])newsletter readiness(?![\w/-])/gi, "outreach readiness")
+    .replace(/(?<![\w/.@-])newsletter changes(?![\w/-])/gi, "outreach changes")
+    .replace(/(?<![\w/.@-])Nour newsletter(?![\w/-])/gi, "Nour campaign")
+    .replace(/(?<![\w/.@-])a newsletter(?![\w/-])/gi, "an outreach campaign")
+    .replace(/(?<![\w/.@-])names or emails(?![\w/-])/gi, "names or contact details")
+    .replace(/(?<![\w/.@-])email, name, phone(?![\w/-])/gi, "contact details, name, phone")
+    .replace(/(?<![\w/.@-])emails?(?![\w/-])/gi, "contact details")
+    .replace(/(?<![\w/.@-])newsletters?(?![\w/-])/gi, "outreach updates")
+    .replace(/(?<![\w/.@-])subscrib(?:e|es|ed|ing|er|ers)(?![\w/-])/gi, "interest")
+    .replace(/(?<![\w/.@-])subscriptions?(?![\w/-])/gi, "interest");
 }
 
 // Arthur 2026-12-23: no email-related parts on public webpages (contact
@@ -1945,7 +1938,7 @@ function buildTrafficLaunchKit(siteDir, source) {
       },
       {
         channel: "newsletter_email",
-        label: "Newsletter blurb",
+        label: "Outreach blurb",
         link: creatorPack.placementLinks?.newsletterBlurb?.shortlink || "",
         linkTemplate: template(creatorPack.placementLinks?.newsletterBlurb?.shortlink || "", "newsletter_email"),
         exampleUrl: withSource(creatorPack.placementLinks?.newsletterBlurb?.shortlink || "", "newsletter_email"),
@@ -2007,7 +2000,7 @@ function buildTrafficLaunchKit(siteDir, source) {
         "Open the tracked link once and confirm the expected story world loads.",
         `Confirm the modal preselects ${channel}.`,
         "Confirm no smoke test submits to MailerLite.",
-        "Replace {episode_or_post_id} before publishing when the placement has a known video, email, or post ID.",
+        "Replace {episode_or_post_id} before publishing when the placement has a known video or post ID.",
         "Use one channel-specific link per placement so attribution stays readable.",
       ],
     }];
@@ -2062,7 +2055,7 @@ ${trafficLaunchChannelRows(item.channels)}
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Fursay Traffic Launch Kit</title>
-  <meta name="description" content="Tracked Fursay launch checklist for YouTube, social, newsletter, family share, and QR placements.">
+  <meta name="description" content="Tracked Fursay launch checklist for YouTube, social, outreach, family share, and QR placements.">
   <meta name="robots" content="noindex,follow">
   <meta name="theme-color" content="#4CAF7D">
   <link rel="canonical" href="https://fursay.com/traffic-launch">
@@ -3017,7 +3010,7 @@ function writeConversionHealth(siteDir, source) {
                 productInterestClicks: 5,
                 subscriberSignals: 1,
               },
-              nextDecision: "Expand the print-ready preview into a complete Koko printable pack only after product-interest clicks and at least one subscriber signal prove family demand.",
+              nextDecision: "Expand the print-ready preview into a complete Koko printable pack only after product-interest clicks and at least one audience signal prove family demand.",
             },
           },
           {
@@ -3049,7 +3042,7 @@ function writeConversionHealth(siteDir, source) {
                 productInterestClicks: 5,
                 subscriberSignals: 1,
               },
-              nextDecision: "Expand the print-ready preview into a complete Nour worksheet pack only after Nour interest and at least one subscriber signal prove family demand.",
+              nextDecision: "Expand the print-ready preview into a complete Nour worksheet pack only after Nour interest and at least one audience signal prove family demand.",
             },
           },
         ],
@@ -4911,8 +4904,9 @@ function creatorLinkRow(title, value) {
 }
 
 function placementRows(placementLinks) {
+  const labels = { newsletterBlurb: "Outreach blurb" };
   return Object.entries(placementLinks).map(([key, link]) => `
-              ${creatorLinkRow(key, link.shortlink)}`).join("");
+              ${creatorLinkRow(labels[key] || key, link.shortlink)}`).join("");
 }
 
 function videoDiscoveryRows(videoDiscovery) {
@@ -4950,7 +4944,7 @@ function writeCreatorKitPage(siteDir, kit) {
           ${creatorCopyBlock("Social caption", item.socialCaption)}
           ${creatorCopyBlock("Bio profile copy", item.bioProfileCopy)}
           ${creatorCopyBlock("Family share message", item.familyShareMessage)}
-          ${creatorCopyBlock("Newsletter blurb", item.newsletterBlurb)}
+          ${creatorCopyBlock("Outreach blurb", item.newsletterBlurb)}
         </div>
         <div class="creator-qr-grid" aria-label="${escapeHtml(campaignName(pack))} QR assets">
           <a class="creator-qr" href="${escapeHtml(item.sampleShortlink)}" aria-label="${escapeHtml(item.altText)}">
@@ -4970,7 +4964,7 @@ function writeCreatorKitPage(siteDir, kit) {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Fursay Creator Kit</title>
-  <meta name="description" content="Reusable Fursay creator links, QR assets, and copy blocks for YouTube descriptions, social captions, and newsletters.">
+  <meta name="description" content="Reusable Fursay creator links, QR assets, and copy blocks for YouTube descriptions, social captions, and outreach copy.">
   <meta name="robots" content="noindex,follow">
   <meta name="theme-color" content="#4CAF7D">
   <link rel="canonical" href="https://fursay.com/creator-kit">
@@ -4983,7 +4977,7 @@ function writeCreatorKitPage(siteDir, kit) {
     <header class="creator-kit-hero">
       <p class="creator-eyebrow">Fursay traffic kit</p>
       <h1>Creator Kit</h1>
-      <p>Current reusable links and copy for YouTube descriptions, social captions, newsletter handoffs, and QR posters.</p>
+      <p>Current reusable links and copy for YouTube descriptions, social captions, outreach handoffs, and QR posters.</p>
       <div class="creator-kit-meta">
         <span>Updated ${escapeHtml(kit.updatedAt)}</span>
         <span>Commit ${escapeHtml(kit.source.commit)}</span>
@@ -5022,24 +5016,7 @@ function shareKitLinkRow(title, value, attrs = {}, extra = "") {
 
 function shareKitInterestButton(pack) {
   const label = pack === "noor" ? "Notify me after sharing the Nour sample" : "Notify me after sharing the Koko sample";
-  return `<button type="button" class="creator-copy-button product-interest-primary share-kit-interest-button" data-product-interest="${escapeHtml(pack)}" data-interest-stage="share_kit_after_pdf" data-signup-source="share_kit_interest_after_pdf_${escapeHtml(pack)}">${escapeHtml(label)}</button>`;
-}
-
-function shareKitSubscribeModal() {
-  return `<style>.hp-field { position:absolute; width:1px; height:1px; margin:-1px; padding:0; border:0; overflow:hidden; clip:rect(0 0 0 0); clip-path:inset(50%); white-space:nowrap; }</style><div class="modal-overlay" id="subscribeModal">
-    <div class="modal-box">
-      <button class="modal-close" data-close-subscribe aria-label="Close">&times;</button>
-      <span class="modal-emoji">📬</span>
-      <div class="modal-title">Join the story pack list</div>
-      <p class="modal-sub">Pick Koko or Nour and get updates after sharing a sample. No payment today.</p>
-      <form id="subscribeForm"><div class="hp-field" aria-hidden="true"><label for="sub-website">Website</label><input type="text" id="sub-website" name="website" tabindex="-1" autocomplete="off"></div>
-        <div class="modal-field"><label for="modalEmail">Email *</label><input type="email" id="modalEmail" placeholder="your@email.com" required></div>
-        <div class="modal-field"><label>I'm interested in</label><div class="modal-checks"><label class="modal-check"><input type="checkbox" name="groups" value="koko"><span class="check-dot"></span>Koko's Forest (English)</label><label class="modal-check"><input type="checkbox" name="groups" value="noor"><span class="check-dot"></span>Nour's Adventure (Arabic-Chinese)</label></div></div>
-        ${subscriptionNote("en")}<button type="submit" class="modal-submit" id="modalSubmitBtn">Send me the free story pack</button>
-      </form>
-      <p class="modal-note">Direct free download. No account required.</p>
-    </div>
-  </div>`;
+  return `<button type="button" class="creator-copy-button product-interest-primary share-kit-interest-button" data-product-interest="${escapeHtml(pack)}" data-interest-stage="share_kit_after_pdf">${escapeHtml(label)}</button>`;
 }
 
 function isArabicText(value) {
@@ -5072,13 +5049,11 @@ function writeShareKitPage(siteDir, kit) {
             ${shareKitLinkRow("Product sample preview", item.productSamplePreviewUrl, {
               "data-product-info-link": pack,
               "data-interest-stage": "share_kit_sample_preview",
-              "data-signup-source": `share_kit_sample_preview_${pack}`,
             })}
             ${shareKitLinkRow("PDF sample download", item.productSampleDownloadUrl, {
               "data-product-sample-download": pack,
               "data-product-info-link": pack,
               "data-interest-stage": "share_kit_pdf_sample",
-              "data-signup-source": `share_kit_pdf_sample_${pack}`,
             }, shareKitInterestButton(pack))}
             ${shareKitLinkRow("Bio link", item.bioShortlink)}
             ${shareKitLinkRow("Creator link", item.creatorShortlink)}
@@ -5145,7 +5120,6 @@ function writeShareKitPage(siteDir, kit) {
     </header>
 ${packCards}
   </main>
-  ${shareKitSubscribeModal()}
   <script src="/js/site-shared-20261120m-click.js"></script>
 </body>
 </html>`;
