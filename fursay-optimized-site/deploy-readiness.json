@@ -1,0 +1,93 @@
+{
+  "site": "Fursay",
+  "origin": "https://fursay.com",
+  "platform": "cloudflare-workers-static-assets",
+  "updatedAt": "2026-12-25",
+  "source": {
+    "branch": "main",
+    "commit": "353792d",
+    "summary": "ci: fix preview verify path"
+  },
+  "deployment": {
+    "workerName": "fursay",
+    "assetsBinding": "ASSETS",
+    "releaseCommand": "node scripts/release-fursay.mjs",
+    "localGateCommand": "npm run check",
+    "liveSmokeCommand": "npm run smoke:live",
+    "postDeployLiveSmokeCommand": "npm run smoke:live",
+    "postDeployAnalyticsReportCommand": "npm run report:events -- --out-dir /tmp/fursay-event-analytics-report",
+    "deployReadinessCommand": "npm run deploy:ready",
+    "autoDeployWorkflow": ".github/workflows/deploy-worker.yml",
+    "runbook": "docs/cloudflare-deploy-runbook.md",
+    "analyticsEngine": {
+      "binding": "FURSAY_EVENTS",
+      "dataset": "fursay_events",
+      "configured": true,
+      "status": "configured_in_wrangler",
+      "enablementUrl": "https://dash.cloudflare.com/e6780ef96bb6f53eba1dbc4d6dfa7376/workers/analytics-engine",
+      "lastDeployBlockerCode": ""
+    },
+    "analyticsReport": {
+      "command": "npm run report:events",
+      "script": "scripts/query-event-analytics-report.mjs",
+      "dataset": "fursay_events",
+      "requiredEnv": [
+        "CLOUDFLARE_ACCOUNT_ID",
+        "CLOUDFLARE_ANALYTICS_TOKEN or CLOUDFLARE_API_TOKEN"
+      ],
+      "hasCloudflareAccount": false,
+      "hasAnalyticsReportToken": false,
+      "ready": false,
+      "status": "pending_cloudflare_credentials_or_enablement",
+      "piiAllowed": false
+    },
+    "analyticsEnablementHandoff": {
+      "runbook": "docs/analytics-engine-enablement.md",
+      "dashboardUrl": "https://dash.cloudflare.com/e6780ef96bb6f53eba1dbc4d6dfa7376/workers/analytics-engine",
+      "nextSafeAction": "Provide CLOUDFLARE_ACCOUNT_ID plus CLOUDFLARE_ANALYTICS_TOKEN or CLOUDFLARE_API_TOKEN before running npm run report:events.",
+      "doNotChangeBeforeEnablement": "Analytics Engine binding is configured in wrangler.jsonc; keep token values out of files and environment reports.",
+      "successCriteria": [
+        "npm run deploy:ready -- --require-cloudflare passes",
+        "npm run report:events returns status=queried",
+        "event-analytics-report.json keeps piiAllowed=false",
+        "event-analytics-report.json includes 12 queries",
+        "decisionScoreboard.status is queried",
+        "noor_growth_signals_7d and noor_growth_signals_30d are present"
+      ]
+    }
+  },
+  "requiredSecrets": [
+    "CLOUDFLARE_API_TOKEN",
+    "CLOUDFLARE_ACCOUNT_ID",
+    "CLOUDFLARE_ANALYTICS_TOKEN"
+  ],
+  "evidence": {
+    "hasOriginRemote": true,
+    "hasCloudflareToken": false,
+    "hasCloudflareAccount": false,
+    "hasAnalyticsReportToken": false,
+    "tokenValuesPublished": false,
+    "accountValuesPublished": false,
+    "analyticsTokenValuesPublished": false
+  },
+  "strictGates": {
+    "requireRemote": "npm run deploy:ready -- --require-remote",
+    "requireCloudflare": "npm run deploy:ready -- --require-cloudflare",
+    "requirePushDeploy": "npm run deploy:ready -- --require-remote --require-cloudflare"
+  },
+  "safety": {
+    "failClosed": true,
+    "smokeSubmitsToMailerLite": false,
+    "releaseArtifacts": "/tmp/fursay-release-*",
+    "artifactRetentionDays": 14
+  },
+  "status": {
+    "localDeployReady": true,
+    "githubPushDeployProven": false,
+    "warnings": [
+      "missing_CLOUDFLARE_API_TOKEN",
+      "missing_CLOUDFLARE_ACCOUNT_ID",
+      "missing_CLOUDFLARE_ANALYTICS_TOKEN_or_CLOUDFLARE_API_TOKEN"
+    ]
+  }
+}

@@ -2,11 +2,11 @@
   "site": "Fursay",
   "origin": "https://fursay.com",
   "platform": "cloudflare-workers-static-assets",
-  "updatedAt": "2026-12-23",
+  "updatedAt": "2026-12-25",
   "source": {
     "branch": "main",
-    "commit": "b4526f1",
-    "summary": "feat: P0-2 zh free-story-pack + P0-3 ar parents landing pages (agy)"
+    "commit": "353792d",
+    "summary": "ci: fix preview verify path"
   },
   "measurement": {
     "anonymousEventEndpoint": "https://fursay.com/api/event",
@@ -197,7 +197,7 @@
       "id": "evaluate_owned_product_upgrade",
       "label": "Evaluate whether owned products can move past interest validation",
       "status": "locked_until_signals",
-      "ownerAction": "Compare product info clicks, waitlist clicks, and audience signals against the product validation minimums.",
+      "ownerAction": "Compare product info clicks, interest clicks, and audience signals against the product validation minimums.",
       "evidence": "Each product has productInfoClicks >= 10, productInterestClicks >= 5, and audienceSignals >= 1.",
       "unlocks": "Draft pre-checkout disclosure, refund/support copy, price copy, and checkout tracking before choosing a checkout provider."
     }
@@ -257,7 +257,7 @@
         {
           "id": "koko-printable-pack",
           "pack": "koko",
-          "label": "Koko printable pack interest list",
+          "label": "Koko printable pack",
           "format": "PDF printable pack",
           "plannedIncludes": [
             "story prompt sheet",
@@ -295,13 +295,13 @@
               "productInterestClicks": 5,
               "subscriberSignals": 1
             },
-            "nextDecision": "Expand the print-ready preview into a complete Koko printable pack only after product-interest clicks and at least one subscriber signal prove family demand."
+            "nextDecision": "Expand the print-ready preview into a complete Koko printable pack only after product-interest clicks and at least one audience signal prove family demand."
           }
         },
         {
           "id": "noor-worksheet-pack",
           "pack": "noor",
-          "label": "Nour 3-minute worksheet interest list",
+          "label": "Nour 3-minute worksheet pack",
           "format": "PDF worksheet pack",
           "plannedIncludes": [
             "short Chinese story moment",
@@ -339,7 +339,7 @@
               "productInterestClicks": 5,
               "subscriberSignals": 1
             },
-            "nextDecision": "Expand the print-ready preview into a complete Nour worksheet pack only after Nour interest and at least one subscriber signal prove family demand."
+            "nextDecision": "Expand the print-ready preview into a complete Nour worksheet pack only after Nour interest and at least one audience signal prove family demand."
           }
         }
       ]

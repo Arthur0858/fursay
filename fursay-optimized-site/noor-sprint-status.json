@@ -2,7 +2,7 @@
   "site": "Fursay",
   "origin": "https://fursay.com",
   "platform": "cloudflare-workers-static-assets",
-  "updatedAt": "2026-12-23",
+  "updatedAt": "2026-12-25",
   "page": "https://fursay.com/noor-sprint-status",
   "manifest": "https://fursay.com/noor-sprint-status.json",
   "releaseManifest": "https://fursay.com/release.json",
@@ -145,7 +145,7 @@
       "signalObserved": true,
       "signalEvidence": "noor_growth_signals_7d aggregate submit success count 6",
       "notes": "noor_growth_signals_7d aggregate shows 6 Noor subscribe submit success signal(s)",
-      "nextAction": "prepare Noor outreach readiness review without enabling checkout"
+      "nextAction": "prepare Noor newsletter readiness review without enabling checkout"
     },
     {
       "day": 2,

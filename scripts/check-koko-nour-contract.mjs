@@ -2,9 +2,9 @@ import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 const root = 'fursay-optimized-site/';
 const locales = {
-  '': ['Free sample — available now', 'Full product — join the waitlist', 'Get sample now', 'Join waitlist', 'Story · ages 3–6', 'Worksheet · ages 2–8', 'point and say'],
-  'zh/': ['免費樣本 — 現在可用', '完整產品 — 加入等候名單', '立即取得樣本', '加入等候名單', '故事・3–6 歲', '學習單・2–8 歲', '指圖說詞'],
-  'ar/': ['العينة المجانية — متاحة الآن', 'المنتج الكامل — انضموا إلى قائمة الانتظار', 'احصلوا على العينة الآن', 'انضموا إلى قائمة الانتظار', 'القصة للأعمار 3–6', 'ورقة النشاط للأعمار 2–8', 'أشيروا وقولوا'],
+  '': ['Free sample — available now', 'Full product — not yet available · Watch on YouTube', 'Get sample now', 'Watch Koko on YouTube', 'Story · ages 3–6', 'Worksheet · ages 2–8', 'point and say'],
+  'zh/': ['免費樣本 — 現在可用', '完整產品 — 尚未推出 · 前往 YouTube 觀看', '立即取得樣本', '前往 Koko YouTube 觀看', '故事・3–6 歲', '學習單・2–8 歲', '指圖說詞'],
+  'ar/': ['العينة المجانية — متاحة الآن', 'المنتج الكامل — غير متاح بعد · شاهدوا على يوتيوب', 'احصلوا على العينة الآن', 'شاهدوا كوكو على يوتيوب', 'القصة للأعمار 3–6', 'ورقة النشاط للأعمار 2–8', 'أشيروا وقولوا'],
 };
 for (const [prefix, [sample, product, get, join, story, worksheet, use]] of Object.entries(locales)) {
   for (const path of ['koko.html', 'index.html', 'products/koko-printable.html']) {

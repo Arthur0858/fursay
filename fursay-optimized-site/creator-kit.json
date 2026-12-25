@@ -1,0 +1,144 @@
+{
+  "site": "Fursay",
+  "origin": "https://fursay.com",
+  "platform": "cloudflare-workers-static-assets",
+  "updatedAt": "2026-12-25",
+  "source": {
+    "branch": "main",
+    "commit": "353792d",
+    "summary": "ci: fix preview verify path"
+  },
+  "purpose": "Reusable traffic assets for YouTube descriptions, social captions, retention newsletter blurbs, QR posters, and creator handoffs.",
+  "safety": {
+    "subscriptionEndpoint": "/api/subscribe",
+    "smokeSubmitsToMailerLite": false,
+    "linksUseShortlinksWithUtmRedirects": true,
+    "shortlinkManifest": "https://fursay.com/shortlinks.json"
+  },
+  "packs": {
+    "koko": {
+      "audience": "Mandarin-speaking families learning English",
+      "campaign": "koko_story_funnel",
+      "primaryAction": "preview_weekly_story_pack",
+      "sampleShortlink": "https://fursay.com/sample/koko",
+      "shareShortlink": "https://fursay.com/share/koko",
+      "directSocialShare": {
+        "whatsapp": "https://api.whatsapp.com/send?text=Koko%20story%20pack%3A%20https%3A%2F%2Ffursay.com%2Fshare%2Fkoko%3Fref%3Dwhatsapp%26placement%3Ddirect_social_share",
+        "line": "https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Ffursay.com%2Fshare%2Fkoko%3Fref%3Dline%26placement%3Ddirect_social_share"
+      },
+      "bioShortlink": "https://fursay.com/bio/koko",
+      "creatorShortlink": "https://fursay.com/creator/koko",
+      "placementLinks": {
+        "youtubeDescription": {
+          "shortlink": "https://fursay.com/creator/koko/youtube",
+          "source": "youtube",
+          "medium": "description",
+          "content": "creator_kit_youtube"
+        },
+        "socialCaption": {
+          "shortlink": "https://fursay.com/creator/koko/social",
+          "source": "social",
+          "medium": "profile",
+          "content": "creator_kit_social"
+        },
+        "newsletterBlurb": {
+          "shortlink": "https://fursay.com/creator/koko/newsletter",
+          "source": "newsletter",
+          "medium": "email",
+          "content": "creator_kit_newsletter"
+        }
+      },
+      "videoDiscovery": {
+        "manifest": "https://fursay.com/video-discovery.json",
+        "channelId": "UC0X4CIwf6KoUMoIHwRxN3jw",
+        "uploadsPlaylistId": "UU0X4CIwf6KoUMoIHwRxN3jw",
+        "youtubeChannel": "https://www.youtube.com/@KokosForest",
+        "youtubeVideos": "https://www.youtube.com/@KokosForest/videos",
+        "youtubePlaylists": "https://www.youtube.com/@KokosForest/playlists",
+        "playlistName": "Koko's Forest Adventure uploads",
+        "playlistEmbed": "https://www.youtube-nocookie.com/embed/videoseries?list=UU0X4CIwf6KoUMoIHwRxN3jw"
+      },
+      "trackedLandingUrl": "https://fursay.com/koko?subscribe=koko&utm_source=creator_kit&utm_medium=description&utm_campaign=koko_story_funnel&utm_content=creator_kit_sample",
+      "trafficPriority": "sample_to_paid_pack_validation",
+      "newsletterRole": "optional_retention_not_launch_gate",
+      "productSamplePreviewUrl": "https://fursay.com/product-samples/koko-printable?source_id=koko_creator_youtube_sample_preview&creator=fursay&placement=youtube_description",
+      "productSampleDownloadUrl": "https://fursay.com/download/koko-printable-sample?source_id=koko_creator_youtube_pdf_sample&creator=fursay&placement=youtube_description",
+      "qrSvg": "https://fursay.com/images/qr/sample-koko.svg",
+      "shareQrSvg": "https://fursay.com/images/qr/share-koko.svg",
+      "youtubeDescription": "Get Koko's free English story pack: https://fursay.com/creator/koko/youtube",
+      "socialCaption": "Get Koko's English story pack. Preview this week's family story pack: https://fursay.com/creator/koko/social",
+      "familyShareMessage": "Koko's Forest Adventure story pack is ready for family story time: https://fursay.com/share/koko",
+      "bioProfileCopy": "Koko's Forest Adventure: English story packs for Mandarin-speaking families. Start here: https://fursay.com/bio/koko",
+      "newsletterBlurb": "Koko's Forest Adventure story pack is ready for family story time: https://fursay.com/creator/koko/newsletter",
+      "altText": "Koko story pack QR code for https://fursay.com/sample/koko",
+      "utmContract": {
+        "source": "creator_kit",
+        "medium": "description",
+        "campaign": "koko_story_funnel",
+        "content": "creator_kit_sample"
+      }
+    },
+    "noor": {
+      "audience": "Arabic-speaking families learning Chinese",
+      "campaign": "noor_story_funnel",
+      "primaryAction": "preview_weekly_story_pack",
+      "sampleShortlink": "https://fursay.com/sample/noor",
+      "shareShortlink": "https://fursay.com/share/noor",
+      "directSocialShare": {
+        "whatsapp": "https://api.whatsapp.com/send?text=%D9%82%D8%B5%D8%A9%20%D9%86%D9%88%D8%B1%20%D8%A7%D9%84%D8%B5%D9%8A%D9%86%D9%8A%D8%A9%20%D9%81%D9%8A%203%20%D8%AF%D9%82%D8%A7%D8%A6%D9%82%3A%20https%3A%2F%2Ffursay.com%2Fshare%2Fnoor%3Fref%3Dwhatsapp%26placement%3Ddirect_social_share",
+        "line": "https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Ffursay.com%2Fshare%2Fnoor%3Fref%3Dline%26placement%3Ddirect_social_share"
+      },
+      "bioShortlink": "https://fursay.com/bio/noor",
+      "creatorShortlink": "https://fursay.com/creator/noor",
+      "placementLinks": {
+        "youtubeDescription": {
+          "shortlink": "https://fursay.com/creator/noor/youtube",
+          "source": "youtube",
+          "medium": "description",
+          "content": "creator_kit_youtube"
+        },
+        "socialCaption": {
+          "shortlink": "https://fursay.com/creator/noor/social",
+          "source": "social",
+          "medium": "profile",
+          "content": "creator_kit_social"
+        },
+        "newsletterBlurb": {
+          "shortlink": "https://fursay.com/creator/noor/newsletter",
+          "source": "newsletter",
+          "medium": "email",
+          "content": "creator_kit_newsletter"
+        }
+      },
+      "videoDiscovery": {
+        "manifest": "https://fursay.com/video-discovery.json",
+        "channelId": "UCOxmnonpfBvpiV8Vg5LEiYw",
+        "uploadsPlaylistId": "UUOxmnonpfBvpiV8Vg5LEiYw",
+        "youtubeChannel": "https://www.youtube.com/@ArabicKidsChinese",
+        "youtubeVideos": "https://www.youtube.com/@ArabicKidsChinese/videos",
+        "youtubePlaylists": "https://www.youtube.com/@ArabicKidsChinese/playlists",
+        "playlistName": "Arabic Kids Chinese Picture Book uploads",
+        "playlistEmbed": "https://www.youtube-nocookie.com/embed/videoseries?list=UUOxmnonpfBvpiV8Vg5LEiYw"
+      },
+      "trackedLandingUrl": "https://fursay.com/arabic?subscribe=noor&utm_source=creator_kit&utm_medium=description&utm_campaign=noor_story_funnel&utm_content=creator_kit_sample",
+      "trafficPriority": "sample_to_paid_pack_validation",
+      "newsletterRole": "optional_retention_not_launch_gate",
+      "productSamplePreviewUrl": "https://fursay.com/product-samples/noor-worksheet?source_id=noor_creator_youtube_sample_preview&creator=fursay&placement=youtube_description",
+      "productSampleDownloadUrl": "https://fursay.com/download/noor-worksheet-sample?source_id=noor_creator_youtube_pdf_sample&creator=fursay&placement=youtube_description",
+      "qrSvg": "https://fursay.com/images/qr/sample-noor.svg",
+      "shareQrSvg": "https://fursay.com/images/qr/share-noor.svg",
+      "youtubeDescription": "Try Nour's 3-minute Chinese worksheet sample: https://fursay.com/product-samples/noor-worksheet?source_id=noor_creator_youtube_sample_preview&creator=fursay&placement=youtube_description",
+      "socialCaption": "Try Nour's 3-minute Chinese worksheet sample with Arabic parent prompts: https://fursay.com/product-samples/noor-worksheet?source_id=noor_creator_youtube_sample_preview&creator=fursay&placement=youtube_description\nCreator social link: https://fursay.com/creator/noor/social",
+      "familyShareMessage": "نجرب هذا الأسبوع قصة نور الصينية في 3 دقائق: قصة قصيرة، عبارة صينية مع Pinyin، ونشاط بسيط بين الأهل والطفل. https://fursay.com/share/noor",
+      "bioProfileCopy": "قصة نور الصينية في 3 دقائق للعائلات العربية: قصة قصيرة، عبارة صينية مع Pinyin، ونشاط بسيط. ابدؤوا هنا: https://fursay.com/bio/noor",
+      "newsletterBlurb": "Try Nour's 3-minute Chinese worksheet sample: https://fursay.com/product-samples/noor-worksheet?source_id=noor_creator_youtube_sample_preview&creator=fursay&placement=youtube_description. Free story pack: https://fursay.com/creator/noor/newsletter",
+      "altText": "Nour 3-minute story pack QR code for https://fursay.com/sample/noor",
+      "utmContract": {
+        "source": "creator_kit",
+        "medium": "description",
+        "campaign": "noor_story_funnel",
+        "content": "creator_kit_sample"
+      }
+    }
+  }
+}

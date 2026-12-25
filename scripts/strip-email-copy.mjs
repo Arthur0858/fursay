@@ -21,7 +21,7 @@ export const EMAIL_COPY_REPLACEMENTS = [
   ],
   [
     "Paid packs stay disabled until product interest, waitlist clicks, and subscriber signals meet the validation plan. Social entry points are split by language so families land on the right waitlist page.",
-    "Paid packs stay disabled until product interest, waitlist clicks, and audience signals meet the validation plan. Social entry points are split by language so families land on the right waitlist page."
+    "Paid packs stay disabled until product interest, interest clicks, and audience signals meet the validation plan. Social entry points are split by language so families land on the right product page."
   ],
   [
     "Once a week, we choose one calm story, one printable, and one small bilingual parenting idea. Anonymous interaction signals help us improve; subscription email is used only when you choose to join.",
@@ -57,7 +57,7 @@ export const EMAIL_COPY_REPLACEMENTS = [
   ],
   [
     "متاحة الآن · احصلوا على العينة القابلة للطباعة فورًا، بلا بريد إلكتروني. المنتج الكامل — انضموا إلى قائمة الانتظار · غير متاح بعد – قائمة الانتظار. المنتج الكامل غير متاح بعد.",
-    "متاحة الآن · احصلوا على العينة القابلة للطباعة فورًا. المنتج الكامل — انضموا إلى قائمة الانتظار · غير متاح بعد – قائمة الانتظار. المنتج الكامل غير متاح بعد."
+    "متاحة الآن · احصلوا على العينة القابلة للطباعة فورًا. المنتج الكامل — غير متاح بعد · شاهدوا على يوتيوب. المنتج الكامل غير متاح بعد."
   ],
   [
     "لا، النشرة بالصينية فقط حاليًا. يمكنكم الاستغناء تمامًا عن الاشتراك بالبريد والاكتفاء بالعيّنة المجانية وقائمة تشغيل يوتيوب @ArabicKidsChinese أو حفظ هذه الصفحة في المفضّلة.",
@@ -205,7 +205,7 @@ export const EMAIL_COPY_REPLACEMENTS = [
   ],
   [
     "Compare product info clicks, waitlist clicks, and subscriber signals against the product validation minimums.",
-    "Compare product info clicks, waitlist clicks, and audience signals against the product validation minimums."
+    "Compare product info clicks, interest clicks, and audience signals against the product validation minimums."
   ],
   [
     "The current log already has an aggregate subscriber signal; avoid attributing it to a new unposted placement.",
@@ -281,7 +281,7 @@ export const EMAIL_COPY_REPLACEMENTS = [
   ],
   [
     "العينة: متاحة الآن بلا بريد إلكتروني · المنتج الكامل: غير متاح بعد، قائمة الانتظار مفتوحة",
-    "العينة: متاحة الآن · المنتج الكامل: غير متاح بعد، قائمة الانتظار مفتوحة"
+    "العينة: متاحة الآن · المنتج الكامل: غير متاح بعد · شاهدوا على يوتيوب"
   ],
   [
     "اقرؤوا أدلة الأسرة وحمّلوا عينات PDF المجانية واختاروا تحديثات البريد للبالغين إن رغبتم.",
@@ -341,7 +341,7 @@ export const EMAIL_COPY_REPLACEMENTS = [
   ],
   [
     "Sample: available now, no email · Full product: not yet available – waitlist",
-    "Sample: available now · Full product: not yet available – waitlist"
+    "Sample: available now · Full product: not yet available · Watch on YouTube"
   ],
   [
     "認識 Fursay 的親子共讀故事世界：華語家庭可讀英文故事，阿語照顧者可調整中文故事時刻；網站也提供家長指南、免費列印樣本與選擇性的成人電子郵件更新。",
@@ -433,7 +433,7 @@ export const EMAIL_COPY_REPLACEMENTS = [
   ],
   [
     "現在可用・立即取得列印樣本，不需要電子郵件。 完整產品 — 加入等候名單 · 尚未推出－等候名單. 完整產品尚未推出。",
-    "現在可用・立即取得列印樣本。 完整產品 — 加入等候名單 · 尚未推出－等候名單. 完整產品尚未推出。"
+    "現在可用・立即取得列印樣本。 完整產品 — 尚未推出 · 前往 YouTube 觀看。完整產品尚未推出。"
   ],
   [
     "是的，Koko 與 Nour 的故事包樣本都完全免費，直接點連結即可下載 PDF，不需要填寫 email 或信用卡。",
@@ -597,7 +597,7 @@ export const EMAIL_COPY_REPLACEMENTS = [
   ],
   [
     "樣本：現在可用，免電子郵件 · 完整產品：尚未推出，開放等候名單",
-    "樣本：現在即可下載 · 完整產品：尚未推出，開放等候名單"
+    "樣本：現在即可下載 · 完整產品：尚未推出 · 前往 YouTube 觀看"
   ],
   [
     "不會自動訂閱。你可以直接列印，也可以自行選擇加入免費故事包名單。",

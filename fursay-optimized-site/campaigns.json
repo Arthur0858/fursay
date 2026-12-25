@@ -1,0 +1,110 @@
+{
+  "site": "Fursay",
+  "origin": "https://fursay.com",
+  "platform": "cloudflare-workers-static-assets",
+  "updatedAt": "2026-12-25",
+  "source": {
+    "branch": "main",
+    "commit": "353792d",
+    "summary": "ci: fix preview verify path"
+  },
+  "attributionContract": {
+    "endpoint": "/api/subscribe",
+    "payload": "email/groups/attribution",
+    "requiredParams": [
+      "subscribe",
+      "utm_source",
+      "utm_medium",
+      "utm_campaign",
+      "utm_content"
+    ],
+    "smokeSubmitsToMailerLite": false
+  },
+  "creatorKit": "https://fursay.com/creator-kit.json",
+  "videoDiscovery": "https://fursay.com/video-discovery.json",
+  "campaigns": {
+    "koko": {
+      "status": "active",
+      "audience": "Mandarin-speaking families learning English",
+      "primaryGoal": "weekly_story_pack_subscribe",
+      "campaign": "koko_story_funnel",
+      "shortlinks": {
+        "join": "https://fursay.com/join/koko",
+        "sample": "https://fursay.com/sample/koko",
+        "share": "https://fursay.com/share/koko",
+        "bio": "https://fursay.com/bio/koko",
+        "creator": "https://fursay.com/creator/koko"
+      },
+      "landingPages": {
+        "storyWorld": "https://fursay.com/koko",
+        "homeSample": "https://fursay.com/product-samples/koko-printable?source_id=home_koko_sample_preview&creator=fursay&placement=home_weekly_pack",
+        "sampleSchema": "https://fursay.com/koko?subscribe=koko&utm_source=structured_data&utm_medium=site&utm_campaign=koko_story_funnel&utm_content=koko_sample_pack_schema"
+      },
+      "copyKit": {
+        "version": "2026-06-13",
+        "qrLabel": "Koko story pack",
+        "shortHeadline": "Get Koko's English story pack",
+        "videoDescription": "Get the free Koko story pack: https://fursay.com/sample/koko",
+        "familyShareText": "Koko's Forest Adventure story pack is ready for family story time: https://fursay.com/sample/koko",
+        "familyShareMessage": "Koko's Forest Adventure story pack is ready for family story time: https://fursay.com/share/koko",
+        "bioProfileCopy": "Koko's Forest Adventure: English story packs for Mandarin-speaking families. Start here: https://fursay.com/bio/koko",
+        "primaryShortlink": "https://fursay.com/sample/koko",
+        "shareShortlink": "https://fursay.com/share/koko",
+        "whatsappShareUrl": "https://api.whatsapp.com/send?text=Koko%20story%20pack%3A%20https%3A%2F%2Ffursay.com%2Fshare%2Fkoko%3Fref%3Dwhatsapp%26placement%3Ddirect_social_share",
+        "lineShareUrl": "https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Ffursay.com%2Fshare%2Fkoko%3Fref%3Dline%26placement%3Ddirect_social_share",
+        "qrSvg": "https://fursay.com/images/qr/sample-koko.svg",
+        "shareQrSvg": "https://fursay.com/images/qr/share-koko.svg"
+      },
+      "ctaSources": [
+        "home_koko_weekly_pack",
+        "home_weekly_pack_koko",
+        "koko_hero_weekly_pack",
+        "koko_sample_pack_cta",
+        "koko_story_pack_section",
+        "share_strip_koko_pack"
+      ]
+    },
+    "noor": {
+      "status": "active",
+      "audience": "Arabic-speaking families learning Chinese",
+      "primaryGoal": "weekly_story_pack_subscribe",
+      "campaign": "noor_story_funnel",
+      "shortlinks": {
+        "join": "https://fursay.com/join/noor",
+        "sample": "https://fursay.com/sample/noor",
+        "share": "https://fursay.com/share/noor",
+        "bio": "https://fursay.com/bio/noor",
+        "creator": "https://fursay.com/creator/noor"
+      },
+      "landingPages": {
+        "storyWorld": "https://fursay.com/arabic",
+        "homeSample": "https://fursay.com/product-samples/noor-worksheet?utm_source=home&utm_medium=site&utm_campaign=noor_story_funnel&utm_content=home_noor_sample_link",
+        "sampleSchema": "https://fursay.com/arabic?subscribe=noor&utm_source=structured_data&utm_medium=site&utm_campaign=noor_story_funnel&utm_content=noor_sample_pack_schema"
+      },
+      "copyKit": {
+        "version": "2026-06-13",
+        "qrLabel": "Nour 3-minute story pack",
+        "shortHeadline": "Get Nour's 3-minute Chinese story pack",
+        "videoDescription": "Get the free Nour 3-minute story pack: https://fursay.com/sample/noor",
+        "familyShareText": "قصة نور الصينية في 3 دقائق جاهزة لوقت القصة مع الأطفال: https://fursay.com/sample/noor",
+        "familyShareMessage": "نجرب هذا الأسبوع قصة نور الصينية في 3 دقائق: قصة قصيرة، عبارة صينية مع Pinyin، ونشاط بسيط بين الأهل والطفل. https://fursay.com/share/noor",
+        "bioProfileCopy": "قصة نور الصينية في 3 دقائق للعائلات العربية: قصة قصيرة، عبارة صينية مع Pinyin، ونشاط بسيط. ابدؤوا هنا: https://fursay.com/bio/noor",
+        "primaryShortlink": "https://fursay.com/sample/noor",
+        "shareShortlink": "https://fursay.com/share/noor",
+        "whatsappShareUrl": "https://api.whatsapp.com/send?text=%D9%82%D8%B5%D8%A9%20%D9%86%D9%88%D8%B1%20%D8%A7%D9%84%D8%B5%D9%8A%D9%86%D9%8A%D8%A9%20%D9%81%D9%8A%203%20%D8%AF%D9%82%D8%A7%D8%A6%D9%82%3A%20https%3A%2F%2Ffursay.com%2Fshare%2Fnoor%3Fref%3Dwhatsapp%26placement%3Ddirect_social_share",
+        "lineShareUrl": "https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Ffursay.com%2Fshare%2Fnoor%3Fref%3Dline%26placement%3Ddirect_social_share",
+        "qrSvg": "https://fursay.com/images/qr/sample-noor.svg",
+        "shareQrSvg": "https://fursay.com/images/qr/share-noor.svg"
+      },
+      "ctaSources": [
+        "home_noor_weekly_pack",
+        "home_weekly_pack_noor",
+        "arabic_hero_weekly_pack",
+        "arabic_episode_story_pack",
+        "arabic_sample_pack_cta",
+        "arabic_story_pack_section",
+        "share_strip_noor_pack"
+      ]
+    }
+  }
+}

@@ -47,9 +47,9 @@ Family actions:
 - Koko social profile bio link: https://fursay.com/bio/koko
 - Nour social profile bio link: https://fursay.com/bio/noor
 - Social profile links page: https://fursay.com/links
-- Product waitlist page for families: https://fursay.com/products
-- Traditional Chinese product waitlist page for families: https://fursay.com/zh/products
-- Arabic product waitlist page for families: https://fursay.com/ar/products
+- Product samples page for families: https://fursay.com/products
+- Traditional Chinese product samples page for families: https://fursay.com/zh/products
+- Arabic product samples page for families: https://fursay.com/ar/products
 - Koko free printable family guide: https://fursay.com/products/koko-printable
   - Traditional Chinese: https://fursay.com/zh/products/koko-printable
   - Arabic: https://fursay.com/ar/products/koko-printable
@@ -172,7 +172,7 @@ Commerce and affiliate policy:
 - Affiliate click tracking is expected on all 18 public story and episode pages.
 - Anonymous conversion events post to /api/event and write to Worker logs until the Cloudflare account enables Analytics Engine; the planned binding is FURSAY_EVENTS for dataset fursay_events, with no PII fields.
 - Event reporting path: npm run report:events writes /tmp/fursay-event-analytics-report/event-analytics-report.json and queries 7-day and 30-day Analytics Engine summaries after dashboard enablement and Cloudflare query credentials are available.
-- Owned products are family-facing waitlists only: Koko printable story pack and Nour 3-minute worksheet pack. Families can join interest lists and receive the free story pack first; paid access is not open and no payment is collected on the product page.
+- Owned products are free family samples today: Koko printable story pack and Nour 3-minute worksheet pack. Full paid packs are not open yet and no payment is collected on the product page; families can download the free samples and watch stories on YouTube.
 - Event analytics must not include email, name, phone, address, token, password, or subscriber payload fields.
 
 Technical discovery:
@@ -194,9 +194,9 @@ Technical discovery:
 - Conversion health manifest: https://fursay.com/conversion-health.json
 - Monetization roadmap: https://fursay.com/monetization-roadmap
 - Monetization roadmap manifest: https://fursay.com/monetization-roadmap.json
-- Product waitlist page for families: https://fursay.com/products
-- Traditional Chinese product waitlist page for families: https://fursay.com/zh/products
-- Arabic product waitlist page for families: https://fursay.com/ar/products
+- Product samples page for families: https://fursay.com/products
+- Traditional Chinese product samples page for families: https://fursay.com/zh/products
+- Arabic product samples page for families: https://fursay.com/ar/products
 - Koko printable sample preview: https://fursay.com/product-samples/koko-printable
   - Traditional Chinese: https://fursay.com/zh/product-samples/koko-printable
   - Arabic: https://fursay.com/ar/product-samples/koko-printable

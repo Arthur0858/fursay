@@ -207,9 +207,9 @@ function hubPage(locale) {
 }
 
 const KOKO_ENTRIES = {
-  en: ["Free sample — available now", "Available now · Download the free printable sample immediately.", "Get sample now", "Full product — join the waitlist", "Not yet available – waitlist", "The full product is not available yet.", "Join waitlist"],
-  zh: ["免費樣本 — 現在可用", "現在可用・立即下載免費列印樣本。", "立即取得樣本", "完整產品 — 加入等候名單", "尚未推出－等候名單", "完整產品尚未推出。", "加入等候名單"],
-  ar: ["العينة المجانية — متاحة الآن", "متاحة الآن · حمّلوا العينة المجانية القابلة للطباعة فورًا.", "احصلوا على العينة الآن", "المنتج الكامل — انضموا إلى قائمة الانتظار", "غير متاح بعد – قائمة الانتظار", "المنتج الكامل غير متاح بعد.", "انضموا إلى قائمة الانتظار"],
+  en: ["Free sample — available now", "Available now · Download the free printable sample immediately.", "Get sample now", "Full product — not yet available · Watch on YouTube", "Not yet available · Watch on YouTube", "The full product is not available yet. Watch Koko stories on YouTube.", "Watch Koko on YouTube"],
+  zh: ["免費樣本 — 現在可用", "現在可用・立即下載免費列印樣本。", "立即取得樣本", "完整產品 — 尚未推出 · 前往 YouTube 觀看", "尚未推出 · 前往 YouTube 觀看", "完整產品尚未推出，歡迎先在 YouTube 觀看 Koko 故事。", "前往 Koko YouTube 觀看"],
+  ar: ["العينة المجانية — متاحة الآن", "متاحة الآن · حمّلوا العينة المجانية القابلة للطباعة فورًا.", "احصلوا على العينة الآن", "المنتج الكامل — غير متاح بعد · شاهدوا على يوتيوب", "غير متاح بعد · شاهدوا على يوتيوب", "المنتج الكامل غير متاح بعد. شاهدوا قصص كوكو على يوتيوب.", "شاهدوا كوكو على يوتيوب"],
 };
 function sampleLabel(locale, product) {
   const labels = {
@@ -220,9 +220,13 @@ function sampleLabel(locale, product) {
   return `<p class="sample-language-note"><small>${labels[locale]}</small></p>`;
 }
 function kokoEntries(locale, product) {
-  const [, , download, , , , join] = KOKO_ENTRIES[locale];
-  const status = { en: "Sample: available now as a direct download · Full product: not yet available – waitlist", zh: "樣本：現在可用，免費直接下載 · 完整產品：尚未推出，開放等候名單", ar: "العينة: متاحة الآن للتنزيل المباشر · المنتج الكامل: غير متاح بعد، قائمة الانتظار مفتوحة" }[locale];
-  return `<div class="brand-actions"><a class="brand-btn" href="${product.download}" download data-koko-entry="sample" data-product-sample-download="koko" data-interest-stage="presale_pdf_download" data-signup-source="koko_presale_pdf">${icon("sample")}${download}</a><button class="brand-btn brand-btn--secondary" type="button" data-koko-entry="product" data-product-interest="koko" data-interest-stage="presale_interest" data-signup-source="koko_presale_interest">${join}</button></div>${sampleLabel(locale, product)}<p>${status}</p>`;
+  const [, , download, , , , watchYoutube] = KOKO_ENTRIES[locale];
+  const status = {
+    en: 'Sample: available now as a direct download · Full product: not yet available · <a href="https://www.youtube.com/@KokosForest" target="_blank" rel="noopener">Watch Koko on YouTube</a>',
+    zh: '樣本：現在可用，免費直接下載 · 完整產品：尚未推出 · <a href="https://www.youtube.com/@KokosForest" target="_blank" rel="noopener">前往 YouTube 觀看 Koko 故事</a>',
+    ar: 'العينة: متاحة الآن للتنزيل المباشر · المنتج الكامل: غير متاح بعد · <a href="https://www.youtube.com/@KokosForest" target="_blank" rel="noopener">شاهدوا قصص كوكو على يوتيوب</a>',
+  }[locale];
+  return `<div class="brand-actions"><a class="brand-btn" href="${product.download}" download data-koko-entry="sample" data-product-sample-download="koko" data-interest-stage="presale_pdf_download" data-signup-source="koko_presale_pdf">${icon("sample")}${download}</a><button class="brand-btn brand-btn--secondary" type="button" data-koko-entry="product" data-product-interest="koko" data-interest-stage="presale_interest" data-signup-source="koko_presale_interest">${watchYoutube}</button></div>${sampleLabel(locale, product)}<p>${status}</p>`;
 }
 function productPage(locale, product) {
   const l = LOCALES[locale]; const c = COPY[locale].product; const p = c[product.key]; const path = productRoute(locale, product);

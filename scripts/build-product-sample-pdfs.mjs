@@ -4,7 +4,6 @@ import { readFile, writeFile } from "node:fs/promises";
 import { extname, resolve } from "node:path";
 import { createHash } from "node:crypto";
 import { pathToFileURL } from "node:url";
-import { chromium } from "playwright";
 
 const SITE_DIR = resolve(process.cwd(), "fursay-optimized-site");
 const DOWNLOAD_DIR = resolve(SITE_DIR, "downloads");
@@ -123,6 +122,7 @@ async function main() {
     }, null, 2));
     return;
   }
+  const { chromium } = await import("playwright");
   const localServer = await startServer();
   const browser = await chromium.launch({ headless: true });
   try {

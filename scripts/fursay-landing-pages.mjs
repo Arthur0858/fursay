@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { inlineSubscribe } from "./inline-subscribe.mjs";
 import { sisterSiteLink } from "./sister-site-footer.mjs";
@@ -100,7 +100,7 @@ function renderHead({
 }
 
 const FREE_STORY_PACK_ALTERNATES = {
-  "zh-Hant": `${ORIGIN}/zh/free-story-pack`,
+  "zh-TW": `${ORIGIN}/zh/free-story-pack`,
   ar: `${ORIGIN}/ar/free-chinese-story-pack`,
   "x-default": `${ORIGIN}/zh/free-story-pack`,
 };
@@ -255,11 +255,11 @@ function buildZhFreeStoryPackPage() {
     "</section>",
   ].join("");
 
-  const waitlistSection = [
-    '<section class="brand-section" id="waitlist">',
+  const youtubeSection = [
+    '<section class="brand-section" id="youtube">',
     '<div class="brand-shell brand-narrow">',
-    "<h2>完整版尚未上市</h2>",
-    '<p class="brand-text-muted">完整版尚未上市，目前沒有販售、價格或結帳連結。若想在未來推出時收到消息，可先試用上方免費樣本，再前往 <a href="/zh/koko">在 Koko 頁加入等候名單</a>，或到 <a href="/zh/arabic">Nour 故事頁追蹤後續資訊</a>。</p>',
+    "<h2>完整產品尚未推出 · 前往 YouTube 觀看</h2>",
+    '<p class="brand-text-muted">完整版尚未上市，目前沒有販售、價格或結帳連結。歡迎先試用上方免費樣本，並直接前往 YouTube 觀看 <a href="https://www.youtube.com/@KokosForest" target="_blank" rel="noopener">Koko 英文故事頻道（@KokosForest）</a> 或 <a href="https://www.youtube.com/@ArabicKidsChinese" target="_blank" rel="noopener">Nour 中文故事頻道（@ArabicKidsChinese）</a>，也可瀏覽 <a href="/zh/koko">Koko 故事頁</a> 與 <a href="/zh/arabic">Nour 故事頁</a>。</p>',
     "</div>",
     "</section>",
   ].join("");
@@ -292,7 +292,7 @@ function buildZhFreeStoryPackPage() {
     chooseWorld,
     sampleContents,
     directAccessSection,
-    waitlistSection,
+    youtubeSection,
     faqSection,
     "</main>",
     footer,
@@ -445,7 +445,21 @@ function buildArParentsChinesePage() {
     "<li>سؤالان بسيطان للحوار العائلي باللغة العربية</li>",
     "<li>نشاط عملي قابل للطباعة في 3 دقائق (ويمكن تطبيقه على الشاشة دون طابعة)</li>",
     "</ul>",
-    `<div class="brand-actions"><a class="brand-btn" href="${noorDownload}" download data-product-sample-download="noor">${icon("sample")}حمّلوا العيّنة المجانية الآن</a></div>`,
+    `<div class="brand-actions"><a class="brand-btn" href="${noorDownload}" download data-product-sample-download="noor">${icon("sample")}حمّلوا العيّنة المجانية الآن</a><a class="brand-btn brand-btn--secondary" href="/ar/free-chinese-story-pack">صفحة حزمة القصة الصينية المجانية</a></div>`,
+    "</div>",
+    "</div>",
+    "</section>",
+  ].join("");
+
+  const arGuidesSection = [
+    '<section class="brand-section brand-section--soft" id="ar-guides">',
+    '<div class="brand-shell">',
+    '<div class="brand-section-head"><h2>أدلة عملية للأهل بالعربية</h2><p>ابدؤوا بدليل واحد يناسب وقت عائلتكم، أو افتحوا <a href="/ar/free-chinese-story-pack">صفحة حزمة القصة الصينية المجانية</a> لتحميل العيّنة الكاملة.</p></div>',
+    '<div class="brand-grid-3">',
+    '<article class="brand-info-card"><h3><a href="/ar/guides/chinese-storytime-for-arabic-speaking-families">وقت قصة صينية للعائلات الناطقة بالعربية</a></h3><p>كيف تستخدمون العربية لشرح الموقف وتقديم كلمات صينية قليلة بهدوء.</p></article>',
+    '<article class="brand-info-card"><h3><a href="/ar/guides/pinyin-and-tones-for-parents">Pinyin والنغمات: بداية مناسبة للوالدين</a></h3><p>دليل مبسّط للأهل حول البينيين والنغمات دون تعقيد أو دراسة طويلة.</p></article>',
+    '<article class="brand-info-card"><h3><a href="/ar/guides/three-chinese-words-a-day">ثلاث كلمات صينية يوميًا: طقس عائلي مرن</a></h3><p>كيف تبنون عادة خفيفة بثلاث كلمات يوميًا من دون ضغط على الطفل.</p></article>',
+    '<article class="brand-info-card"><h3><a href="/ar/guides/three-minute-chinese-routine">روتين لتعلّم الصينية مع الطفل في ثلاث دقائق</a></h3><p>خطوات قصيرة تجمع القصة والعبارة والنشاط في ثلاث دقائق هادئة.</p></article>',
     "</div>",
     "</div>",
     "</section>",
@@ -468,11 +482,11 @@ function buildArParentsChinesePage() {
     "</section>",
   ].join("");
 
-  const waitlistSection = [
-    '<section class="brand-section brand-section--soft" id="waitlist">',
+  const youtubeSection = [
+    '<section class="brand-section brand-section--soft" id="youtube">',
     '<div class="brand-shell brand-narrow">',
-    "<h2>النسخة الكاملة غير متاحة بعد</h2>",
-    '<p class="brand-text-muted">النسخة الكاملة غير متاحة بعد، ولا يوجد بيع أو دفع حاليًا. يمكنكم البدء بالعيّنة المجانية أعلاه، وإذا رغبتم في متابعة التحديثات القادمة تفضّلوا عبر الصفحة الإنجليزية: <a href="/arabic">سجّلوا اهتمامكم (صفحة بالإنجليزية)</a>، أو تصفّحوا <a href="/ar/arabic">صفحة نور وزيد بالعربية</a>.</p>',
+    "<h2>النسخة الكاملة غير متاحة بعد · شاهدوا على يوتيوب</h2>",
+    '<p class="brand-text-muted">النسخة الكاملة غير متاحة بعد، ولا يوجد بيع أو دفع حاليًا. يمكنكم البدء بالعيّنة المجانية في <a href="/ar/free-chinese-story-pack">صفحة حزمة القصة الصينية المجانية</a>، ومشاهدة قصص نور وزيد مباشرة على <a href="https://www.youtube.com/@ArabicKidsChinese" target="_blank" rel="noopener">قناة يوتيوب @ArabicKidsChinese</a>، أو تصفّح <a href="/ar/arabic">صفحة نور وزيد بالعربية</a>.</p>',
     "</div>",
     "</section>",
   ].join("");
@@ -497,9 +511,10 @@ function buildArParentsChinesePage() {
     howSection,
     tryNowSection,
     freePackSection,
+    arGuidesSection,
     directAccessSection,
     faqSection,
-    waitlistSection,
+    youtubeSection,
     "</main>",
     footer,
     `<script type="application/ld+json">${JSON.stringify(schemaGraph)}</script>`,
@@ -691,11 +706,11 @@ function buildArFreeChineseStoryPackPage(siteDir) {
     "</section>",
   ].join("");
 
-  const waitlistSection = [
-    '<section class="brand-section brand-section--soft" id="waitlist">',
+  const youtubeSection = [
+    '<section class="brand-section brand-section--soft" id="youtube">',
     '<div class="brand-shell editorial-body">',
-    "<h2>النسخة الكاملة غير متاحة بعد</h2>",
-    '<p>النسخة الكاملة غير متاحة بعد، ولا يوجد بيع أو دفع حاليًا. ابدأوا بالعيّنة المجانية أعلاه، وإذا رغبتم في متابعة التحديثات القادمة لقائمة الانتظار يمكنكم زيارة <a href="/arabic">صفحة نور وزيد وقائمة الانتظار (صفحة بالإنجليزية / English)</a>، أو العودة إلى <a href="/ar/parents/chinese-for-kids">دليل الأهل بالعربية</a>.</p>',
+    "<h2>النسخة الكاملة غير متاحة بعد · شاهدوا على يوتيوب</h2>",
+    '<p>النسخة الكاملة غير متاحة بعد، ولا يوجد بيع أو دفع حاليًا. ابدأوا بالعيّنة المجانية أعلاه، وشاهدوا قصص نور وزيد مباشرة على <a href="https://www.youtube.com/@ArabicKidsChinese" target="_blank" rel="noopener">قناة يوتيوب @ArabicKidsChinese</a>، أو تصفّحوا <a href="/ar/arabic">صفحة نور وزيد بالعربية</a>، أو العودة إلى <a href="/ar/parents/chinese-for-kids">دليل الأهل بالعربية</a>.</p>',
     "</div>",
     "</section>",
   ].join("");
@@ -722,7 +737,7 @@ function buildArFreeChineseStoryPackPage(siteDir) {
     howToUseSection,
     nextPackSection,
     faqSection,
-    waitlistSection,
+    youtubeSection,
     "</main>",
     footer,
     `<script type="application/ld+json">${JSON.stringify(schemaGraph)}</script>`,
@@ -768,14 +783,13 @@ function patchZhFeelingsGuide(siteDir) {
 function patchZhStorytimeGuide(siteDir) {
   const file = resolve(siteDir, "zh/guides/english-storytime-without-fluent-english.html");
   if (!existsSync(file)) throw new Error(`missing_zh_storytime_guide:${file}`);
-  const html = readFileSync(file, "utf8");
+  const rawHtml = readFileSync(file, "utf8");
   const marker = 'data-landing-cta="zh-free-story-pack"';
-  if (html.includes(marker)) return;
+  const html = rawHtml.replace(/<section class="editorial-today" data-landing-cta="zh-free-story-pack">[\s\S]*?<\/section>/g, "");
 
-  const index = html.includes('<section class="inline-subscribe"')
-    ? html.indexOf('<section class="inline-subscribe"')
-    : html.indexOf('<section class="editorial-related"');
-  if (index < 0) throw new Error(`missing_storytime_cta_anchor:${file}`);
+  const topAnchor = '<section id="section-2" data-guide-section>';
+  const index = html.indexOf(topAnchor);
+  if (index < 0) throw new Error(`missing_section_2_anchor:${file}`);
 
   const ctaSection = [
     `<section class="editorial-today" ${marker}>`,
@@ -790,6 +804,34 @@ function patchZhStorytimeGuide(siteDir) {
 
   const updated = `${html.slice(0, index)}${ctaSection}${html.slice(index)}`;
   writeFileSync(file, updated);
+}
+
+function patchArGuidesCrossLinks(siteDir) {
+  const guidesDir = resolve(siteDir, "ar/guides");
+  if (!existsSync(guidesDir)) return;
+  const marker = 'data-landing-cta="ar-guides-cross-links"';
+  const aside = [
+    `<aside class="editorial-today" ${marker}>`,
+    '<div class="editorial-next">',
+    '<a class="brand-btn" href="/ar/parents/chinese-for-kids">تعلّم الصينية للأطفال مع نور وزيد</a>',
+    '<a class="brand-btn brand-btn--secondary" href="/ar/free-chinese-story-pack">حزمة القصة الصينية المجانية</a>',
+    "</div>",
+    "</aside>",
+  ].join("");
+
+  for (const entry of readdirSync(guidesDir)) {
+    if (!entry.endsWith(".html")) continue;
+    const file = resolve(guidesDir, entry);
+    const rawHtml = readFileSync(file, "utf8");
+    const html = rawHtml.replace(/<aside class="editorial-today" data-landing-cta="ar-guides-cross-links">[\s\S]*?<\/aside>/g, "");
+    const relatedAnchor = '<section class="editorial-related"';
+    const relatedIndex = html.indexOf(relatedAnchor);
+    const mainEndIndex = html.lastIndexOf("</main>");
+    const insertIndex = relatedIndex >= 0 ? relatedIndex : mainEndIndex;
+    if (insertIndex < 0) throw new Error(`missing_ar_guide_cross_link_anchor:${file}`);
+    const updated = `${html.slice(0, insertIndex)}${aside}${html.slice(insertIndex)}`;
+    writeFileSync(file, updated);
+  }
 }
 
 function patchArabicEntryBanner(siteDir) {
@@ -820,5 +862,6 @@ export function writeLandingBundle(siteDir) {
   writePage(siteDir, "ar/free-chinese-story-pack.html", buildArFreeChineseStoryPackPage(siteDir));
   patchZhStorytimeGuide(siteDir);
   patchZhFeelingsGuide(siteDir);
+  patchArGuidesCrossLinks(siteDir);
   patchArabicEntryBanner(siteDir);
 }

@@ -1,0 +1,230 @@
+{
+  "site": "Fursay",
+  "origin": "https://fursay.com",
+  "platform": "cloudflare-workers-static-assets",
+  "updatedAt": "2026-12-25",
+  "source": {
+    "branch": "main",
+    "commit": "353792d",
+    "summary": "ci: fix preview verify path"
+  },
+  "purpose": "Search and creator discovery manifest for Fursay story-world video libraries, playlist embeds, and tracked story-pack subscription paths.",
+  "safety": {
+    "subscriptionEndpoint": "/api/subscribe",
+    "smokeSubmitsToMailerLite": false,
+    "externalVideoHost": "youtube"
+  },
+  "channels": {
+    "koko": {
+      "title": "Koko's Forest Adventure",
+      "audience": "Mandarin-speaking families learning English",
+      "languagePair": [
+        "en",
+        "zh"
+      ],
+      "storyWorld": "https://fursay.com/koko",
+      "localizedStoryWorlds": {
+        "en": "https://fursay.com/koko",
+        "zh-TW": "https://fursay.com/zh/koko",
+        "ar": "https://fursay.com/ar/koko"
+      },
+      "youtubeChannel": "https://www.youtube.com/@KokosForest",
+      "channelId": "UC0X4CIwf6KoUMoIHwRxN3jw",
+      "uploadsPlaylistId": "UU0X4CIwf6KoUMoIHwRxN3jw",
+      "youtubeVideos": "https://www.youtube.com/@KokosForest/videos",
+      "youtubePlaylists": "https://www.youtube.com/@KokosForest/playlists",
+      "playlistName": "Koko's Forest Adventure uploads",
+      "playlistEmbed": "https://www.youtube-nocookie.com/embed/videoseries?list=UU0X4CIwf6KoUMoIHwRxN3jw",
+      "subscribeShortlink": "https://fursay.com/sample/koko",
+      "creatorShortlink": "https://fursay.com/creator/koko/youtube",
+      "qrSvg": "https://fursay.com/images/qr/share-koko.svg",
+      "structuredDataAction": "https://fursay.com/koko?subscribe=koko&utm_source=structured_data&utm_medium=site&utm_campaign=koko_story_funnel&utm_content=koko_sample_pack_schema",
+      "sameAs": [
+        "https://fursay.com/koko",
+        "https://www.youtube.com/@KokosForest",
+        "https://www.youtube.com/@KokosForest/videos",
+        "https://www.youtube.com/@KokosForest/playlists"
+      ],
+      "subscribeAction": {
+        "type": "SubscribeAction",
+        "target": "https://fursay.com/koko?subscribe=koko&utm_source=structured_data&utm_medium=site&utm_campaign=koko_story_funnel&utm_content=koko_sample_pack_schema",
+        "shortlink": "https://fursay.com/sample/koko",
+        "campaign": "koko_story_funnel"
+      }
+    },
+    "noor": {
+      "title": "Arabic Kids Chinese Picture Book",
+      "audience": "Arabic-speaking families learning Chinese",
+      "languagePair": [
+        "ar",
+        "zh"
+      ],
+      "storyWorld": "https://fursay.com/arabic",
+      "localizedStoryWorlds": {
+        "en": "https://fursay.com/arabic",
+        "zh-TW": "https://fursay.com/zh/arabic",
+        "ar": "https://fursay.com/ar/arabic"
+      },
+      "youtubeChannel": "https://www.youtube.com/@ArabicKidsChinese",
+      "channelId": "UCOxmnonpfBvpiV8Vg5LEiYw",
+      "uploadsPlaylistId": "UUOxmnonpfBvpiV8Vg5LEiYw",
+      "youtubeVideos": "https://www.youtube.com/@ArabicKidsChinese/videos",
+      "youtubePlaylists": "https://www.youtube.com/@ArabicKidsChinese/playlists",
+      "playlistName": "Arabic Kids Chinese Picture Book uploads",
+      "playlistEmbed": "https://www.youtube-nocookie.com/embed/videoseries?list=UUOxmnonpfBvpiV8Vg5LEiYw",
+      "subscribeShortlink": "https://fursay.com/sample/noor",
+      "creatorShortlink": "https://fursay.com/creator/noor/youtube",
+      "qrSvg": "https://fursay.com/images/qr/share-noor.svg",
+      "structuredDataAction": "https://fursay.com/arabic?subscribe=noor&utm_source=structured_data&utm_medium=site&utm_campaign=noor_story_funnel&utm_content=noor_sample_pack_schema",
+      "sameAs": [
+        "https://fursay.com/arabic",
+        "https://www.youtube.com/@ArabicKidsChinese",
+        "https://www.youtube.com/@ArabicKidsChinese/videos",
+        "https://www.youtube.com/@ArabicKidsChinese/playlists"
+      ],
+      "subscribeAction": {
+        "type": "SubscribeAction",
+        "target": "https://fursay.com/arabic?subscribe=noor&utm_source=structured_data&utm_medium=site&utm_campaign=noor_story_funnel&utm_content=noor_sample_pack_schema",
+        "shortlink": "https://fursay.com/sample/noor",
+        "campaign": "noor_story_funnel"
+      }
+    }
+  },
+  "episodeLandings": [
+    {
+      "path": "/episodes/koko-feelings",
+      "url": "https://fursay.com/episodes/koko-feelings",
+      "pack": "koko",
+      "locale": "en",
+      "title": "Koko Feelings Story Pack",
+      "channel": "Koko's Forest Adventure",
+      "watchEmbed": "https://www.youtube-nocookie.com/embed/videoseries?list=UU0X4CIwf6KoUMoIHwRxN3jw",
+      "words": [
+        "happy",
+        "sad",
+        "brave"
+      ],
+      "storyPackCta": "episode_koko_feelings_pack"
+    },
+    {
+      "path": "/zh/episodes/koko-feelings",
+      "url": "https://fursay.com/zh/episodes/koko-feelings",
+      "pack": "koko",
+      "locale": "zh-TW",
+      "title": "Koko 情緒故事包",
+      "channel": "Koko's Forest Adventure",
+      "watchEmbed": "https://www.youtube-nocookie.com/embed/videoseries?list=UU0X4CIwf6KoUMoIHwRxN3jw",
+      "words": [
+        "happy",
+        "sad",
+        "brave"
+      ],
+      "storyPackCta": "episode_koko_feelings_pack"
+    },
+    {
+      "path": "/ar/episodes/koko-feelings",
+      "url": "https://fursay.com/ar/episodes/koko-feelings",
+      "pack": "koko",
+      "locale": "ar",
+      "title": "حزمة كوكو للمشاعر",
+      "channel": "Koko's Forest Adventure",
+      "watchEmbed": "https://www.youtube-nocookie.com/embed/videoseries?list=UU0X4CIwf6KoUMoIHwRxN3jw",
+      "words": [
+        "happy",
+        "sad",
+        "brave"
+      ],
+      "storyPackCta": "episode_koko_feelings_pack"
+    },
+    {
+      "path": "/episodes/noor-colors",
+      "url": "https://fursay.com/episodes/noor-colors",
+      "pack": "noor",
+      "locale": "en",
+      "title": "Nour Colors Story Pack",
+      "channel": "Arabic Kids Chinese Picture Book",
+      "watchEmbed": "https://www.youtube-nocookie.com/embed/videoseries?list=UUOxmnonpfBvpiV8Vg5LEiYw",
+      "words": [
+        "hong se",
+        "lan se",
+        "lu se"
+      ],
+      "storyPackCta": "episode_noor_colors_pack"
+    },
+    {
+      "path": "/zh/episodes/noor-colors",
+      "url": "https://fursay.com/zh/episodes/noor-colors",
+      "pack": "noor",
+      "locale": "zh-TW",
+      "title": "Nour 顏色故事包",
+      "channel": "Arabic Kids Chinese Picture Book",
+      "watchEmbed": "https://www.youtube-nocookie.com/embed/videoseries?list=UUOxmnonpfBvpiV8Vg5LEiYw",
+      "words": [
+        "hong se",
+        "lan se",
+        "lu se"
+      ],
+      "storyPackCta": "episode_noor_colors_pack"
+    },
+    {
+      "path": "/ar/episodes/noor-colors",
+      "url": "https://fursay.com/ar/episodes/noor-colors",
+      "pack": "noor",
+      "locale": "ar",
+      "title": "حزمة ألوان نور",
+      "channel": "Arabic Kids Chinese Picture Book",
+      "watchEmbed": "https://www.youtube-nocookie.com/embed/videoseries?list=UUOxmnonpfBvpiV8Vg5LEiYw",
+      "words": [
+        "hong se",
+        "lan se",
+        "lu se"
+      ],
+      "storyPackCta": "episode_noor_colors_pack"
+    },
+    {
+      "path": "/episodes/noor-greetings",
+      "url": "https://fursay.com/episodes/noor-greetings",
+      "pack": "noor",
+      "locale": "en",
+      "title": "Nour Greetings Story Pack",
+      "channel": "Arabic Kids Chinese Picture Book",
+      "watchEmbed": "https://www.youtube-nocookie.com/embed/videoseries?list=UUOxmnonpfBvpiV8Vg5LEiYw",
+      "words": [
+        "ni hao",
+        "zai jian",
+        "xie xie"
+      ],
+      "storyPackCta": "episode_noor_greetings_pack"
+    },
+    {
+      "path": "/zh/episodes/noor-greetings",
+      "url": "https://fursay.com/zh/episodes/noor-greetings",
+      "pack": "noor",
+      "locale": "zh-TW",
+      "title": "Nour 問候故事包",
+      "channel": "Arabic Kids Chinese Picture Book",
+      "watchEmbed": "https://www.youtube-nocookie.com/embed/videoseries?list=UUOxmnonpfBvpiV8Vg5LEiYw",
+      "words": [
+        "ni hao",
+        "zai jian",
+        "xie xie"
+      ],
+      "storyPackCta": "episode_noor_greetings_pack"
+    },
+    {
+      "path": "/ar/episodes/noor-greetings",
+      "url": "https://fursay.com/ar/episodes/noor-greetings",
+      "pack": "noor",
+      "locale": "ar",
+      "title": "حزمة تحيات نور",
+      "channel": "Arabic Kids Chinese Picture Book",
+      "watchEmbed": "https://www.youtube-nocookie.com/embed/videoseries?list=UUOxmnonpfBvpiV8Vg5LEiYw",
+      "words": [
+        "ni hao",
+        "zai jian",
+        "xie xie"
+      ],
+      "storyPackCta": "episode_noor_greetings_pack"
+    }
+  ]
+}

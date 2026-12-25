@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fursay Deploy Readiness</title>
+  <meta name="description" content="Current Fursay Cloudflare Workers Static Assets deploy readiness, safe gates, and public release evidence.">
+  <meta name="robots" content="noindex,follow">
+  <meta name="theme-color" content="#4CAF7D">
+  <link rel="canonical" href="https://fursay.com/deploy-readiness">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/picture-book-base-20260613-base1.css">
+  <link rel="stylesheet" href="/css/picture-world-tools-20260613-products1.css">
+<link rel="stylesheet" href="/css/site-accessibility-20261002-v1.css"><link rel="stylesheet" href="/css/site-navigation-20261120m.css"><script async src="https://www.googletagmanager.com/gtag/js?id=G-4CVTMWFRQN"></script>
+<script defer src="/js/ga4-20261120o.js"></script>
+</head>
+<body class="picture-world creator-kit-page deploy-readiness-page"><nav class="l3-nav" aria-label="Main navigation"><div class="l3-nav-inner"><a class="l3-logo" href="/" aria-label="Fursay home"><svg aria-hidden="true"><use href="/images/brand-icons.svg#paw"></use></svg><span>Fursay</span></a><div class="l3-primary"><a href="/#channels">Stories</a><a href="/#weekly-pack">Free pack</a><a href="/products">Products</a></div><div class="l3-desktop"><a href="/#rhythm">How It Works</a><a href="/guides">Parent guides</a><a href="/about">About</a><a href="/editorial-method">Editorial method</a><a href="/deploy-readiness">EN</a><a href="/zh/">中文首頁</a><a href="/ar/">العربية الرئيسية</a></div><details class="l3-menu"><summary aria-label="Open menu">☰</summary><div class="l3-menu-panel"><a href="/#rhythm">How It Works</a><a href="/guides">Parent guides</a><a href="/about">About</a><a href="/editorial-method">Editorial method</a><a href="/deploy-readiness">EN</a><a href="/zh/">中文首頁</a><a href="/ar/">العربية الرئيسية</a></div></details></div></nav><a class="skip-link" href="#main-content">Skip to content</a>
+  <main class="creator-kit-shell" id="main-content" tabindex="-1">
+    <header class="creator-kit-hero">
+      <p class="creator-eyebrow">Fursay deployment</p>
+      <h1>Deploy Readiness</h1>
+      <p>Local deploy ready. This page publishes gate names and status only, never secret values.</p>
+      <div class="creator-kit-meta">
+        <span>Updated 2026-12-25</span>
+        <span>Commit 353792d</span>
+        <a href="/deploy-readiness.json">JSON manifest</a>
+      </div>
+    </header>
+    <section class="creator-kit-safety">
+      <h2>Current status</h2>
+      <dl>
+        <div>
+                <dt>Platform</dt>
+                <dd>cloudflare-workers-static-assets</dd>
+              </div>
+        <div>
+                <dt>Worker</dt>
+                <dd>fursay</dd>
+              </div>
+        <div>
+                <dt>Assets binding</dt>
+                <dd>ASSETS</dd>
+              </div>
+        <div>
+                <dt>Local deploy ready</dt>
+                <dd>true</dd>
+              </div>
+        <div>
+                <dt>GitHub push deploy proven</dt>
+                <dd>false</dd>
+              </div>
+        <div>
+                <dt>Local gate</dt>
+                <dd>npm run check</dd>
+              </div>
+        <div>
+                <dt>Live smoke</dt>
+                <dd>npm run smoke:live</dd>
+              </div>
+        <div>
+                <dt>Post-deploy smoke</dt>
+                <dd>npm run smoke:live</dd>
+              </div>
+        <div>
+                <dt>Post-deploy Analytics report</dt>
+                <dd>npm run report:events -- --out-dir /tmp/fursay-event-analytics-report</dd>
+              </div>
+        <div>
+                <dt>Analytics Engine</dt>
+                <dd>configured_in_wrangler</dd>
+              </div>
+        <div>
+                <dt>Analytics binding</dt>
+                <dd>FURSAY_EVENTS / fursay_events</dd>
+              </div>
+        <div>
+                <dt>Analytics enablement</dt>
+                <dd>https://dash.cloudflare.com/e6780ef96bb6f53eba1dbc4d6dfa7376/workers/analytics-engine</dd>
+              </div>
+        <div>
+                <dt>Last Analytics deploy blocker</dt>
+                <dd></dd>
+              </div>
+        <div>
+                <dt>Analytics report</dt>
+                <dd>pending_cloudflare_credentials_or_enablement</dd>
+              </div>
+        <div>
+                <dt>Analytics report command</dt>
+                <dd>npm run report:events</dd>
+              </div>
+        <div>
+                <dt>Analytics runbook</dt>
+                <dd>docs/analytics-engine-enablement.md</dd>
+              </div>
+        <div>
+                <dt>Push deploy proof</dt>
+                <dd>npm run deploy:ready -- --require-remote --require-cloudflare</dd>
+              </div>
+      </dl>
+    </section>
+    <section class="creator-kit-safety" data-deploy-readiness-section="analytics-enablement">
+      <h2>Analytics enablement handoff</h2>
+      <p>Provide CLOUDFLARE_ACCOUNT_ID plus CLOUDFLARE_ANALYTICS_TOKEN or CLOUDFLARE_API_TOKEN before running npm run report:events.</p>
+      <p>Analytics Engine binding is configured in wrangler.jsonc; keep token values out of files and environment reports.</p>
+      <dl>
+        <div>
+                <dt>Dashboard</dt>
+                <dd>https://dash.cloudflare.com/e6780ef96bb6f53eba1dbc4d6dfa7376/workers/analytics-engine</dd>
+              </div>
+        <div>
+                <dt>Runbook</dt>
+                <dd>docs/analytics-engine-enablement.md</dd>
+              </div>
+      </dl>
+      <ul>
+        <li>npm run deploy:ready -- --require-cloudflare passes</li>
+        <li>npm run report:events returns status=queried</li>
+        <li>event-analytics-report.json keeps piiAllowed=false</li>
+        <li>event-analytics-report.json includes 12 queries</li>
+        <li>decisionScoreboard.status is queried</li>
+        <li>noor_growth_signals_7d and noor_growth_signals_30d are present</li>
+      </ul>
+    </section>
+    <section class="creator-kit-safety">
+      <h2>Warnings</h2>
+      <ul>
+<li>missing_CLOUDFLARE_API_TOKEN</li>
+<li>missing_CLOUDFLARE_ACCOUNT_ID</li>
+<li>missing_CLOUDFLARE_ANALYTICS_TOKEN_or_CLOUDFLARE_API_TOKEN</li>
+      </ul>
+    </section>
+    <section class="creator-kit-safety">
+      <h2>Safety contract</h2>
+      <p>Release artifacts use <code>/tmp/fursay-release-*</code>. Smoke checks do not submit to MailerLite. Secret values are not published.</p>
+    </section>
+  </main>
+<script src="/js/modal-accessibility-20261002-v1.js"></script></body>
+</html>

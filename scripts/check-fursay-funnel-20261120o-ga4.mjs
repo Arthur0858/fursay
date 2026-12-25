@@ -1372,9 +1372,9 @@ async function checkDiscoveryFiles(baseUrl) {
   }
   // Non-trilingual P0 pages have fewer than 4 hreflang alternates.
   const sitemapAlternateCountExceptions = new Map([
-    ["https://fursay.com/zh/free-story-pack", 3], // zh-Hant, ar, x-default
+    ["https://fursay.com/zh/free-story-pack", 3], // zh-TW, ar, x-default
     ["https://fursay.com/ar/parents/chinese-for-kids", 2], // ar, x-default
-    ["https://fursay.com/ar/free-chinese-story-pack", 3], // zh-Hant, ar, x-default
+    ["https://fursay.com/ar/free-chinese-story-pack", 3], // zh-TW, ar, x-default
   ]);
   const expectedSitemapAlternateCount = expectedSitemapLocs.reduce(
     (sum, loc) => sum + (sitemapAlternateCountExceptions.get(loc) ?? 4),

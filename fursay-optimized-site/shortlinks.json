@@ -1,0 +1,814 @@
+{
+  "site": "Fursay",
+  "origin": "https://fursay.com",
+  "platform": "cloudflare-workers-static-assets",
+  "updatedAt": "2026-12-25",
+  "source": {
+    "branch": "main",
+    "commit": "353792d",
+    "summary": "ci: fix preview verify path"
+  },
+  "purpose": "Machine-readable index of Fursay shortlinks, landing targets, owned attribution values, and safe passthrough query parameters for traffic operations.",
+  "safety": {
+    "subscriptionEndpoint": "/api/subscribe",
+    "smokeSubmitsToMailerLite": false,
+    "ownedAttributionCannotBeOverridden": true,
+    "passthroughParams": [
+      "utm_term",
+      "ref",
+      "source_id",
+      "creator",
+      "placement"
+    ],
+    "blockedParams": [
+      "email",
+      "groups",
+      "channel",
+      "subscribe",
+      "utm_source",
+      "utm_medium",
+      "utm_campaign",
+      "utm_content"
+    ],
+    "blockedPrivateParams": [
+      "email",
+      "name",
+      "phone",
+      "address",
+      "token",
+      "secret",
+      "subscriberId",
+      "mailerLiteSubscriberId"
+    ]
+  },
+  "routes": [
+    {
+      "path": "/koko-live",
+      "shortlink": "https://fursay.com/koko-live",
+      "target": "https://fursay.com/koko?utm_source=youtube&utm_medium=live&utm_campaign=koko-live",
+      "targetPath": "/koko",
+      "status": 302,
+      "cacheControl": "public, max-age=300, must-revalidate",
+      "attribution": {
+        "utm_source": "youtube",
+        "utm_medium": "live",
+        "utm_campaign": "koko-live"
+      },
+      "passthroughParams": [
+        "utm_term",
+        "ref",
+        "source_id",
+        "creator",
+        "placement"
+      ],
+      "blockedParams": [
+        "email",
+        "groups",
+        "channel",
+        "subscribe",
+        "utm_source",
+        "utm_medium",
+        "utm_campaign",
+        "utm_content"
+      ],
+      "blockedPrivateParams": [
+        "email",
+        "name",
+        "phone",
+        "address",
+        "token",
+        "secret",
+        "subscriberId",
+        "mailerLiteSubscriberId"
+      ]
+    },
+    {
+      "path": "/noor-live",
+      "shortlink": "https://fursay.com/noor-live",
+      "target": "https://fursay.com/ar/arabic?utm_source=youtube&utm_medium=live&utm_campaign=noor-live",
+      "targetPath": "/ar/arabic",
+      "status": 302,
+      "cacheControl": "public, max-age=300, must-revalidate",
+      "attribution": {
+        "utm_source": "youtube",
+        "utm_medium": "live",
+        "utm_campaign": "noor-live"
+      },
+      "passthroughParams": [
+        "utm_term",
+        "ref",
+        "source_id",
+        "creator",
+        "placement"
+      ],
+      "blockedParams": [
+        "email",
+        "groups",
+        "channel",
+        "subscribe",
+        "utm_source",
+        "utm_medium",
+        "utm_campaign",
+        "utm_content"
+      ],
+      "blockedPrivateParams": [
+        "email",
+        "name",
+        "phone",
+        "address",
+        "token",
+        "secret",
+        "subscriberId",
+        "mailerLiteSubscriberId"
+      ]
+    },
+    {
+      "path": "/join/koko",
+      "shortlink": "https://fursay.com/join/koko",
+      "target": "https://fursay.com/koko?subscribe=koko&utm_source=shortlink&utm_medium=direct&utm_campaign=koko_story_funnel&utm_content=join_koko",
+      "targetPath": "/koko",
+      "pack": "koko",
+      "status": 302,
+      "cacheControl": "public, max-age=300, must-revalidate",
+      "attribution": {
+        "subscribe": "koko",
+        "utm_source": "shortlink",
+        "utm_medium": "direct",
+        "utm_campaign": "koko_story_funnel",
+        "utm_content": "join_koko"
+      },
+      "passthroughParams": [
+        "utm_term",
+        "ref",
+        "source_id",
+        "creator",
+        "placement"
+      ],
+      "blockedParams": [
+        "email",
+        "groups",
+        "channel",
+        "subscribe",
+        "utm_source",
+        "utm_medium",
+        "utm_campaign",
+        "utm_content"
+      ],
+      "blockedPrivateParams": [
+        "email",
+        "name",
+        "phone",
+        "address",
+        "token",
+        "secret",
+        "subscriberId",
+        "mailerLiteSubscriberId"
+      ]
+    },
+    {
+      "path": "/join/noor",
+      "shortlink": "https://fursay.com/join/noor",
+      "target": "https://fursay.com/arabic?subscribe=noor&utm_source=shortlink&utm_medium=direct&utm_campaign=noor_story_funnel&utm_content=join_noor",
+      "targetPath": "/arabic",
+      "pack": "noor",
+      "status": 302,
+      "cacheControl": "public, max-age=300, must-revalidate",
+      "attribution": {
+        "subscribe": "noor",
+        "utm_source": "shortlink",
+        "utm_medium": "direct",
+        "utm_campaign": "noor_story_funnel",
+        "utm_content": "join_noor"
+      },
+      "passthroughParams": [
+        "utm_term",
+        "ref",
+        "source_id",
+        "creator",
+        "placement"
+      ],
+      "blockedParams": [
+        "email",
+        "groups",
+        "channel",
+        "subscribe",
+        "utm_source",
+        "utm_medium",
+        "utm_campaign",
+        "utm_content"
+      ],
+      "blockedPrivateParams": [
+        "email",
+        "name",
+        "phone",
+        "address",
+        "token",
+        "secret",
+        "subscriberId",
+        "mailerLiteSubscriberId"
+      ]
+    },
+    {
+      "path": "/sample/koko",
+      "shortlink": "https://fursay.com/sample/koko",
+      "target": "https://fursay.com/koko?subscribe=koko&utm_source=shortlink&utm_medium=direct&utm_campaign=koko_story_funnel&utm_content=sample_koko",
+      "targetPath": "/koko",
+      "pack": "koko",
+      "status": 302,
+      "cacheControl": "public, max-age=300, must-revalidate",
+      "attribution": {
+        "subscribe": "koko",
+        "utm_source": "shortlink",
+        "utm_medium": "direct",
+        "utm_campaign": "koko_story_funnel",
+        "utm_content": "sample_koko"
+      },
+      "passthroughParams": [
+        "utm_term",
+        "ref",
+        "source_id",
+        "creator",
+        "placement"
+      ],
+      "blockedParams": [
+        "email",
+        "groups",
+        "channel",
+        "subscribe",
+        "utm_source",
+        "utm_medium",
+        "utm_campaign",
+        "utm_content"
+      ],
+      "blockedPrivateParams": [
+        "email",
+        "name",
+        "phone",
+        "address",
+        "token",
+        "secret",
+        "subscriberId",
+        "mailerLiteSubscriberId"
+      ]
+    },
+    {
+      "path": "/sample/noor",
+      "shortlink": "https://fursay.com/sample/noor",
+      "target": "https://fursay.com/arabic?subscribe=noor&utm_source=shortlink&utm_medium=direct&utm_campaign=noor_story_funnel&utm_content=sample_noor",
+      "targetPath": "/arabic",
+      "pack": "noor",
+      "status": 302,
+      "cacheControl": "public, max-age=300, must-revalidate",
+      "attribution": {
+        "subscribe": "noor",
+        "utm_source": "shortlink",
+        "utm_medium": "direct",
+        "utm_campaign": "noor_story_funnel",
+        "utm_content": "sample_noor"
+      },
+      "passthroughParams": [
+        "utm_term",
+        "ref",
+        "source_id",
+        "creator",
+        "placement"
+      ],
+      "blockedParams": [
+        "email",
+        "groups",
+        "channel",
+        "subscribe",
+        "utm_source",
+        "utm_medium",
+        "utm_campaign",
+        "utm_content"
+      ],
+      "blockedPrivateParams": [
+        "email",
+        "name",
+        "phone",
+        "address",
+        "token",
+        "secret",
+        "subscriberId",
+        "mailerLiteSubscriberId"
+      ]
+    },
+    {
+      "path": "/share/koko",
+      "shortlink": "https://fursay.com/share/koko",
+      "target": "https://fursay.com/koko?subscribe=koko&utm_source=family_share&utm_medium=share&utm_campaign=koko_story_funnel&utm_content=share_sample_koko",
+      "targetPath": "/koko",
+      "pack": "koko",
+      "status": 302,
+      "cacheControl": "public, max-age=300, must-revalidate",
+      "attribution": {
+        "subscribe": "koko",
+        "utm_source": "family_share",
+        "utm_medium": "share",
+        "utm_campaign": "koko_story_funnel",
+        "utm_content": "share_sample_koko"
+      },
+      "passthroughParams": [
+        "utm_term",
+        "ref",
+        "source_id",
+        "creator",
+        "placement"
+      ],
+      "blockedParams": [
+        "email",
+        "groups",
+        "channel",
+        "subscribe",
+        "utm_source",
+        "utm_medium",
+        "utm_campaign",
+        "utm_content"
+      ],
+      "blockedPrivateParams": [
+        "email",
+        "name",
+        "phone",
+        "address",
+        "token",
+        "secret",
+        "subscriberId",
+        "mailerLiteSubscriberId"
+      ]
+    },
+    {
+      "path": "/share/noor",
+      "shortlink": "https://fursay.com/share/noor",
+      "target": "https://fursay.com/arabic?subscribe=noor&utm_source=family_share&utm_medium=share&utm_campaign=noor_story_funnel&utm_content=share_sample_noor",
+      "targetPath": "/arabic",
+      "pack": "noor",
+      "status": 302,
+      "cacheControl": "public, max-age=300, must-revalidate",
+      "attribution": {
+        "subscribe": "noor",
+        "utm_source": "family_share",
+        "utm_medium": "share",
+        "utm_campaign": "noor_story_funnel",
+        "utm_content": "share_sample_noor"
+      },
+      "passthroughParams": [
+        "utm_term",
+        "ref",
+        "source_id",
+        "creator",
+        "placement"
+      ],
+      "blockedParams": [
+        "email",
+        "groups",
+        "channel",
+        "subscribe",
+        "utm_source",
+        "utm_medium",
+        "utm_campaign",
+        "utm_content"
+      ],
+      "blockedPrivateParams": [
+        "email",
+        "name",
+        "phone",
+        "address",
+        "token",
+        "secret",
+        "subscriberId",
+        "mailerLiteSubscriberId"
+      ]
+    },
+    {
+      "path": "/bio/koko",
+      "shortlink": "https://fursay.com/bio/koko",
+      "target": "https://fursay.com/koko?subscribe=koko&utm_source=social_profile&utm_medium=bio&utm_campaign=koko_story_funnel&utm_content=bio_koko",
+      "targetPath": "/koko",
+      "pack": "koko",
+      "status": 302,
+      "cacheControl": "public, max-age=300, must-revalidate",
+      "attribution": {
+        "subscribe": "koko",
+        "utm_source": "social_profile",
+        "utm_medium": "bio",
+        "utm_campaign": "koko_story_funnel",
+        "utm_content": "bio_koko"
+      },
+      "passthroughParams": [
+        "utm_term",
+        "ref",
+        "source_id",
+        "creator",
+        "placement"
+      ],
+      "blockedParams": [
+        "email",
+        "groups",
+        "channel",
+        "subscribe",
+        "utm_source",
+        "utm_medium",
+        "utm_campaign",
+        "utm_content"
+      ],
+      "blockedPrivateParams": [
+        "email",
+        "name",
+        "phone",
+        "address",
+        "token",
+        "secret",
+        "subscriberId",
+        "mailerLiteSubscriberId"
+      ]
+    },
+    {
+      "path": "/bio/noor",
+      "shortlink": "https://fursay.com/bio/noor",
+      "target": "https://fursay.com/arabic?subscribe=noor&utm_source=social_profile&utm_medium=bio&utm_campaign=noor_story_funnel&utm_content=bio_noor",
+      "targetPath": "/arabic",
+      "pack": "noor",
+      "status": 302,
+      "cacheControl": "public, max-age=300, must-revalidate",
+      "attribution": {
+        "subscribe": "noor",
+        "utm_source": "social_profile",
+        "utm_medium": "bio",
+        "utm_campaign": "noor_story_funnel",
+        "utm_content": "bio_noor"
+      },
+      "passthroughParams": [
+        "utm_term",
+        "ref",
+        "source_id",
+        "creator",
+        "placement"
+      ],
+      "blockedParams": [
+        "email",
+        "groups",
+        "channel",
+        "subscribe",
+        "utm_source",
+        "utm_medium",
+        "utm_campaign",
+        "utm_content"
+      ],
+      "blockedPrivateParams": [
+        "email",
+        "name",
+        "phone",
+        "address",
+        "token",
+        "secret",
+        "subscriberId",
+        "mailerLiteSubscriberId"
+      ]
+    },
+    {
+      "path": "/creator/koko",
+      "shortlink": "https://fursay.com/creator/koko",
+      "target": "https://fursay.com/koko?subscribe=koko&utm_source=creator_kit&utm_medium=description&utm_campaign=koko_story_funnel&utm_content=creator_kit_sample",
+      "targetPath": "/koko",
+      "pack": "koko",
+      "status": 302,
+      "cacheControl": "public, max-age=300, must-revalidate",
+      "attribution": {
+        "subscribe": "koko",
+        "utm_source": "creator_kit",
+        "utm_medium": "description",
+        "utm_campaign": "koko_story_funnel",
+        "utm_content": "creator_kit_sample"
+      },
+      "passthroughParams": [
+        "utm_term",
+        "ref",
+        "source_id",
+        "creator",
+        "placement"
+      ],
+      "blockedParams": [
+        "email",
+        "groups",
+        "channel",
+        "subscribe",
+        "utm_source",
+        "utm_medium",
+        "utm_campaign",
+        "utm_content"
+      ],
+      "blockedPrivateParams": [
+        "email",
+        "name",
+        "phone",
+        "address",
+        "token",
+        "secret",
+        "subscriberId",
+        "mailerLiteSubscriberId"
+      ]
+    },
+    {
+      "path": "/creator/koko/youtube",
+      "shortlink": "https://fursay.com/creator/koko/youtube",
+      "target": "https://fursay.com/koko?subscribe=koko&utm_source=youtube&utm_medium=description&utm_campaign=koko_story_funnel&utm_content=creator_kit_youtube",
+      "targetPath": "/koko",
+      "pack": "koko",
+      "status": 302,
+      "cacheControl": "public, max-age=300, must-revalidate",
+      "attribution": {
+        "subscribe": "koko",
+        "utm_source": "youtube",
+        "utm_medium": "description",
+        "utm_campaign": "koko_story_funnel",
+        "utm_content": "creator_kit_youtube"
+      },
+      "passthroughParams": [
+        "utm_term",
+        "ref",
+        "source_id",
+        "creator",
+        "placement"
+      ],
+      "blockedParams": [
+        "email",
+        "groups",
+        "channel",
+        "subscribe",
+        "utm_source",
+        "utm_medium",
+        "utm_campaign",
+        "utm_content"
+      ],
+      "blockedPrivateParams": [
+        "email",
+        "name",
+        "phone",
+        "address",
+        "token",
+        "secret",
+        "subscriberId",
+        "mailerLiteSubscriberId"
+      ]
+    },
+    {
+      "path": "/creator/koko/social",
+      "shortlink": "https://fursay.com/creator/koko/social",
+      "target": "https://fursay.com/koko?subscribe=koko&utm_source=social&utm_medium=profile&utm_campaign=koko_story_funnel&utm_content=creator_kit_social",
+      "targetPath": "/koko",
+      "pack": "koko",
+      "status": 302,
+      "cacheControl": "public, max-age=300, must-revalidate",
+      "attribution": {
+        "subscribe": "koko",
+        "utm_source": "social",
+        "utm_medium": "profile",
+        "utm_campaign": "koko_story_funnel",
+        "utm_content": "creator_kit_social"
+      },
+      "passthroughParams": [
+        "utm_term",
+        "ref",
+        "source_id",
+        "creator",
+        "placement"
+      ],
+      "blockedParams": [
+        "email",
+        "groups",
+        "channel",
+        "subscribe",
+        "utm_source",
+        "utm_medium",
+        "utm_campaign",
+        "utm_content"
+      ],
+      "blockedPrivateParams": [
+        "email",
+        "name",
+        "phone",
+        "address",
+        "token",
+        "secret",
+        "subscriberId",
+        "mailerLiteSubscriberId"
+      ]
+    },
+    {
+      "path": "/creator/koko/newsletter",
+      "shortlink": "https://fursay.com/creator/koko/newsletter",
+      "target": "https://fursay.com/koko?subscribe=koko&utm_source=newsletter&utm_medium=email&utm_campaign=koko_story_funnel&utm_content=creator_kit_newsletter",
+      "targetPath": "/koko",
+      "pack": "koko",
+      "status": 302,
+      "cacheControl": "public, max-age=300, must-revalidate",
+      "attribution": {
+        "subscribe": "koko",
+        "utm_source": "newsletter",
+        "utm_medium": "email",
+        "utm_campaign": "koko_story_funnel",
+        "utm_content": "creator_kit_newsletter"
+      },
+      "passthroughParams": [
+        "utm_term",
+        "ref",
+        "source_id",
+        "creator",
+        "placement"
+      ],
+      "blockedParams": [
+        "email",
+        "groups",
+        "channel",
+        "subscribe",
+        "utm_source",
+        "utm_medium",
+        "utm_campaign",
+        "utm_content"
+      ],
+      "blockedPrivateParams": [
+        "email",
+        "name",
+        "phone",
+        "address",
+        "token",
+        "secret",
+        "subscriberId",
+        "mailerLiteSubscriberId"
+      ]
+    },
+    {
+      "path": "/creator/noor",
+      "shortlink": "https://fursay.com/creator/noor",
+      "target": "https://fursay.com/arabic?subscribe=noor&utm_source=creator_kit&utm_medium=description&utm_campaign=noor_story_funnel&utm_content=creator_kit_sample",
+      "targetPath": "/arabic",
+      "pack": "noor",
+      "status": 302,
+      "cacheControl": "public, max-age=300, must-revalidate",
+      "attribution": {
+        "subscribe": "noor",
+        "utm_source": "creator_kit",
+        "utm_medium": "description",
+        "utm_campaign": "noor_story_funnel",
+        "utm_content": "creator_kit_sample"
+      },
+      "passthroughParams": [
+        "utm_term",
+        "ref",
+        "source_id",
+        "creator",
+        "placement"
+      ],
+      "blockedParams": [
+        "email",
+        "groups",
+        "channel",
+        "subscribe",
+        "utm_source",
+        "utm_medium",
+        "utm_campaign",
+        "utm_content"
+      ],
+      "blockedPrivateParams": [
+        "email",
+        "name",
+        "phone",
+        "address",
+        "token",
+        "secret",
+        "subscriberId",
+        "mailerLiteSubscriberId"
+      ]
+    },
+    {
+      "path": "/creator/noor/youtube",
+      "shortlink": "https://fursay.com/creator/noor/youtube",
+      "target": "https://fursay.com/arabic?subscribe=noor&utm_source=youtube&utm_medium=description&utm_campaign=noor_story_funnel&utm_content=creator_kit_youtube",
+      "targetPath": "/arabic",
+      "pack": "noor",
+      "status": 302,
+      "cacheControl": "public, max-age=300, must-revalidate",
+      "attribution": {
+        "subscribe": "noor",
+        "utm_source": "youtube",
+        "utm_medium": "description",
+        "utm_campaign": "noor_story_funnel",
+        "utm_content": "creator_kit_youtube"
+      },
+      "passthroughParams": [
+        "utm_term",
+        "ref",
+        "source_id",
+        "creator",
+        "placement"
+      ],
+      "blockedParams": [
+        "email",
+        "groups",
+        "channel",
+        "subscribe",
+        "utm_source",
+        "utm_medium",
+        "utm_campaign",
+        "utm_content"
+      ],
+      "blockedPrivateParams": [
+        "email",
+        "name",
+        "phone",
+        "address",
+        "token",
+        "secret",
+        "subscriberId",
+        "mailerLiteSubscriberId"
+      ]
+    },
+    {
+      "path": "/creator/noor/social",
+      "shortlink": "https://fursay.com/creator/noor/social",
+      "target": "https://fursay.com/arabic?subscribe=noor&utm_source=social&utm_medium=profile&utm_campaign=noor_story_funnel&utm_content=creator_kit_social",
+      "targetPath": "/arabic",
+      "pack": "noor",
+      "status": 302,
+      "cacheControl": "public, max-age=300, must-revalidate",
+      "attribution": {
+        "subscribe": "noor",
+        "utm_source": "social",
+        "utm_medium": "profile",
+        "utm_campaign": "noor_story_funnel",
+        "utm_content": "creator_kit_social"
+      },
+      "passthroughParams": [
+        "utm_term",
+        "ref",
+        "source_id",
+        "creator",
+        "placement"
+      ],
+      "blockedParams": [
+        "email",
+        "groups",
+        "channel",
+        "subscribe",
+        "utm_source",
+        "utm_medium",
+        "utm_campaign",
+        "utm_content"
+      ],
+      "blockedPrivateParams": [
+        "email",
+        "name",
+        "phone",
+        "address",
+        "token",
+        "secret",
+        "subscriberId",
+        "mailerLiteSubscriberId"
+      ]
+    },
+    {
+      "path": "/creator/noor/newsletter",
+      "shortlink": "https://fursay.com/creator/noor/newsletter",
+      "target": "https://fursay.com/arabic?subscribe=noor&utm_source=newsletter&utm_medium=email&utm_campaign=noor_story_funnel&utm_content=creator_kit_newsletter",
+      "targetPath": "/arabic",
+      "pack": "noor",
+      "status": 302,
+      "cacheControl": "public, max-age=300, must-revalidate",
+      "attribution": {
+        "subscribe": "noor",
+        "utm_source": "newsletter",
+        "utm_medium": "email",
+        "utm_campaign": "noor_story_funnel",
+        "utm_content": "creator_kit_newsletter"
+      },
+      "passthroughParams": [
+        "utm_term",
+        "ref",
+        "source_id",
+        "creator",
+        "placement"
+      ],
+      "blockedParams": [
+        "email",
+        "groups",
+        "channel",
+        "subscribe",
+        "utm_source",
+        "utm_medium",
+        "utm_campaign",
+        "utm_content"
+      ],
+      "blockedPrivateParams": [
+        "email",
+        "name",
+        "phone",
+        "address",
+        "token",
+        "secret",
+        "subscriberId",
+        "mailerLiteSubscriberId"
+      ]
+    }
+  ]
+}

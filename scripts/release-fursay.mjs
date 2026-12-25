@@ -462,7 +462,11 @@ function cleanInternalDashboardCopy(value) {
     .replace(/(?<![\w/.@-])subscriber IDs(?![\w/-])/gi, "account IDs")
     .replace(/(?<![\w/.@-])subscriber signal(s)?(?![\w/-])/gi, "interest signal$1")
     .replace(/(?<![\w/.@-])subscriber readiness(?![\w/-])/gi, "outreach readiness")
-    .replace(/(?<![\w/.@-])subscriber list(?![\w/-])/gi, "interest list")
+    .replace(/(?<![\w/.@-])subscriber list(?![\w/-])/gi, "audience list")
+    .replace(/(?<![\w/.@-])waitlist clicks(?![\w/-])/gi, "interest clicks")
+    .replace(/(?<![\w/.@-])waitlist page(?![\w/-])/gi, "product page")
+    .replace(/(?<![\w/.@-])waitlists?(?![\w/-])/gi, "interest")
+    .replace(/(?<![\w/.@-])interest[- ]lists?(?![\w/-])/gi, "interest")
     .replace(/(?<![\w/.@-])personal subscriber data(?![\w/-])/gi, "personal contact data")
     .replace(/(?<![\w/.@-])subscribe opens(?![\w/-])/gi, "pack opens")
     .replace(/(?<![\w/.@-])subscribe signals(?![\w/-])/gi, "pack signals")
@@ -526,7 +530,7 @@ function applyStripEmailUi(siteDir) {
   }
 }
 
-function writeReleaseManifest({ localArtifactsOnly = false } = {}) {
+function writeReleaseManifest({ localArtifactsOnly = false, staticOnly = false } = {}) {
   const siteDir = resolve(process.cwd(), "fursay-optimized-site");
   const siteStructure = readJson(resolve(siteDir, "data/site-structure.json"));
   const css = siteStructure.sharedAssets?.css?.find((asset) => asset.includes("picture-world-shared-")) || "";
@@ -761,7 +765,7 @@ function writeReleaseManifest({ localArtifactsOnly = false } = {}) {
   writeLandingBundle(siteDir);
   applyGuideStructuredData(siteDir);
   writeSitemap(siteDir);
-  run("node", ["scripts/build-product-sample-pdfs.mjs"]);
+  if (!staticOnly) run("node", ["scripts/build-product-sample-pdfs.mjs"]);
   if (process.env.FURSAY_PRESERVE_SAMPLE_PDFS) {
     for (const name of ["koko-printable-sample.pdf", "noor-worksheet-sample.pdf"]) {
       copyFileSync(resolve(process.env.FURSAY_PRESERVE_SAMPLE_PDFS, name), resolve(siteDir, "downloads", name));
@@ -1084,7 +1088,7 @@ function writeSitemap(siteDir) {
     }),
     ...editorialSitemapEntries(sitemapUrl),
     sitemapUrl("https://fursay.com/zh/free-story-pack", {
-      "zh-Hant": "https://fursay.com/zh/free-story-pack",
+      "zh-TW": "https://fursay.com/zh/free-story-pack",
       ar: "https://fursay.com/ar/free-chinese-story-pack",
       "x-default": "https://fursay.com/zh/free-story-pack",
     }, "0.7"),
@@ -1093,7 +1097,7 @@ function writeSitemap(siteDir) {
       "x-default": "https://fursay.com/ar/parents/chinese-for-kids",
     }, "0.7"),
     sitemapUrl("https://fursay.com/ar/free-chinese-story-pack", {
-      "zh-Hant": "https://fursay.com/zh/free-story-pack",
+      "zh-TW": "https://fursay.com/zh/free-story-pack",
       ar: "https://fursay.com/ar/free-chinese-story-pack",
       "x-default": "https://fursay.com/zh/free-story-pack",
     }, "0.7"),
@@ -1313,11 +1317,11 @@ function writeLinksManifest(siteDir, source) {
         url: PRODUCT_INTEREST_SOCIAL_LINK,
       },
       zhProductInterest: {
-        label: "繁中產品等候名單",
+        label: "繁中免費故事樣本",
         url: ZH_PRODUCT_INTEREST_SOCIAL_LINK,
       },
       arProductInterest: {
-        label: "قائمة انتظار حزم Fursay",
+        label: "عينات وحزم قصص Fursay",
         url: AR_PRODUCT_INTEREST_SOCIAL_LINK,
       },
       shareKit: {
@@ -1426,7 +1430,7 @@ ${packCards}
     </section>
     <section class="creator-kit-safety" data-public-links-note>
       <h2>Free first, no payment today</h2>
-      <p>Start with the free story pack. Printable and worksheet packs are still interest lists, so families will not see a checkout or payment link here.</p>
+      <p>Start with the free story pack. Full printable and worksheet packs are not yet available, so families will not see a checkout or payment link here—watch stories anytime on <a href="https://www.youtube.com/@KokosForest" target="_blank" rel="noopener">Koko YouTube</a> or <a href="https://www.youtube.com/@ArabicKidsChinese" target="_blank" rel="noopener">Nour YouTube</a>.</p>
     </section>
   </main>
 </body>
@@ -2932,7 +2936,7 @@ function writeConversionHealth(siteDir, source) {
         id: "evaluate_owned_product_upgrade",
         label: "Evaluate whether owned products can move past interest validation",
         status: "locked_until_signals",
-        ownerAction: "Compare product info clicks, waitlist clicks, and audience signals against the product validation minimums.",
+        ownerAction: "Compare product info clicks, interest clicks, and audience signals against the product validation minimums.",
         evidence: "Each product has productInfoClicks >= 10, productInterestClicks >= 5, and audienceSignals >= 1.",
         unlocks: "Draft pre-checkout disclosure, refund/support copy, price copy, and checkout tracking before choosing a checkout provider.",
       },
@@ -2984,7 +2988,7 @@ function writeConversionHealth(siteDir, source) {
           {
             id: "koko-printable-pack",
             pack: "koko",
-            label: "Koko printable pack interest list",
+            label: "Koko printable pack",
             format: "PDF printable pack",
             plannedIncludes: ["story prompt sheet", "emotion word practice", "parent-child drawing activity"],
             checkoutStatus: "not_enabled",
@@ -3016,7 +3020,7 @@ function writeConversionHealth(siteDir, source) {
           {
             id: "noor-worksheet-pack",
             pack: "noor",
-            label: "Nour 3-minute worksheet interest list",
+            label: "Nour 3-minute worksheet pack",
             format: "PDF worksheet pack",
             plannedIncludes: ["short Chinese story moment", "three Chinese words with Pinyin and Arabic parent prompts", "one 3-minute family worksheet activity"],
             checkoutStatus: "not_enabled",
@@ -3230,30 +3234,30 @@ function writeMonetizationRoadmap(siteDir, source) {
 
 function productButton(product) {
   const source = product.pack === "noor" ? "product_page_noor_worksheet" : "product_page_koko_printable";
-  return `<button class="creator-copy-button product-interest-primary" type="button" data-product-interest="${escapeHtml(product.pack)}" data-interest-stage="waitlist" data-signup-source="${escapeHtml(source)}">Notify me when the ${escapeHtml(product.pack === "noor" ? "Nour worksheet" : "Koko printable")} test is ready</button>`;
+  return `<button class="creator-copy-button product-interest-primary" type="button" data-product-interest="${escapeHtml(product.pack)}" data-interest-stage="waitlist" data-signup-source="${escapeHtml(source)}">${escapeHtml(product.pack === "noor" ? "Watch Nour on YouTube" : "Watch Koko on YouTube")}</button>`;
 }
 
 function productInterestNudge(product, locale = "en") {
   const pack = product.pack === "noor" ? "Nour" : "Koko";
   if (locale === "zh") {
     return product.pack === "noor"
-      ? "看完樣張後，如果你想收到努爾學習單測試通知，按這個按鈕會開啟免費故事包表單；今天不會收費。"
-      : "看完樣張後，如果你想收到叩叩可列印包測試通知，按這個按鈕會開啟免費故事包表單；今天不會收費。";
+      ? "完整產品尚未推出，歡迎先下載免費樣本，並前往 YouTube 觀看努爾中文故事。"
+      : "完整產品尚未推出，歡迎先下載免費樣本，並前往 YouTube 觀看叩叩英文故事。";
   }
   if (locale === "ar") {
     return product.pack === "noor"
-      ? "بعد مشاهدة العينة، اضغطوا الزر إذا أردتم إشعار اختبار ورقة نور. سيفتح نموذج حزمة القصة المجانية، ولا يوجد دفع اليوم."
-      : "بعد مشاهدة العينة، اضغطوا الزر إذا أردتم إشعار اختبار حزمة كوكو. سيفتح نموذج حزمة القصة المجانية، ولا يوجد دفع اليوم.";
+      ? "المنتج الكامل غير متاح بعد. حمّلوا العينة المجانية وشاهدوا قصص نور على يوتيوب."
+      : "المنتج الكامل غير متاح بعد. حمّلوا العينة المجانية وشاهدوا قصص كوكو على يوتيوب.";
   }
-  return `After previewing the sample, click this if you want a note when the ${pack} test pack is ready. It opens the free story-pack form; no payment today.`;
+  return `The full ${pack} pack is not yet available. Download the free sample and watch ${pack} stories on YouTube; no payment today.`;
 }
 
 function productSampleCardInterestButton(sample, locale = "en") {
   if (sample.pack !== "koko") return "";
   const labels = {
-    en: "Notify me after previewing Koko",
-    zh: "看完叩叩樣張後通知我",
-    ar: "أخبروني بعد معاينة كوكو",
+    en: "Watch Koko on YouTube",
+    zh: "前往 Koko YouTube 觀看",
+    ar: "شاهدوا كوكو على يوتيوب",
   };
   const sourcePrefix = locale === "en" ? "products" : `${locale}_products`;
   return `<button class="creator-copy-button product-interest-primary product-sample-card-interest" type="button" data-product-interest="koko" data-interest-stage="sample_card_interest" data-signup-source="${sourcePrefix}_sample_interest_koko">${escapeHtml(labels[locale] || labels.en)}</button>`;
@@ -3298,7 +3302,7 @@ function productsJsonLd(manifest) {
     return {
       "@type": "Product",
       name: copy.label,
-      description: `${copy.format} Interest list only; no payment today.`,
+      description: `${copy.format} Free sample preview today; no payment today.`,
       brand: {
         "@type": "Brand",
         name: "Fursay",
@@ -3312,13 +3316,13 @@ function productsJsonLd(manifest) {
         availability: "https://schema.org/PreOrder",
         price: "0",
         priceCurrency: "USD",
-        description: "Interest validation only. Paid access is not open, and the family is not charged on this page.",
+        description: "Free sample preview today. Paid access is not open, and the family is not charged on this page.",
         url: "https://fursay.com/products",
       },
       potentialAction: {
-        "@type": "RegisterAction",
-        target: "https://fursay.com/products",
-        name: `Join the ${product.pack === "noor" ? "Nour" : "Koko"} waitlist`,
+        "@type": "WatchAction",
+        target: product.pack === "noor" ? "https://www.youtube.com/@ArabicKidsChinese" : "https://www.youtube.com/@KokosForest",
+        name: `Watch ${product.pack === "noor" ? "Nour" : "Koko"} on YouTube`,
       },
     };
   });
@@ -3329,8 +3333,8 @@ function productsJsonLd(manifest) {
         "@type": "WebPage",
         "@id": "https://fursay.com/products#webpage",
         url: "https://fursay.com/products",
-        name: "Fursay printable story pack waitlist",
-        description: "Join the Koko printable pack or Nour 3-minute worksheet pack waitlist. No payment today.",
+        name: "Fursay printable story pack samples",
+        description: "Explore free Koko printable pack and Nour 3-minute worksheet samples and watch stories on YouTube. No payment today.",
         isPartOf: {
           "@type": "WebSite",
           name: "Fursay",
@@ -3339,7 +3343,7 @@ function productsJsonLd(manifest) {
       },
       {
         "@type": "ItemList",
-        name: "Fursay product waitlists",
+        name: "Fursay printable story samples",
         itemListElement: products.map((item, index) => ({
           "@type": "ListItem",
           position: index + 1,
@@ -3356,7 +3360,7 @@ function zhProductsJsonLd(manifest) {
     return {
       "@type": "Product",
       name: copy.label,
-      description: `${copy.format} 目前只收集興趣信號，今天不會收費。`,
+      description: `${copy.format} 目前提供免費樣本，今天不會收費。`,
       brand: {
         "@type": "Brand",
         name: "Fursay",
@@ -3370,12 +3374,12 @@ function zhProductsJsonLd(manifest) {
         availability: "https://schema.org/PreOrder",
         price: "0",
         priceCurrency: "USD",
-        description: "等候名單與興趣驗證階段。付費版本尚未開放，這個頁面不會向家庭收費。",
+        description: "目前提供免費樣本預覽。付費版本尚未開放，這個頁面不會向家庭收費。",
         url: "https://fursay.com/zh/products",
       },
       potentialAction: {
-        "@type": "RegisterAction",
-        target: "https://fursay.com/zh/products",
+        "@type": "WatchAction",
+        target: product.pack === "noor" ? "https://www.youtube.com/@ArabicKidsChinese" : "https://www.youtube.com/@KokosForest",
         name: copy.button,
       },
     };
@@ -3387,8 +3391,8 @@ function zhProductsJsonLd(manifest) {
         "@type": "WebPage",
         "@id": "https://fursay.com/zh/products#webpage",
         url: "https://fursay.com/zh/products",
-        name: "Fursay 親子可列印故事包等候名單",
-        description: "加入叩叩可列印故事包或努爾 3 分鐘學習單等候名單。先領免費故事包，今天不會收費。",
+        name: "Fursay 親子可列印故事包免費樣本",
+        description: "探索叩叩可列印故事包與努爾 3 分鐘學習單免費樣本，並前往 YouTube 觀看故事。今天不會收費。",
         inLanguage: "zh-TW",
         isPartOf: {
           "@type": "WebSite",
@@ -3398,7 +3402,7 @@ function zhProductsJsonLd(manifest) {
       },
       {
         "@type": "ItemList",
-        name: "Fursay 親子產品等候名單",
+        name: "Fursay 親子可列印樣本",
         itemListElement: products.map((item, index) => ({
           "@type": "ListItem",
           position: index + 1,
@@ -3426,7 +3430,7 @@ function arProductCopy(product) {
   if (product.pack === "noor") {
     return {
       eyebrow: "ورقة نور الصينية في 3 دقائق",
-      label: "قائمة انتظار ورقة نور في 3 دقائق",
+      label: "ورقة نور في 3 دقائق",
       audience: "للعائلات العربية التي تريد عادة قصيرة جدا لتجربة الصينية مع توجيه للوالدين بالعربية.",
       outcome: "ابدؤوا من لحظة قصة قصيرة، تمرنوا على ثلاث كلمات صينية مع البينيين، وأنهوا نشاطا صغيرا قبل أن يتعب انتباه الطفل.",
       format: "ورقة PDF قابلة للطباعة مع كلمات صينية وبينيين، توجيهات عربية للوالدين، ونشاط لمدة 3 دقائق.",
@@ -3436,16 +3440,16 @@ function arProductCopy(product) {
         "نشاط عائلي في 3 دقائق",
       ],
       validationAudience: "عائلات عربية تريد تجربة صينية قصيرة جدا مع توجيه واضح للوالدين.",
-      validationNextDecision: "سنجهز عينة ورقة نور فقط بعد ظهور نقرات حقيقية على قائمة الانتظار وإشارة اشتراك واحدة على الأقل.",
+      validationNextDecision: "المنتج الكامل غير متاح بعد؛ العينة المجانية متاحة الآن وقصص نور متاحة على يوتيوب.",
       previewLabel: "شاهدوا عينة ورقة نور المجانية",
-      bridge: "/ar/arabic?subscribe=noor&utm_source=ar_products&utm_medium=site&utm_campaign=noor_story_funnel&utm_content=product_page_sample",
+      bridge: "/ar/arabic?utm_source=ar_products&utm_medium=site&utm_campaign=noor_story_funnel&utm_content=product_page_sample",
       bridgeLabel: "احصلوا على حزمة نور المجانية",
-      button: "انضموا لقائمة نور",
+      button: "شاهدوا نور على يوتيوب",
     };
   }
   return {
     eyebrow: "حزمة كوكو الإنجليزية",
-    label: "قائمة انتظار حزمة كوكو القابلة للطباعة",
+    label: "حزمة كوكو القابلة للطباعة",
     audience: "للعائلات الناطقة بالصينية التي تريد تدريب كلمات المشاعر بالإنجليزية بعد قصة قصيرة.",
     outcome: "حوّلوا قصة كوكو إلى صفحة هادئة: كلمة شعور، سؤال صغير، ومساحة رسم للطفل.",
     format: "صفحات PDF قابلة للطباعة مع أسئلة قصة، تدريب كلمات المشاعر، ونشاط رسم عائلي.",
@@ -3455,11 +3459,11 @@ function arProductCopy(product) {
       "نشاط رسم للوالد والطفل",
     ],
     validationAudience: "عائلات ناطقة بالصينية تريد متابعة قصيرة بعد قصة كوكو الإنجليزية.",
-    validationNextDecision: "سنجهز عينة حزمة كوكو فقط بعد ظهور نقرات حقيقية على قائمة الانتظار وإشارة اشتراك واحدة على الأقل.",
+    validationNextDecision: "المنتج الكامل غير متاح بعد؛ العينة المجانية متاحة الآن وقصص كوكو متاحة على يوتيوب.",
     previewLabel: "شاهدوا عينة كوكو المجانية",
-    bridge: "/ar/koko?subscribe=koko&utm_source=ar_products&utm_medium=site&utm_campaign=koko_story_funnel&utm_content=product_page_sample",
+    bridge: "/ar/koko?utm_source=ar_products&utm_medium=site&utm_campaign=koko_story_funnel&utm_content=product_page_sample",
     bridgeLabel: "احصلوا على حزمة كوكو المجانية",
-    button: "انضموا لقائمة كوكو",
+    button: "شاهدوا كوكو على يوتيوب",
   };
 }
 
@@ -3469,7 +3473,7 @@ function arProductsJsonLd(manifest) {
     return {
       "@type": "Product",
       name: copy.label,
-      description: `${copy.format} قائمة اهتمام فقط؛ لا دفع اليوم.`,
+      description: `${copy.format} عينة مجانية فقط؛ لا دفع اليوم.`,
       brand: {
         "@type": "Brand",
         name: "Fursay",
@@ -3483,12 +3487,12 @@ function arProductsJsonLd(manifest) {
         availability: "https://schema.org/PreOrder",
         price: "0",
         priceCurrency: "USD",
-        description: "مرحلة انتظار وقياس اهتمام فقط. النسخة المدفوعة غير مفتوحة، ولا يتم تحصيل أي مبلغ من هذه الصفحة.",
+        description: "عينة مجانية متاحة الآن. النسخة المدفوعة غير مفتوحة، ولا يتم تحصيل أي مبلغ من هذه الصفحة.",
         url: "https://fursay.com/ar/products",
       },
       potentialAction: {
-        "@type": "RegisterAction",
-        target: "https://fursay.com/ar/products",
+        "@type": "WatchAction",
+        target: product.pack === "noor" ? "https://www.youtube.com/@ArabicKidsChinese" : "https://www.youtube.com/@KokosForest",
         name: copy.button,
       },
     };
@@ -3500,8 +3504,8 @@ function arProductsJsonLd(manifest) {
         "@type": "WebPage",
         "@id": "https://fursay.com/ar/products#webpage",
         url: "https://fursay.com/ar/products",
-        name: "قائمة انتظار حزم Fursay القابلة للطباعة",
-        description: "انضموا إلى قائمة انتظار حزمة كوكو القابلة للطباعة أو ورقة نور في 3 دقائق. الحزمة المجانية أولا، ولا دفع اليوم.",
+        name: "عينات حزم Fursay القابلة للطباعة",
+        description: "اكتشفوا عينات حزمة كوكو القابلة للطباعة وورقة نور في 3 دقائق وشاهدوا القصص على يوتيوب. لا دفع اليوم.",
         inLanguage: "ar",
         isPartOf: {
           "@type": "WebSite",
@@ -3511,7 +3515,7 @@ function arProductsJsonLd(manifest) {
       },
       {
         "@type": "ItemList",
-        name: "قوائم انتظار منتجات Fursay",
+        name: "عينات منتجات Fursay",
         itemListElement: products.map((item, index) => ({
           "@type": "ListItem",
           position: index + 1,
@@ -3560,7 +3564,7 @@ function writeProductsPage(siteDir) {
           <h2>${escapeHtml(copy.label)}</h2>
           <p>${escapeHtml(copy.audience)}</p>
           <p>${escapeHtml(copy.outcome)}</p>
-          <p><strong>No payment today.</strong> Join only if you want a note when this pack is ready to test.</p>
+          <p><strong>No payment today.</strong> The full product is not yet available — watch stories on YouTube.</p>
         </div>
         <div class="creator-copy-blocks">
           <article>
@@ -3576,7 +3580,7 @@ function writeProductsPage(siteDir) {
           <article data-product-validation-plan="${escapeHtml(product.id)}">
             <h3>What we are measuring first</h3>
             <p>${escapeHtml(product.validationPlan?.audience || copy.audience)}</p>
-            <p>Before any paid version opens, we look for product-page visits, waitlist clicks, and real story-pack signup signals.</p>
+            <p>Before any paid version opens, we look for product-page visits, interest clicks, and real family engagement signals.</p>
             <p>${escapeHtml(product.validationPlan?.nextDecision || "A sample pack is drafted only after real family interest is visible.")}</p>
           </article>
         </div>
@@ -3594,13 +3598,13 @@ function writeProductsPage(siteDir) {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Fursay Printable Story Pack Waitlist</title>
-  <meta name="description" content="Join the Fursay waitlist for Koko printable story packs and Nour 3-minute worksheet packs. Families get the free story pack first; paid access is not open.">
+  <title>Fursay Printable Story Pack Samples</title>
+  <meta name="description" content="Explore free Fursay samples for Koko printable story packs and Nour 3-minute worksheet packs and watch stories on YouTube. Paid access is not open.">
   <meta name="theme-color" content="#4CAF7D">
   <link rel="canonical" href="https://fursay.com/products">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <meta property="og:title" content="Fursay Printable Story Pack Waitlist">
-  <meta property="og:description" content="Join interest lists for parent-child printable packs based on Koko and Nour story worlds. No payment today.">
+  <meta property="og:title" content="Fursay Printable Story Pack Samples">
+  <meta property="og:description" content="Explore free parent-child printable samples based on Koko and Nour story worlds and watch on YouTube. No payment today.">
   <meta property="og:url" content="https://fursay.com/products">
   <meta property="og:image" content="https://fursay.com/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -3610,8 +3614,8 @@ function writeProductsPage(siteDir) {
   <meta property="og:locale:alternate" content="zh_TW">
   <meta property="og:locale:alternate" content="ar_SA">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Fursay Printable Story Pack Waitlist">
-  <meta name="twitter:description" content="Join the Koko or Nour printable pack waitlist. Free story pack first, no payment today.">
+  <meta name="twitter:title" content="Fursay Printable Story Pack Samples">
+  <meta name="twitter:description" content="Explore free Koko and Nour printable samples and watch stories on YouTube. No payment today.">
   <meta name="twitter:image" content="https://fursay.com/og-image.png">
   <meta name="twitter:image:alt" content="Fursay parent-child bilingual story world">
   <link rel="alternate" hreflang="en" href="https://fursay.com/products">
@@ -3629,27 +3633,27 @@ function writeProductsPage(siteDir) {
     <header class="creator-kit-hero product-waitlist-hero" data-product-hero>
       <p class="creator-eyebrow">Fursay printable packs</p>
       <h1>Printable story packs for busy parents</h1>
-      <p>Choose Koko or Nour, get the free story pack first, and join the waitlist for a future printable PDF pack. Paid access is not open yet, and this page will not charge you.</p>
-      <div class="product-trust-strip" aria-label="Product waitlist status">
+      <p>Choose Koko or Nour, download the free sample first, and watch stories on YouTube. Paid access is not open yet, and this page will not charge you.</p>
+      <div class="product-trust-strip" aria-label="Product sample status">
         <span>No payment today</span>
         <span>Free story pack first</span>
-        <span>Interest list only</span>
+        <span>Watch on YouTube</span>
       </div>
     </header>
     <section class="creator-kit-safety" data-product-readiness-summary>
-      <h2>How the waitlist works</h2>
+      <h2>How the free samples work</h2>
       <div class="product-step-grid">
         <article>
           <h3>1. Pick a story world</h3>
           <p>Koko focuses on English feelings practice. Nour focuses on Chinese words with Arabic parent prompts.</p>
         </article>
         <article>
-          <h3>2. Receive the free pack first</h3>
-          <p>The signup opens the existing story-pack form, so families can try the learning rhythm before any paid product exists.</p>
+          <h3>2. Download the free sample first</h3>
+          <p>Try the free printable sample right away, so families can test the learning rhythm before any paid product exists.</p>
         </article>
         <article>
-          <h3>3. Get notified only if it opens</h3>
-          <p>If enough families show interest, Fursay will publish clear pricing, support, and refund details before any payment step.</p>
+          <h3>3. Watch stories on YouTube</h3>
+          <p>Watch <a href="https://www.youtube.com/@KokosForest" target="_blank" rel="noopener">Koko on YouTube</a> or <a href="https://www.youtube.com/@ArabicKidsChinese" target="_blank" rel="noopener">Nour on YouTube</a> anytime.</p>
         </article>
       </div>
     </section>
@@ -3667,11 +3671,11 @@ ${samplePreviews}
       ${productValidationPublicActions(nextHandoff, {
         preview: "Open the sample preview",
         download: "Download the free PDF sample",
-        interest: "Notify me after previewing the sample",
+        interest: "Watch on YouTube",
         story: "Get the free story pack",
         note: nextHandoff.checkoutBlockedReason || "Checkout stays disabled during interest validation.",
       })}
-      <p>No payment link, price promise, or checkout provider is active. The next decision depends on product info clicks, waitlist clicks, and at least one real subscriber signal.</p>
+      <p>No payment link, price promise, or checkout provider is active. Full packs are not yet available; families can download the free sample and watch on YouTube.</p>
     </section>
 ${products}
     <section class="creator-kit-safety" data-product-readiness-gate>
@@ -3685,15 +3689,15 @@ ${products}
       <div class="creator-copy-blocks">
         <article>
           <h3>Will I pay today?</h3>
-          <p>No. The waitlist only records interest and opens the free story-pack signup.</p>
+          <p>No. Free samples are direct downloads and full packs are not yet available.</p>
         </article>
         <article>
           <h3>What will I receive now?</h3>
-          <p>You can join the story pack list and choose Koko, Nour, or both inside the signup form.</p>
+          <p>You can download the free Koko or Nour sample PDF and watch stories on YouTube.</p>
         </article>
         <article>
           <h3>When will the paid packs open?</h3>
-          <p>Only after enough families click, subscribe, and ask for printable practice. The product may stay waitlist-only if interest is too low.</p>
+          <p>Full packs are not yet available. In the meantime, families can use the free samples and watch on YouTube.</p>
         </article>
         <article>
           <h3>Can I cancel later?</h3>
@@ -3726,7 +3730,7 @@ function zhProductCopy(product) {
   if (product.pack === "noor") {
     return {
       eyebrow: "努爾 3 分鐘學習單",
-      label: "努爾 3 分鐘中文學習單等候名單",
+      label: "努爾 3 分鐘中文學習單",
       audience: "給想用阿語家長提示，陪孩子做一點點中文練習的家庭。",
       outcome: "從一個短故事開始，練三個中文詞、看拼音、用阿語提示完成一個 3 分鐘小活動。",
       format: "可列印 PDF 學習單，包含拼音、阿語家長提示，以及一個 3 分鐘活動。",
@@ -3736,16 +3740,16 @@ function zhProductCopy(product) {
         "一個 3 分鐘親子小活動",
       ],
       validationAudience: "想用阿語提示建立一個很短中文練習節奏的家庭。",
-      validationNextDecision: "只有在努爾等候名單點擊與至少一個真實訂閱信號出現後，才會製作 3 分鐘學習單樣張。",
+      validationNextDecision: "完整產品尚未推出；現在可下載免費學習單樣本，並前往 YouTube 觀看努爾故事。",
       previewLabel: "預覽免費努爾學習單樣張",
-      bridge: "/zh/arabic?subscribe=noor&utm_source=zh_products&utm_medium=site&utm_campaign=noor_story_funnel&utm_content=product_page_sample",
+      bridge: "/zh/arabic?utm_source=zh_products&utm_medium=site&utm_campaign=noor_story_funnel&utm_content=product_page_sample",
       bridgeLabel: "先領免費努爾故事包",
-      button: "加入努爾等候名單",
+      button: "前往 Nour YouTube 觀看",
     };
   }
   return {
     eyebrow: "叩叩英文可列印包",
-    label: "叩叩可列印故事包等候名單",
+    label: "叩叩可列印故事包",
     audience: "給想在短故事後，陪孩子練英文情緒詞與畫畫活動的華語家庭。",
     outcome: "把一集叩叩故事變成一張安靜的親子練習頁：情緒詞、故事提示、孩子可以畫下來的空間。",
     format: "可列印 PDF 頁面，包含故事提示、情緒詞練習，以及親子畫畫活動。",
@@ -3755,11 +3759,11 @@ function zhProductCopy(product) {
       "親子畫畫活動",
     ],
     validationAudience: "想在叩叩故事後陪孩子練英文情緒詞的華語家庭。",
-    validationNextDecision: "只有在叩叩等候名單點擊與至少一個真實訂閱信號出現後，才會製作 3 頁可列印樣張。",
+    validationNextDecision: "完整產品尚未推出；現在可下載免費可列印樣本，並前往 YouTube 觀看叩叩故事。",
     previewLabel: "預覽免費叩叩可列印樣張",
-    bridge: "/zh/koko?subscribe=koko&utm_source=zh_products&utm_medium=site&utm_campaign=koko_story_funnel&utm_content=product_page_sample",
+    bridge: "/zh/koko?utm_source=zh_products&utm_medium=site&utm_campaign=koko_story_funnel&utm_content=product_page_sample",
     bridgeLabel: "先領免費叩叩故事包",
-    button: "加入叩叩等候名單",
+    button: "前往 Koko YouTube 觀看",
   };
 }
 
@@ -3790,7 +3794,7 @@ function writeZhProductsPage(siteDir) {
           <h2>${escapeHtml(copy.label)}</h2>
           <p>${escapeHtml(copy.audience)}</p>
           <p>${escapeHtml(copy.outcome)}</p>
-          <p><strong>今天不會收費。</strong> 只有在你想收到未來測試通知時，才需要加入等候名單。</p>
+          <p><strong>今天不會收費。</strong> 完整產品尚未推出，歡迎先下載免費樣本並前往 YouTube 觀看。</p>
         </div>
         <div class="creator-copy-blocks">
           <article>
@@ -3806,7 +3810,7 @@ function writeZhProductsPage(siteDir) {
           <article data-product-validation-plan="${escapeHtml(product.id)}">
             <h3>我們先觀察什麼</h3>
             <p>${escapeHtml(copy.validationAudience || product.validationPlan?.audience || copy.audience)}</p>
-            <p>付費版本開放前，我們會先看產品頁點擊、等候名單點擊，以及真實故事包訂閱信號。</p>
+            <p>付費版本尚未開放；目前提供免費樣本下載與 YouTube 故事頻道。</p>
             <p>${escapeHtml(copy.validationNextDecision || product.validationPlan?.nextDecision || "只有在看得到真實家庭需求後，才會製作測試樣張。")}</p>
           </article>
         </div>
@@ -3824,13 +3828,13 @@ function writeZhProductsPage(siteDir) {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Fursay 親子可列印故事包等候名單</title>
-  <meta name="description" content="加入 Fursay 叩叩可列印故事包與努爾 3 分鐘中文學習單等候名單。先看免費 PDF 樣張並領免費故事包，付費版本尚未開放，今天不會收費。">
+  <title>Fursay 親子可列印故事包免費樣本</title>
+  <meta name="description" content="探索 Fursay 叩叩可列印故事包與努爾 3 分鐘中文學習單免費樣本，並前往 YouTube 觀看故事。付費版本尚未開放，今天不會收費。">
   <meta name="theme-color" content="#4CAF7D">
   <link rel="canonical" href="https://fursay.com/zh/products">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <meta property="og:title" content="Fursay 親子可列印故事包等候名單">
-  <meta property="og:description" content="先領免費故事包，再加入叩叩或努爾可列印包等候名單。今天不會收費。">
+  <meta property="og:title" content="Fursay 親子可列印故事包免費樣本">
+  <meta property="og:description" content="先下載免費樣本，並前往 YouTube 觀看叩叩與努爾故事。今天不會收費。">
   <meta property="og:url" content="https://fursay.com/zh/products">
   <meta property="og:image" content="https://fursay.com/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -3840,8 +3844,8 @@ function writeZhProductsPage(siteDir) {
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:locale:alternate" content="ar_SA">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Fursay 親子可列印故事包等候名單">
-  <meta name="twitter:description" content="加入叩叩或努爾可列印包等候名單。先領免費故事包，今天不會收費。">
+  <meta name="twitter:title" content="Fursay 親子可列印故事包免費樣本">
+  <meta name="twitter:description" content="免費下載叩叩與努爾可列印樣本，並前往 YouTube 觀看故事。今天不會收費。">
   <meta name="twitter:image" content="https://fursay.com/og-image.png">
   <meta name="twitter:image:alt" content="Fursay 親子雙語故事世界">
   <link rel="alternate" hreflang="en" href="https://fursay.com/products">
@@ -3860,14 +3864,14 @@ function writeZhProductsPage(siteDir) {
       <p class="creator-eyebrow">Fursay 親子可列印包</p>
       <h1>先領免費故事包，再決定是否想要可列印練習</h1>
       <p>叩叩適合英文情緒詞陪讀，努爾適合阿語家庭做 3 分鐘中文練習。付費版本尚未開放，這個頁面不會收費。</p>
-      <div class="product-trust-strip" aria-label="產品等候狀態">
+      <div class="product-trust-strip" aria-label="產品樣本狀態">
         <span>今天不會收費</span>
-        <span>先領免費故事包</span>
-        <span>只收集興趣信號</span>
+        <span>免費樣本直接下載</span>
+        <span>前往 YouTube 觀看</span>
       </div>
     </header>
     <section class="creator-kit-safety" data-product-readiness-summary>
-      <h2>等候名單怎麼運作</h2>
+      <h2>免費樣本怎麼使用</h2>
       <div class="product-step-grid">
         <article>
           <h3>1. 選一個故事世界</h3>
@@ -3896,11 +3900,11 @@ function writeZhProductsPage(siteDir) {
           <p>適合需要阿語提示與拼音輔助的家庭。學習單會用一個中文詞、一句阿語家長提示和一個很短的動作活動，幫孩子把中文帶回家庭日常。</p>
         </article>
         <article>
-          <h3>為什麼先等候名單</h3>
-          <p>目前只觀察樣張預覽、PDF 下載、產品興趣點擊和故事包訂閱信號。沒有價格、付款連結或 checkout；若未來要開放付費版本，會先公開支援與退款說明。</p>
+          <h3>完整產品尚未推出</h3>
+          <p>目前提供免費樣張預覽、PDF 直接下載與 YouTube 故事頻道。沒有價格、付款連結或 checkout。</p>
         </article>
       </div>
-      <p>如果你只是想先試用，不需要加入任何付費流程。建議先打開免費樣張，確認活動長度是否適合你家的晚間節奏，再領免費故事包。等候名單的用途是幫我們判斷哪一種格式值得繼續製作：更多 Koko 情緒詞可列印頁，或更多 Nour 拼音與阿語提示學習單。</p>
+      <p>如果你只是想先試用，不需要加入任何付費流程。建議先打開免費樣張，確認活動長度是否適合你家的晚間節奏，並搭配 YouTube 頻道陪孩子共讀。</p>
     </section>
     <section class="creator-kit-safety" data-product-sample-previews>
       <h2>免費樣張預覽</h2>
@@ -3916,7 +3920,7 @@ ${samplePreviews}
       ${productValidationPublicActions(nextHandoff, {
         preview: "打開樣張預覽",
         download: "下載免費 PDF 樣張",
-        interest: "看完樣張後通知我",
+        interest: "前往 YouTube 觀看",
         story: "領取免費故事包",
         note: "付款與 checkout 維持關閉，直到產品興趣點擊與至少一個訂閱信號可被檢視。",
       })}
@@ -3934,15 +3938,15 @@ ${products}
       <div class="creator-copy-blocks">
         <article>
           <h3>今天會收費嗎？</h3>
-          <p>不會。等候名單只用來記錄興趣，並開啟免費故事包訂閱表單。</p>
+          <p>不會。所有免費樣本皆可直接下載，完整產品尚未推出。</p>
         </article>
         <article>
           <h3>現在會收到什麼？</h3>
-          <p>你可以加入故事包名單，並在表單裡選擇叩叩、努爾或兩者都要。</p>
+          <p>你可以免費下載叩叩或努爾的 PDF 樣本，並前往 YouTube 觀看故事影片。</p>
         </article>
         <article>
           <h3>什麼時候會開放付費包？</h3>
-          <p>只有在足夠家庭點擊、訂閱並表示需要可列印練習後才會開放；如果需求不足，產品會維持等候名單。</p>
+          <p>完整產品尚未推出；歡迎先使用免費樣本與 YouTube 故事頻道。</p>
         </article>
         <article>
           <h3>之後可以取消嗎？</h3>
@@ -3956,7 +3960,7 @@ ${products}
       <button class="modal-close" data-close-subscribe aria-label="關閉">&times;</button>
       <span class="modal-emoji">📬</span>
       <div class="modal-title">加入故事包名單</div>
-      <p class="modal-sub">選擇叩叩或努爾，收到故事包與未來測試通知。今天不會收費。</p>
+      <p class="modal-sub">選擇叩叩或努爾，下載免費故事樣本。今天不會收費。</p>
       <form id="subscribeForm"><div class="hp-field" aria-hidden="true"><label for="sub-website">Website</label><input type="text" id="sub-website" name="website" tabindex="-1" autocomplete="off"></div>
         <div class="modal-field"><label for="modalEmail">電子郵件 *</label><input type="email" id="modalEmail" placeholder="your@email.com" required></div>
         <div class="modal-field"><label>我有興趣</label><div class="modal-checks"><label class="modal-check"><input type="checkbox" name="groups" value="koko"><span class="check-dot"></span>叩叩森林英文故事</label><label class="modal-check"><input type="checkbox" name="groups" value="noor"><span class="check-dot"></span>努爾阿語中文故事</label></div></div>
@@ -3998,7 +4002,7 @@ function writeArProductsPage(siteDir) {
           <h2>${escapeHtml(copy.label)}</h2>
           <p>${escapeHtml(copy.audience)}</p>
           <p>${escapeHtml(copy.outcome)}</p>
-          <p><strong>لا دفع اليوم.</strong> انضموا فقط إذا أردتم إشعارا عند جاهزية نسخة اختبارية.</p>
+          <p><strong>لا دفع اليوم.</strong> المنتج الكامل غير متاح بعد — شاهدوا القصص على يوتيوب.</p>
         </div>
         <div class="creator-copy-blocks">
           <article>
@@ -4014,7 +4018,7 @@ function writeArProductsPage(siteDir) {
           <article data-product-validation-plan="${escapeHtml(product.id)}">
             <h3>ما الذي نقيسه أولا؟</h3>
             <p>${escapeHtml(copy.validationAudience || product.validationPlan?.audience || copy.audience)}</p>
-            <p>قبل فتح أي نسخة مدفوعة، نراقب زيارات صفحة المنتج، نقرات قائمة الانتظار، وإشارات الاشتراك الحقيقية.</p>
+            <p>النسخة المدفوعة غير متاحة بعد؛ يمكنكم تحميل العينات المجانية ومشاهدة القصص على يوتيوب.</p>
             <p>${escapeHtml(copy.validationNextDecision || product.validationPlan?.nextDecision || "لن نجهز عينة اختبارية إلا بعد ظهور اهتمام حقيقي من العائلات.")}</p>
           </article>
         </div>
@@ -4032,13 +4036,13 @@ function writeArProductsPage(siteDir) {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>قائمة انتظار حزم Fursay القابلة للطباعة</title>
-  <meta name="description" content="انضموا إلى قائمة انتظار حزمة كوكو القابلة للطباعة أو ورقة نور في 3 دقائق. ابدؤوا بالحزمة المجانية أولا؛ النسخة المدفوعة غير مفتوحة ولا دفع اليوم.">
+  <title>عينات حزم Fursay القابلة للطباعة</title>
+  <meta name="description" content="اكتشفوا عينات حزمة كوكو القابلة للطباعة وورقة نور في 3 دقائق وشاهدوا القصص على يوتيوب. النسخة المدفوعة غير مفتوحة ولا دفع اليوم.">
   <meta name="theme-color" content="#4CAF7D">
   <link rel="canonical" href="https://fursay.com/ar/products">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <meta property="og:title" content="قائمة انتظار حزم Fursay القابلة للطباعة">
-  <meta property="og:description" content="ابدؤوا بالحزمة المجانية، ثم انضموا إلى قائمة انتظار كوكو أو نور. لا دفع اليوم.">
+  <meta property="og:title" content="عينات حزم Fursay القابلة للطباعة">
+  <meta property="og:description" content="حمّلوا العينات المجانية وشاهدوا قصص كوكو ونور على يوتيوب. لا دفع اليوم.">
   <meta property="og:url" content="https://fursay.com/ar/products">
   <meta property="og:image" content="https://fursay.com/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -4048,8 +4052,8 @@ function writeArProductsPage(siteDir) {
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:locale:alternate" content="zh_TW">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="قائمة انتظار حزم Fursay القابلة للطباعة">
-  <meta name="twitter:description" content="انضموا إلى قائمة انتظار كوكو أو نور. الحزمة المجانية أولا، ولا دفع اليوم.">
+  <meta name="twitter:title" content="عينات حزم Fursay القابلة للطباعة">
+  <meta name="twitter:description" content="اكتشفوا عينات كوكو ونور وشاهدوا القصص على يوتيوب. لا دفع اليوم.">
   <meta name="twitter:image" content="https://fursay.com/og-image.png">
   <meta name="twitter:image:alt" content="عالم قصص Fursay للعائلات">
   <link rel="alternate" hreflang="en" href="https://fursay.com/products">
@@ -4068,14 +4072,14 @@ function writeArProductsPage(siteDir) {
       <p class="creator-eyebrow">حزم Fursay القابلة للطباعة</p>
       <h1>ابدؤوا بالحزمة المجانية، ثم قرروا إن كنتم تريدون ورقة قابلة للطباعة</h1>
       <p>كوكو مناسب لتدريب كلمات المشاعر بالإنجليزية، ونور مناسب لعائلات عربية تريد تجربة صينية قصيرة. النسخة المدفوعة غير مفتوحة، وهذه الصفحة لا تجمع أي دفع.</p>
-      <div class="product-trust-strip" aria-label="حالة قائمة انتظار المنتج">
+      <div class="product-trust-strip" aria-label="حالة عينات المنتجات">
         <span>لا دفع اليوم</span>
         <span>الحزمة المجانية أولا</span>
-        <span>قائمة اهتمام فقط</span>
+        <span>شاهدوا على يوتيوب</span>
       </div>
     </header>
     <section class="creator-kit-safety" data-product-readiness-summary>
-      <h2>كيف تعمل قائمة الانتظار؟</h2>
+      <h2>كيف تعمل العينات المجانية؟</h2>
       <div class="product-step-grid">
         <article>
           <h3>1. اختاروا عالم القصة</h3>
@@ -4105,7 +4109,7 @@ ${samplePreviews}
       ${productValidationPublicActions(nextHandoff, {
         preview: "افتحوا معاينة العينة",
         download: "نزّلوا عينة PDF المجانية",
-        interest: "أخبروني بعد مشاهدة العينة",
+        interest: "شاهدوا على يوتيوب",
         story: "احصلوا على حزمة القصة المجانية",
         note: "يبقى الدفع و checkout مغلقين حتى يمكن مراجعة نقرات الاهتمام وإشارة اشتراك واحدة على الأقل.",
       })}
@@ -4123,15 +4127,15 @@ ${products}
       <div class="creator-copy-blocks">
         <article>
           <h3>هل سأدفع اليوم؟</h3>
-          <p>لا. قائمة الانتظار تسجل الاهتمام فقط وتفتح نموذج حزمة القصة المجانية.</p>
+          <p>لا. العينات المجانية متاحة للتنزيل المباشر والنسخة الكاملة غير متاحة بعد.</p>
         </article>
         <article>
           <h3>ماذا سأحصل الآن؟</h3>
-          <p>يمكنكم الانضمام إلى قائمة حزمة القصص واختيار كوكو أو نور أو كليهما داخل النموذج.</p>
+          <p>يمكنكم تحميل عينة كوكو أو نور المجانية ومشاهدة القصص على يوتيوب.</p>
         </article>
         <article>
           <h3>متى تفتح الحزم المدفوعة؟</h3>
-          <p>فقط بعد ظهور اهتمام حقيقي من العائلات. قد تبقى الصفحة قائمة انتظار إذا كان الطلب منخفضا.</p>
+          <p>النسخة الكاملة غير متاحة بعد. يمكنكم الاستفادة من العينات المجانية وقنوات يوتيوب الآن.</p>
         </article>
         <article>
           <h3>هل يمكنني الإلغاء لاحقا؟</h3>
@@ -4171,7 +4175,7 @@ function samplePageSpec(product) {
       description: "شاهدوا عينة ورقة نور في 3 دقائق: قصة قصيرة، ثلاث كلمات صينية مع Pinyin، توجيه عربي للوالدين، ونشاط عائلي قصير.",
       eyebrow: "عينة مجانية",
       h1: "عينة ورقة نور في 3 دقائق",
-      intro: "هذه معاينة قصيرة لما يمكن أن تصبح عليه ورقة نور بعد أن تنضم عائلات كافية إلى قائمة الاهتمام. جرّبوها كروتين من 3 دقائق: قصة صغيرة، ثلاث كلمات، ونشاط واحد. العينة مجانية، ولا يوجد دفع أو شراء اليوم.",
+      intro: "هذه عينة مجانية قابلة للطباعة لورقة نور. جرّبوها كروتين من 3 دقائق: قصة صغيرة، ثلاث كلمات، ونشاط واحد، وشاهدوا قصص نور على يوتيوب. العينة مجانية، ولا يوجد دفع أو شراء اليوم.",
       sections: [
         ["الصفحة 1", "قصة قصيرة: نور وزيد يبحثان عن الألوان", "ترى نور تفاحة حمراء، وكتابا أزرق، وورقة خضراء. يقول زيد كلمة واحدة في كل مرة، وتكررها نور بهدوء."],
         ["الصفحة 2", "ثلاث كلمات: hong / lan / lv", "红 hong = أحمر، 蓝 lan = أزرق، 绿 lv = أخضر. قولوا الكلمة الصينية مرة واحدة، ثم أشيروا إلى شيء قريب بنفس اللون."],
@@ -4188,11 +4192,11 @@ function samplePageSpec(product) {
       validationCopy: "هذه المعاينة موجودة لاختبار اهتمام العائلات قبل إنشاء منتج مدفوع. لا يوجد سعر أو زر شراء أو رابط دفع في هذه الصفحة.",
       storyCta: "/ar/arabic?subscribe=noor&utm_source=sample_preview&utm_medium=site&utm_campaign=noor_story_funnel&utm_content=noor_worksheet_preview",
       storyCtaLabel: "احصلوا على حزمة نور المجانية",
-      backLabel: "العودة إلى قائمة انتظار المنتجات",
-      trustLabels: ["لا دفع اليوم", "جاهزة للطباعة", "قائمة اهتمام فقط"],
+      backLabel: "العودة إلى صفحة المنتجات والعينات",
+      trustLabels: ["لا دفع اليوم", "جاهزة للطباعة", "عينة مجانية"],
       downloadLabel: "تنزيل عينة PDF",
       printLabel: "طباعة أو Save as PDF",
-      afterPdfInterestLabel: "أخبروني بعد تنزيل أو طباعة العينة",
+      afterPdfInterestLabel: "شاهدوا نور على يوتيوب",
       pdfFollowupTitle: "بعد مشاركة PDF",
       pdfFollowupCopy: "إذا وصلتكم هذه العينة كملف PDF، افتحوا الرابط ثم اضغطوا زر الاهتمام إذا كانت ورقة نور مفيدة لعائلتكم.",
       pdfFollowupUrl: "https://fursay.com/product-samples/noor-worksheet?source_id=noor_pdf_followup_interest&creator=fursay&placement=pdf_sample_followup",
@@ -4204,9 +4208,9 @@ function samplePageSpec(product) {
       modalNote: "لا رسائل مزعجة. يمكن إلغاء الاشتراك في أي وقت.",
       waitlistPack: "noor",
       waitlistSource: "sample_preview_noor_worksheet",
-      waitlistLabel: "أخبروني عندما تصبح ورقة نور التجريبية جاهزة",
-      waitlistNudge: "إذا بدت العينة مناسبة لعائلتكم، اضغطوا الزر لفتح نموذج حزمة القصة المجانية وتسجيل اهتمامكم بالنسخة الكاملة. لا يوجد دفع اليوم.",
-      activityInterestLabel: "نعم، أخبروني عن ورقة نور",
+      waitlistLabel: "شاهدوا نور على يوتيوب",
+      waitlistNudge: "النسخة الكاملة غير متاحة بعد. حمّلوا العينة المجانية وشاهدوا قصص نور على يوتيوب. لا يوجد دفع اليوم.",
+      activityInterestLabel: "شاهدوا نور على يوتيوب",
       activityInterestSource: "sample_activity_interest_noor",
     };
   }
@@ -4218,7 +4222,7 @@ function samplePageSpec(product) {
     description: "Preview the Koko 3-page printable sample: a story moment prompt, three feeling words, and one draw-and-tell activity.",
     eyebrow: "Free sample preview",
     h1: "Koko 3-page printable sample",
-    intro: "This preview shows the kind of printable Fursay may create after enough families join the Koko interest list. It is a sample preview only; paid access is not open.",
+    intro: "This preview shows the free 3-page Koko printable sample. Paid access is not open; watch Koko stories anytime on YouTube.",
     sections: [
       ["Page 1", "Story moment", "Koko pauses in the forest. Ask: What did Koko notice first?"],
       ["Page 2", "Feeling words", "Practice happy, worried, and brave with one small face drawing for each word."],
@@ -4235,7 +4239,7 @@ function samplePageSpec(product) {
     validationCopy: "This preview is here to validate interest before a paid product exists. There is no price, purchase button, or payment link on this page.",
     storyCta: "/koko?subscribe=koko&utm_source=sample_preview&utm_medium=site&utm_campaign=koko_story_funnel&utm_content=koko_printable_preview",
     storyCtaLabel: "Get the free Koko story pack",
-    backLabel: "Back to product waitlists",
+    backLabel: "Back to printable samples",
     trustLabels: ["No payment today", "Print-ready preview", "Interest validation"],
     downloadLabel: "Download PDF sample",
     printLabel: "Print or save as PDF",
@@ -4251,9 +4255,9 @@ function samplePageSpec(product) {
     modalNote: "Direct free download. No account required.",
     waitlistPack: "koko",
     waitlistSource: "sample_preview_koko_printable",
-    waitlistLabel: "I would use this 3-page Koko printable",
-    waitlistNudge: "If this sample fits your family rhythm, click the button to open the free story-pack form and mark Koko printable interest. No payment today.",
-    activityInterestLabel: "Yes, this activity would help us",
+    waitlistLabel: "Watch Koko on YouTube",
+    waitlistNudge: "The full product is not yet available. Download the free sample and watch Koko stories on YouTube. No payment today.",
+    activityInterestLabel: "Watch Koko on YouTube",
     activityInterestSource: "sample_activity_interest_koko",
   };
 }
@@ -4372,7 +4376,7 @@ function productValidationPublicActions(nextHandoff, labels) {
   return `<div class="public-share-actions product-validation-actions" data-product-validation-actions="${escapeHtml(pack)}">
         <a href="${escapeHtml(previewPath)}" data-product-sample-preview="${escapeHtml(pack)}" data-product-info-link="${escapeHtml(pack)}" data-interest-stage="validation_sample_preview" data-signup-source="product_validation_preview_${escapeHtml(pack)}">${escapeHtml(labels.preview)}</a>
         <a href="${escapeHtml(downloadHref)}" data-product-sample-download="${escapeHtml(pack)}" data-product-info-link="${escapeHtml(pack)}" data-interest-stage="validation_pdf_download" data-signup-source="product_validation_pdf_${escapeHtml(pack)}">${escapeHtml(labels.download)}</a>
-        <button class="creator-copy-button product-interest-primary" type="button" data-product-interest="${escapeHtml(pack)}" data-interest-stage="validation_pdf_interest" data-signup-source="product_validation_interest_${escapeHtml(pack)}">${escapeHtml(labels.interest || "Notify me after previewing the sample")}</button>
+        <button class="creator-copy-button product-interest-primary" type="button" data-product-interest="${escapeHtml(pack)}" data-interest-stage="validation_pdf_interest" data-signup-source="product_validation_interest_${escapeHtml(pack)}">${escapeHtml(labels.interest || "Watch on YouTube")}</button>
         <a href="${escapeHtml(storyHref)}">${escapeHtml(labels.story)}</a>
       </div>
       <p class="product-validation-note">${escapeHtml(labels.note)}</p>`;
@@ -4390,7 +4394,7 @@ function writeConversionHealthPage(siteDir) {
     .map((product) => `
             <article class="creator-copy-block">
               <h3>${escapeHtml(product.label)}</h3>
-              <p>Pack: <code>${escapeHtml(product.pack)}</code>. ${escapeHtml(product.format || "Product spec")}. Checkout is disabled; current goal is interest-list validation only.</p>
+              <p>Pack: <code>${escapeHtml(product.pack)}</code>. ${escapeHtml(product.format || "Product spec")}. Checkout is disabled; current goal is interest validation only.</p>
               <p>Planned contents: ${escapeHtml((product.plannedIncludes || []).join(", "))}</p>
               <p>Sample preview: <a href="${escapeHtml(samplePreviewHref(product))}">${escapeHtml(product.samplePreview?.label || "Sample preview")}</a></p>
             </article>`)
@@ -4406,7 +4410,7 @@ function writeConversionHealthPage(siteDir) {
               <dl>
                 ${healthMetric("Product info clicks", minimumSignals.productInfoClicks || 0, "minimum")}
                 ${healthMetric("Sample downloads", minimumSignals.productSampleDownloads || 0, "tracked diagnostic")}
-                ${healthMetric("Waitlist clicks", minimumSignals.productInterestClicks || 0, "minimum")}
+                ${healthMetric("Interest clicks", minimumSignals.productInterestClicks || 0, "minimum")}
                 ${healthMetric("Interest signals", minimumSignals.subscriberSignals || 0, "minimum")}
                 ${healthMetric("Free bridge", clean(plan.freeBridge || "none"))}
               </dl>
@@ -4549,7 +4553,7 @@ ${decisionChecklistCards}
     </section>
     <section class="creator-kit-safety" data-growth-dashboard-section="product-validation">
       <h2>Product validation scoreboard</h2>
-      <p>Paid packs stay disabled until product interest, waitlist clicks, and interest signals meet the validation plan. Social entry points are split by language so families land on the right waitlist page.</p>
+      <p>Paid packs stay disabled until product interest, interest clicks, and interest signals meet the validation plan. Social entry points are split by language so families land on the right product page.</p>
       <p><a href="/monetization-roadmap">Review the monetization roadmap</a> for completed sample previews, disclosure requirements, and locked checkout-provider stages.</p>
       <dl>
         ${healthMetric("Signal report status", validationDashboard.status || "unknown")}
@@ -4639,7 +4643,7 @@ function writeMonetizationRoadmapPage(siteDir) {
   <main class="creator-kit-shell">
     <header class="creator-kit-hero">
       <p class="creator-eyebrow">Fursay monetization roadmap</p>
-      <h1>From interest list to paid product</h1>
+      <h1>From interest validation to paid product</h1>
       <p>This internal roadmap keeps checkout disabled while Fursay validates real family demand for Koko printable packs and Nour 3-minute worksheets.</p>
       <div class="creator-kit-meta">
         <span>Updated ${escapeHtml(roadmap.updatedAt)}</span>
@@ -5015,7 +5019,7 @@ function shareKitLinkRow(title, value, attrs = {}, extra = "") {
 }
 
 function shareKitInterestButton(pack) {
-  const label = pack === "noor" ? "Notify me after sharing the Nour sample" : "Notify me after sharing the Koko sample";
+  const label = pack === "noor" ? "Watch Nour on YouTube" : "Watch Koko on YouTube";
   return `<button type="button" class="creator-copy-button product-interest-primary share-kit-interest-button" data-product-interest="${escapeHtml(pack)}" data-interest-stage="share_kit_after_pdf">${escapeHtml(label)}</button>`;
 }
 
@@ -5137,7 +5141,7 @@ async function main() {
   ensureOutDir(outRoot);
 
   if (args.staticOnly) console.log("Static-only: browser checks will not run; see docs/accessibility-testing.md.");
-  writeReleaseManifest();
+  writeReleaseManifest({ staticOnly: args.staticOnly });
 
   run("node", ["--check", "src/worker.js"]);
   run("node", ["--test", "test/worker-trial-attribution.test.mjs", "test/worker-cache-headers.test.mjs", "test/worker-subscribe.test.mjs", "test/worker-turnstile.test.mjs", "test/turnstile-subscribe-assets.test.mjs", "test/worker-en-redirect.test.mjs", "test/sitemap-dates.test.mjs", "test/sitemap-generation.test.mjs"]);

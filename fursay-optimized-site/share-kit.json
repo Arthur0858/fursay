@@ -1,0 +1,70 @@
+{
+  "site": "Fursay",
+  "origin": "https://fursay.com",
+  "platform": "cloudflare-workers-static-assets",
+  "updatedAt": "2026-12-25",
+  "source": {
+    "branch": "main",
+    "commit": "353792d",
+    "summary": "ci: fix preview verify path"
+  },
+  "purpose": "Public family sharing kit with copy-ready Fursay story-pack links, social share URLs, QR assets, and attribution contract.",
+  "safety": {
+    "subscriptionEndpoint": "/api/subscribe",
+    "smokeSubmitsToMailerLite": false,
+    "linksUseShortlinksWithUtmRedirects": true,
+    "shortlinkManifest": "https://fursay.com/shortlinks.json"
+  },
+  "packs": {
+    "koko": {
+      "title": "Koko English story pack",
+      "audience": "Mandarin-speaking families learning English",
+      "campaign": "koko_story_funnel",
+      "storyWorld": "https://fursay.com/koko",
+      "sampleShortlink": "https://fursay.com/sample/koko",
+      "familyShareShortlink": "https://fursay.com/share/koko",
+      "productSamplePreviewUrl": "https://fursay.com/product-samples/koko-printable?source_id=koko_share_kit_sample_preview&creator=fursay&placement=share_kit_sample_preview",
+      "productSampleDownloadUrl": "https://fursay.com/download/koko-printable-sample?source_id=koko_share_kit_pdf_sample&creator=fursay&placement=share_kit_pdf_sample",
+      "bioShortlink": "https://fursay.com/bio/koko",
+      "creatorShortlink": "https://fursay.com/creator/koko",
+      "whatsappShareUrl": "https://api.whatsapp.com/send?text=Koko%20story%20pack%3A%20https%3A%2F%2Ffursay.com%2Fshare%2Fkoko%3Fref%3Dwhatsapp%26placement%3Ddirect_social_share",
+      "lineShareUrl": "https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Ffursay.com%2Fshare%2Fkoko%3Fref%3Dline%26placement%3Ddirect_social_share",
+      "sampleQrSvg": "https://fursay.com/images/qr/sample-koko.svg",
+      "shareQrSvg": "https://fursay.com/images/qr/share-koko.svg",
+      "familyShareMessage": "Koko's Forest Adventure story pack is ready for family story time: https://fursay.com/share/koko",
+      "bioProfileCopy": "Koko's Forest Adventure: English story packs for Mandarin-speaking families. Start here: https://fursay.com/bio/koko",
+      "shortHeadline": "Get Koko's English story pack",
+      "attribution": {
+        "utm_source": "family_share",
+        "utm_medium": "share",
+        "utm_campaign": "koko_story_funnel",
+        "utm_content": "share_sample_koko"
+      }
+    },
+    "noor": {
+      "title": "Nour 3-minute Chinese story pack",
+      "audience": "Arabic-speaking families learning Chinese",
+      "campaign": "noor_story_funnel",
+      "storyWorld": "https://fursay.com/arabic",
+      "sampleShortlink": "https://fursay.com/sample/noor",
+      "familyShareShortlink": "https://fursay.com/share/noor",
+      "productSamplePreviewUrl": "https://fursay.com/product-samples/noor-worksheet?source_id=noor_share_kit_sample_preview&creator=fursay&placement=share_kit_sample_preview",
+      "productSampleDownloadUrl": "https://fursay.com/download/noor-worksheet-sample?source_id=noor_share_kit_pdf_sample&creator=fursay&placement=share_kit_pdf_sample",
+      "bioShortlink": "https://fursay.com/bio/noor",
+      "creatorShortlink": "https://fursay.com/creator/noor",
+      "whatsappShareUrl": "https://api.whatsapp.com/send?text=%D9%82%D8%B5%D8%A9%20%D9%86%D9%88%D8%B1%20%D8%A7%D9%84%D8%B5%D9%8A%D9%86%D9%8A%D8%A9%20%D9%81%D9%8A%203%20%D8%AF%D9%82%D8%A7%D8%A6%D9%82%3A%20https%3A%2F%2Ffursay.com%2Fshare%2Fnoor%3Fref%3Dwhatsapp%26placement%3Ddirect_social_share",
+      "lineShareUrl": "https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Ffursay.com%2Fshare%2Fnoor%3Fref%3Dline%26placement%3Ddirect_social_share",
+      "sampleQrSvg": "https://fursay.com/images/qr/sample-noor.svg",
+      "shareQrSvg": "https://fursay.com/images/qr/share-noor.svg",
+      "familyShareMessage": "نجرب هذا الأسبوع قصة نور الصينية في 3 دقائق: قصة قصيرة، عبارة صينية مع Pinyin، ونشاط بسيط بين الأهل والطفل. https://fursay.com/share/noor",
+      "bioProfileCopy": "قصة نور الصينية في 3 دقائق للعائلات العربية: قصة قصيرة، عبارة صينية مع Pinyin، ونشاط بسيط. ابدؤوا هنا: https://fursay.com/bio/noor",
+      "shortHeadline": "Get Nour's 3-minute Chinese story pack",
+      "attribution": {
+        "utm_source": "family_share",
+        "utm_medium": "share",
+        "utm_campaign": "noor_story_funnel",
+        "utm_content": "share_sample_noor"
+      }
+    }
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "site": "Fursay",
+  "origin": "https://fursay.com",
+  "platform": "cloudflare-workers-static-assets",
+  "updatedAt": "2026-12-25",
+  "source": {
+    "branch": "main",
+    "commit": "353792d",
+    "summary": "ci: fix preview verify path"
+  },
+  "purpose": "Public social-profile landing page that lets families choose Koko or Nour before opening a tracked story-pack signup path.",
+  "safety": {
+    "subscriptionEndpoint": "/api/subscribe",
+    "smokeSubmitsToMailerLite": false,
+    "primaryLinksUseTrackedShortlinks": true,
+    "manifest": "https://fursay.com/links.json"
+  },
+  "primaryRoute": "https://fursay.com/links",
+  "packs": {
+    "koko": {
+      "title": "Koko English story pack",
+      "description": "English stories and parent prompts for Mandarin-speaking families.",
+      "primaryAction": {
+        "label": "Get Koko's story pack",
+        "url": "https://fursay.com/sample/koko",
+        "pack": "koko",
+        "attribution": {
+          "utm_source": "shortlink",
+          "utm_medium": "direct",
+          "utm_campaign": "koko_story_funnel",
+          "utm_content": "sample_koko"
+        }
+      },
+      "secondaryAction": {
+        "label": "Share Koko with another family",
+        "url": "https://fursay.com/share/koko"
+      },
+      "youtube": "https://www.youtube.com/@KokosForest"
+    },
+    "noor": {
+      "title": "Nour 3-minute Chinese story pack",
+      "description": "Chinese stories with Pinyin support for Arabic-speaking families.",
+      "primaryAction": {
+        "label": "Get Nour's 3-minute pack",
+        "url": "https://fursay.com/sample/noor",
+        "pack": "noor",
+        "attribution": {
+          "utm_source": "shortlink",
+          "utm_medium": "direct",
+          "utm_campaign": "noor_story_funnel",
+          "utm_content": "sample_noor"
+        }
+      },
+      "secondaryAction": {
+        "label": "Share Nour with another family",
+        "url": "https://fursay.com/share/noor"
+      },
+      "youtube": "https://www.youtube.com/@ArabicKidsChinese"
+    }
+  },
+  "operations": {
+    "productInterest": {
+      "label": "Printable and worksheet packs",
+      "url": "https://fursay.com/products?utm_source=links&utm_medium=social_profile&utm_campaign=product_interest_validation&utm_content=links_product_interest"
+    },
+    "zhProductInterest": {
+      "label": "繁中免費故事樣本",
+      "url": "https://fursay.com/zh/products?utm_source=links&utm_medium=social_profile&utm_campaign=product_interest_validation&utm_content=links_zh_product_interest"
+    },
+    "arProductInterest": {
+      "label": "عينات وحزم قصص Fursay",
+      "url": "https://fursay.com/ar/products?utm_source=links&utm_medium=social_profile&utm_campaign=product_interest_validation&utm_content=links_ar_product_interest"
+    },
+    "shareKit": {
+      "label": "Share kit",
+      "url": "https://fursay.com/share-kit"
+    },
+    "creatorKit": {
+      "label": "Creator kit",
+      "url": "https://fursay.com/creator-kit"
+    },
+    "trafficLaunchKit": {
+      "label": "Traffic launch kit",
+      "url": "https://fursay.com/traffic-launch"
+    },
+    "deployReadiness": {
+      "label": "Deploy readiness",
+      "url": "https://fursay.com/deploy-readiness"
+    }
+  }
+}

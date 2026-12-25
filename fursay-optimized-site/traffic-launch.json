@@ -1,0 +1,354 @@
+{
+  "site": "Fursay",
+  "origin": "https://fursay.com",
+  "platform": "cloudflare-workers-static-assets",
+  "updatedAt": "2026-12-25",
+  "source": {
+    "branch": "main",
+    "commit": "353792d",
+    "summary": "ci: fix preview verify path"
+  },
+  "purpose": "Public launch checklist for moving each Fursay story pack through YouTube, social, newsletter, family share, and QR placements with tracked links.",
+  "safety": {
+    "subscriptionEndpoint": "/api/subscribe",
+    "smokeSubmitsToMailerLite": false,
+    "linksUseShortlinksWithUtmRedirects": true,
+    "creatorKitManifest": "https://fursay.com/creator-kit.json",
+    "shareKitManifest": "https://fursay.com/share-kit.json",
+    "shortlinkManifest": "https://fursay.com/shortlinks.json"
+  },
+  "activationSprints": {
+    "noorFirstSubscriber": {
+      "pack": "noor",
+      "status": "subscriber_signal_needed",
+      "windowDays": 7,
+      "goal": "Get the first real Nour audience signal without launching outreach or enabling checkout.",
+      "successMetric": "at_least_one_noor_subscribe_submit_success",
+      "primaryLink": "https://fursay.com/share/noor?source_id=noor_first_subscriber_sprint&creator=fursay&placement=family_share",
+      "sampleLink": "https://fursay.com/sample/noor?source_id=noor_first_subscriber_sprint&creator=fursay&placement=sample_followup",
+      "worksheetPreview": "https://fursay.com/product-samples/noor-worksheet?source_id=noor_first_subscriber_sprint&creator=fursay&placement=worksheet_preview",
+      "copy": "Trying a tiny Arabic-Chinese routine with kids this week.\nFree Nour 3-minute story pack: https://fursay.com/share/noor?source_id=noor_first_subscriber_sprint&creator=fursay&placement=family_share\nOne story, one Chinese phrase with Pinyin, and one parent-child activity.",
+      "localizedCopy": {
+        "ar": "نجرب هذا الأسبوع روتيناً صغيراً للأطفال: قصة نور الصينية في 3 دقائق.\nالحزمة المجانية: https://fursay.com/share/noor?source_id=noor_first_subscriber_sprint&creator=fursay&placement=family_share\nفيها قصة قصيرة، عبارة صينية مع Pinyin، ونشاط بسيط بين الأهل والطفل.",
+        "en": "Trying a tiny Arabic-Chinese routine with kids this week.\nFree Nour 3-minute story pack: https://fursay.com/share/noor?source_id=noor_first_subscriber_sprint&creator=fursay&placement=family_share\nOne story, one Chinese phrase with Pinyin, and one parent-child activity."
+      },
+      "copyVariants": [
+        {
+          "id": "parent_group",
+          "label": "Parent group post",
+          "placement": "parent_group",
+          "link": "https://fursay.com/share/noor?source_id=noor_first_subscriber_sprint_parent_group&creator=fursay&placement=parent_group",
+          "localizedCopy": {
+            "ar": "نجرب هذا الأسبوع روتيناً صغيراً للأطفال: قصة نور الصينية في 3 دقائق.\nالحزمة المجانية: https://fursay.com/share/noor?source_id=noor_first_subscriber_sprint_parent_group&creator=fursay&placement=parent_group\nفيها قصة قصيرة، عبارة صينية مع Pinyin، ونشاط بسيط بين الأهل والطفل."
+          },
+          "copy": "Trying a tiny Arabic-Chinese routine with kids this week.\nFree Nour 3-minute story pack: https://fursay.com/share/noor?source_id=noor_first_subscriber_sprint_parent_group&creator=fursay&placement=parent_group\nIt is short: one story, one Chinese phrase with Pinyin, and one parent-child activity."
+        },
+        {
+          "id": "direct_dm",
+          "label": "Direct family DM",
+          "placement": "direct_dm",
+          "link": "https://fursay.com/share/noor?source_id=noor_first_subscriber_sprint_direct_dm&creator=fursay&placement=direct_dm",
+          "localizedCopy": {
+            "ar": "تذكرت أن عائلتكم قد تحب تجربة قصة نور القصيرة.\nحزمة عربية-صينية مجانية في 3 دقائق: https://fursay.com/share/noor?source_id=noor_first_subscriber_sprint_direct_dm&creator=fursay&placement=direct_dm\nلا يوجد دفع. نريد فقط معرفة إن كانت هذه الطريقة مفيدة للعائلات."
+          },
+          "copy": "I thought your family might like this tiny Nour story pack.\nFree 3-minute Arabic-Chinese story pack: https://fursay.com/share/noor?source_id=noor_first_subscriber_sprint_direct_dm&creator=fursay&placement=direct_dm\nNo payment. It just helps test whether families want this kind of bilingual routine."
+        },
+        {
+          "id": "worksheet_followup",
+          "label": "Worksheet follow-up",
+          "placement": "worksheet_followup",
+          "link": "https://fursay.com/product-samples/noor-worksheet?source_id=noor_first_subscriber_sprint_worksheet_followup&creator=fursay&placement=worksheet_followup",
+          "storyLink": "https://fursay.com/share/noor?source_id=noor_first_subscriber_sprint_worksheet_followup_story&creator=fursay&placement=worksheet_followup_story",
+          "localizedCopy": {
+            "ar": "هذه معاينة ورقة نور التي ذكرتها.\nالمعاينة: https://fursay.com/product-samples/noor-worksheet?source_id=noor_first_subscriber_sprint_worksheet_followup&creator=fursay&placement=worksheet_followup\nإذا كانت مفيدة، ابدؤوا من حزمة القصة المجانية هنا: https://fursay.com/share/noor?source_id=noor_first_subscriber_sprint_worksheet_followup_story&creator=fursay&placement=worksheet_followup_story"
+          },
+          "copy": "Here is the Nour worksheet preview I mentioned.\nPreview: https://fursay.com/product-samples/noor-worksheet?source_id=noor_first_subscriber_sprint_worksheet_followup&creator=fursay&placement=worksheet_followup\nIf it feels useful, the free story pack starts here: https://fursay.com/share/noor?source_id=noor_first_subscriber_sprint_worksheet_followup_story&creator=fursay&placement=worksheet_followup_story"
+        },
+        {
+          "id": "pdf_sample_followup",
+          "label": "PDF sample follow-up",
+          "placement": "pdf_sample_followup",
+          "link": "https://fursay.com/download/noor-worksheet-sample?source_id=noor_first_subscriber_sprint_pdf_sample_followup&creator=fursay&placement=pdf_sample_followup",
+          "storyLink": "https://fursay.com/share/noor?source_id=noor_first_subscriber_sprint_pdf_sample_story&creator=fursay&placement=pdf_sample_story",
+          "localizedCopy": {
+            "ar": "هذه عينة PDF قابلة للطباعة من نور.\nالتحميل: https://fursay.com/download/noor-worksheet-sample?source_id=noor_first_subscriber_sprint_pdf_sample_followup&creator=fursay&placement=pdf_sample_followup\nإذا كان نشاط 3 دقائق مناسباً لكم، ابدؤوا من حزمة قصة نور المجانية هنا: https://fursay.com/share/noor?source_id=noor_first_subscriber_sprint_pdf_sample_story&creator=fursay&placement=pdf_sample_story"
+          },
+          "copy": "Here is the printable Nour PDF sample.\nDownload: https://fursay.com/download/noor-worksheet-sample?source_id=noor_first_subscriber_sprint_pdf_sample_followup&creator=fursay&placement=pdf_sample_followup\nIf the 3-minute activity feels useful, the free Nour story pack starts here: https://fursay.com/share/noor?source_id=noor_first_subscriber_sprint_pdf_sample_story&creator=fursay&placement=pdf_sample_story"
+        }
+      ],
+      "dailyPlan": [
+        {
+          "day": 1,
+          "label": "Parent group seed",
+          "action": "Post the parent-group copy in one warm Arabic-speaking parent group.",
+          "link": "https://fursay.com/share/noor?source_id=noor_first_subscriber_sprint_parent_group&creator=fursay&placement=parent_group",
+          "reportQuery": "noor_growth_signals_7d",
+          "expectedSignal": "fursay_subscribe_open_click or fursay_subscribe_submit_success from parent_group."
+        },
+        {
+          "day": 2,
+          "label": "Direct family DM",
+          "action": "Send the direct DM copy to two families who already know the project.",
+          "link": "https://fursay.com/share/noor?source_id=noor_first_subscriber_sprint_direct_dm&creator=fursay&placement=direct_dm",
+          "reportQuery": "noor_growth_signals_7d",
+          "expectedSignal": "A noor direct_dm open, modal open, or submit success signal."
+        },
+        {
+          "day": 3,
+          "label": "Worksheet preview follow-up",
+          "action": "Use the worksheet preview only with families who ask what is inside.",
+          "link": "https://fursay.com/product-samples/noor-worksheet?source_id=noor_first_subscriber_sprint_worksheet_followup&creator=fursay&placement=worksheet_followup",
+          "followupLink": "https://fursay.com/share/noor?source_id=noor_first_subscriber_sprint_worksheet_followup_story&creator=fursay&placement=worksheet_followup_story",
+          "reportQuery": "page_intent_7d",
+          "expectedSignal": "A sample preview or product info click before the story-pack link."
+        },
+        {
+          "day": 4,
+          "label": "Printable PDF follow-up",
+          "action": "Share the PDF sample when a parent asks for printable or offline material.",
+          "link": "https://fursay.com/download/noor-worksheet-sample?source_id=noor_first_subscriber_sprint_pdf_sample_followup&creator=fursay&placement=pdf_sample_followup",
+          "followupLink": "https://fursay.com/share/noor?source_id=noor_first_subscriber_sprint_pdf_sample_story&creator=fursay&placement=pdf_sample_story",
+          "reportQuery": "noor_growth_signals_7d",
+          "expectedSignal": "A pdf_sample_followup event followed by a story-pack visit."
+        },
+        {
+          "day": 5,
+          "label": "Repeat best response",
+          "action": "Repeat the highest-response placement once; do not add price or checkout copy.",
+          "link": "https://fursay.com/share/noor?source_id=noor_first_subscriber_sprint&creator=fursay&placement=family_share",
+          "reportQuery": "event_totals_7d",
+          "expectedSignal": "More Nour audience opens without payment-link exposure."
+        },
+        {
+          "day": 6,
+          "label": "Check first signal",
+          "action": "Run the event report and look for one Nour submit success or clear product-interest signal.",
+          "link": "https://fursay.com/conversion-health",
+          "reportQuery": "noor_growth_signals_7d",
+          "expectedSignal": "at_least_one_noor_subscribe_submit_success or a clear follow-up request."
+        },
+        {
+          "day": 7,
+          "label": "Decision checkpoint",
+          "action": "Keep Nour in safe wait if there is no audience signal; otherwise prepare an outreach readiness review.",
+          "link": "https://fursay.com/traffic-launch",
+          "reportQuery": "subscribe_funnel_by_pack_7d",
+          "expectedSignal": "subscriber_signal_received or safe_wait_subscriber_empty remains explicit."
+        }
+      ],
+      "checklist": [
+        "Share the family link with 3 Arabic-speaking parent groups or families.",
+        "Use the sample link only as a follow-up when someone asks what is inside.",
+        "Use the PDF sample link when a parent asks for something printable or offline.",
+        "Keep the worksheet preview interest-only; do not mention payment or price.",
+        "Review noor_growth_signals_7d after Cloudflare Analytics credentials are enabled."
+      ]
+    }
+  },
+  "packs": {
+    "koko": {
+      "title": "Koko English story pack",
+      "campaign": "koko_story_funnel",
+      "audience": "Mandarin-speaking families learning English",
+      "primaryGoal": "weekly_story_pack_subscribe",
+      "storyWorld": "https://fursay.com/koko",
+      "sampleShortlink": "https://fursay.com/sample/koko",
+      "shareShortlink": "https://fursay.com/share/koko",
+      "creatorShortlink": "https://fursay.com/creator/koko",
+      "shareKit": "https://fursay.com/share-kit",
+      "creatorKit": "https://fursay.com/creator-kit",
+      "sourceIdExample": "koko_ep001",
+      "channels": [
+        {
+          "channel": "youtube_description",
+          "label": "YouTube description",
+          "link": "https://fursay.com/creator/koko/youtube",
+          "linkTemplate": "https://fursay.com/creator/koko/youtube?source_id={episode_or_post_id}&creator=fursay&placement=youtube_description",
+          "exampleUrl": "https://fursay.com/creator/koko/youtube?source_id=koko_ep001&creator=fursay&placement=youtube_description",
+          "copy": "Get Koko's free English story pack: https://fursay.com/creator/koko/youtube",
+          "publishCopyTemplate": "Get Koko's free English story pack: https://fursay.com/creator/koko/youtube?source_id={episode_or_post_id}&creator=fursay&placement=youtube_description",
+          "checkpoint": "Paste under the episode description and confirm the shortlink opens a preselected signup modal.",
+          "attribution": {
+            "utm_source": "youtube",
+            "utm_medium": "description",
+            "utm_campaign": "koko_story_funnel",
+            "utm_content": "creator_kit_youtube"
+          }
+        },
+        {
+          "channel": "social_profile",
+          "label": "Social caption or profile",
+          "link": "https://fursay.com/creator/koko/social",
+          "linkTemplate": "https://fursay.com/creator/koko/social?source_id={episode_or_post_id}&creator=fursay&placement=social_profile",
+          "exampleUrl": "https://fursay.com/creator/koko/social?source_id=koko_ep001&creator=fursay&placement=social_profile",
+          "copy": "Get Koko's English story pack. Preview this week's family story pack: https://fursay.com/creator/koko/social",
+          "publishCopyTemplate": "Get Koko's English story pack. Preview this week's family story pack: https://fursay.com/creator/koko/social?source_id={episode_or_post_id}&creator=fursay&placement=social_profile",
+          "checkpoint": "Use for profile copy or a post caption, then verify the redirect keeps the social attribution.",
+          "attribution": {
+            "utm_source": "social",
+            "utm_medium": "profile",
+            "utm_campaign": "koko_story_funnel",
+            "utm_content": "creator_kit_social"
+          }
+        },
+        {
+          "channel": "newsletter_email",
+          "label": "Outreach blurb",
+          "link": "https://fursay.com/creator/koko/newsletter",
+          "linkTemplate": "https://fursay.com/creator/koko/newsletter?source_id={episode_or_post_id}&creator=fursay&placement=newsletter_email",
+          "exampleUrl": "https://fursay.com/creator/koko/newsletter?source_id=koko_ep001&creator=fursay&placement=newsletter_email",
+          "copy": "Koko's Forest Adventure story pack is ready for family story time: https://fursay.com/creator/koko/newsletter",
+          "publishCopyTemplate": "Koko's Forest Adventure story pack is ready for family story time: https://fursay.com/creator/koko/newsletter?source_id={episode_or_post_id}&creator=fursay&placement=newsletter_email",
+          "checkpoint": "Place in MailerLite body copy only after the target group has at least one active subscriber.",
+          "attribution": {
+            "utm_source": "newsletter",
+            "utm_medium": "email",
+            "utm_campaign": "koko_story_funnel",
+            "utm_content": "creator_kit_newsletter"
+          }
+        },
+        {
+          "channel": "family_share",
+          "label": "Family share message",
+          "link": "https://fursay.com/share/koko",
+          "linkTemplate": "https://fursay.com/share/koko?source_id={episode_or_post_id}&creator=fursay&placement=family_share",
+          "exampleUrl": "https://fursay.com/share/koko?source_id=koko_ep001&creator=fursay&placement=family_share",
+          "copy": "Koko's Forest Adventure story pack is ready for family story time: https://fursay.com/share/koko",
+          "publishCopyTemplate": "Koko's Forest Adventure story pack is ready for family story time: https://fursay.com/share/koko?source_id={episode_or_post_id}&creator=fursay&placement=family_share",
+          "checkpoint": "Use for parent-to-parent forwarding; add ref and placement only at the social share surface.",
+          "attribution": {
+            "utm_source": "family_share",
+            "utm_medium": "share",
+            "utm_campaign": "koko_story_funnel",
+            "utm_content": "share_sample_koko"
+          }
+        },
+        {
+          "channel": "qr_poster",
+          "label": "QR poster link",
+          "link": "https://fursay.com/images/qr/share-koko.svg",
+          "linkTemplate": "https://fursay.com/share/koko?source_id={episode_or_post_id}&creator=fursay&placement=qr_poster",
+          "exampleUrl": "https://fursay.com/share/koko?source_id=koko_ep001&creator=fursay&placement=qr_poster",
+          "copy": "Koko family share QR: https://fursay.com/share/koko",
+          "publishCopyTemplate": "Koko family share QR: https://fursay.com/share/koko?source_id={episode_or_post_id}&creator=fursay&placement=qr_poster",
+          "checkpoint": "Use the QR SVG in printable or community graphics and keep the shortlink visible nearby.",
+          "attribution": {
+            "utm_source": "family_share",
+            "utm_medium": "share",
+            "utm_campaign": "koko_story_funnel",
+            "utm_content": "share_sample_koko"
+          }
+        }
+      ],
+      "preflightChecklist": [
+        "Open the tracked link once and confirm the expected story world loads.",
+        "Confirm the modal preselects Koko.",
+        "Confirm no smoke test submits to MailerLite.",
+        "Replace {episode_or_post_id} before publishing when the placement has a known video or post ID.",
+        "Use one channel-specific link per placement so attribution stays readable."
+      ]
+    },
+    "noor": {
+      "title": "Nour 3-minute Chinese story pack",
+      "campaign": "noor_story_funnel",
+      "audience": "Arabic-speaking families learning Chinese",
+      "primaryGoal": "weekly_story_pack_subscribe",
+      "storyWorld": "https://fursay.com/arabic",
+      "sampleShortlink": "https://fursay.com/sample/noor",
+      "shareShortlink": "https://fursay.com/share/noor",
+      "creatorShortlink": "https://fursay.com/creator/noor",
+      "shareKit": "https://fursay.com/share-kit",
+      "creatorKit": "https://fursay.com/creator-kit",
+      "sourceIdExample": "noor_ep001",
+      "channels": [
+        {
+          "channel": "youtube_description",
+          "label": "YouTube description",
+          "link": "https://fursay.com/creator/noor/youtube",
+          "linkTemplate": "https://fursay.com/creator/noor/youtube?source_id={episode_or_post_id}&creator=fursay&placement=youtube_description",
+          "exampleUrl": "https://fursay.com/creator/noor/youtube?source_id=noor_ep001&creator=fursay&placement=youtube_description",
+          "copy": "Try Nour's 3-minute Chinese worksheet sample: https://fursay.com/product-samples/noor-worksheet?source_id=noor_creator_youtube_sample_preview&creator=fursay&placement=youtube_description",
+          "publishCopyTemplate": "Try Nour's 3-minute Chinese worksheet sample: https://fursay.com/product-samples/noor-worksheet?source_id=noor_creator_youtube_sample_preview&creator=fursay&placement=youtube_description\nhttps://fursay.com/creator/noor/youtube?source_id={episode_or_post_id}&creator=fursay&placement=youtube_description",
+          "checkpoint": "Paste under the episode description and confirm the shortlink opens a preselected signup modal.",
+          "attribution": {
+            "utm_source": "youtube",
+            "utm_medium": "description",
+            "utm_campaign": "noor_story_funnel",
+            "utm_content": "creator_kit_youtube"
+          }
+        },
+        {
+          "channel": "social_profile",
+          "label": "Social caption or profile",
+          "link": "https://fursay.com/creator/noor/social",
+          "linkTemplate": "https://fursay.com/creator/noor/social?source_id={episode_or_post_id}&creator=fursay&placement=social_profile",
+          "exampleUrl": "https://fursay.com/creator/noor/social?source_id=noor_ep001&creator=fursay&placement=social_profile",
+          "copy": "Try Nour's 3-minute Chinese worksheet sample with Arabic parent prompts: https://fursay.com/product-samples/noor-worksheet?source_id=noor_creator_youtube_sample_preview&creator=fursay&placement=youtube_description\nCreator social link: https://fursay.com/creator/noor/social",
+          "publishCopyTemplate": "Try Nour's 3-minute Chinese worksheet sample with Arabic parent prompts: https://fursay.com/product-samples/noor-worksheet?source_id=noor_creator_youtube_sample_preview&creator=fursay&placement=youtube_description\nCreator social link: https://fursay.com/creator/noor/social?source_id={episode_or_post_id}&creator=fursay&placement=social_profile",
+          "checkpoint": "Use for profile copy or a post caption, then verify the redirect keeps the social attribution.",
+          "attribution": {
+            "utm_source": "social",
+            "utm_medium": "profile",
+            "utm_campaign": "noor_story_funnel",
+            "utm_content": "creator_kit_social"
+          }
+        },
+        {
+          "channel": "newsletter_email",
+          "label": "Outreach blurb",
+          "link": "https://fursay.com/creator/noor/newsletter",
+          "linkTemplate": "https://fursay.com/creator/noor/newsletter?source_id={episode_or_post_id}&creator=fursay&placement=newsletter_email",
+          "exampleUrl": "https://fursay.com/creator/noor/newsletter?source_id=noor_ep001&creator=fursay&placement=newsletter_email",
+          "copy": "Try Nour's 3-minute Chinese worksheet sample: https://fursay.com/product-samples/noor-worksheet?source_id=noor_creator_youtube_sample_preview&creator=fursay&placement=youtube_description. Free story pack: https://fursay.com/creator/noor/newsletter",
+          "publishCopyTemplate": "Try Nour's 3-minute Chinese worksheet sample: https://fursay.com/product-samples/noor-worksheet?source_id=noor_creator_youtube_sample_preview&creator=fursay&placement=youtube_description. Free story pack: https://fursay.com/creator/noor/newsletter?source_id={episode_or_post_id}&creator=fursay&placement=newsletter_email",
+          "checkpoint": "Place in MailerLite body copy only after the target group has at least one active subscriber.",
+          "attribution": {
+            "utm_source": "newsletter",
+            "utm_medium": "email",
+            "utm_campaign": "noor_story_funnel",
+            "utm_content": "creator_kit_newsletter"
+          }
+        },
+        {
+          "channel": "family_share",
+          "label": "Family share message",
+          "link": "https://fursay.com/share/noor",
+          "linkTemplate": "https://fursay.com/share/noor?source_id={episode_or_post_id}&creator=fursay&placement=family_share",
+          "exampleUrl": "https://fursay.com/share/noor?source_id=noor_ep001&creator=fursay&placement=family_share",
+          "copy": "نجرب هذا الأسبوع قصة نور الصينية في 3 دقائق: قصة قصيرة، عبارة صينية مع Pinyin، ونشاط بسيط بين الأهل والطفل. https://fursay.com/share/noor",
+          "publishCopyTemplate": "نجرب هذا الأسبوع قصة نور الصينية في 3 دقائق: قصة قصيرة، عبارة صينية مع Pinyin، ونشاط بسيط بين الأهل والطفل. https://fursay.com/share/noor?source_id={episode_or_post_id}&creator=fursay&placement=family_share",
+          "checkpoint": "Use for parent-to-parent forwarding; add ref and placement only at the social share surface.",
+          "attribution": {
+            "utm_source": "family_share",
+            "utm_medium": "share",
+            "utm_campaign": "noor_story_funnel",
+            "utm_content": "share_sample_noor"
+          }
+        },
+        {
+          "channel": "qr_poster",
+          "label": "QR poster link",
+          "link": "https://fursay.com/images/qr/share-noor.svg",
+          "linkTemplate": "https://fursay.com/share/noor?source_id={episode_or_post_id}&creator=fursay&placement=qr_poster",
+          "exampleUrl": "https://fursay.com/share/noor?source_id=noor_ep001&creator=fursay&placement=qr_poster",
+          "copy": "Nour family share QR: https://fursay.com/share/noor",
+          "publishCopyTemplate": "Nour family share QR: https://fursay.com/share/noor?source_id={episode_or_post_id}&creator=fursay&placement=qr_poster",
+          "checkpoint": "Use the QR SVG in printable or community graphics and keep the shortlink visible nearby.",
+          "attribution": {
+            "utm_source": "family_share",
+            "utm_medium": "share",
+            "utm_campaign": "noor_story_funnel",
+            "utm_content": "share_sample_noor"
+          }
+        }
+      ],
+      "preflightChecklist": [
+        "Open the tracked link once and confirm the expected story world loads.",
+        "Confirm the modal preselects Nour.",
+        "Confirm no smoke test submits to MailerLite.",
+        "Replace {episode_or_post_id} before publishing when the placement has a known video or post ID.",
+        "Use one channel-specific link per placement so attribution stays readable."
+      ]
+    }
+  }
+}

@@ -2,7 +2,7 @@
   "site": "Fursay",
   "origin": "https://fursay.com",
   "platform": "cloudflare-workers-static-assets",
-  "updatedAt": "2026-11-20",
+  "updatedAt": "2026-12-25",
   "deployment": {
     "workerName": "fursay",
     "assetsBinding": "ASSETS",
@@ -440,7 +440,8 @@
       "/css/desktop-hero-layout-20261003-v1.css",
       "/css/home-fonts-20261004-v1.css",
       "/css/inline-subscribe-20261101.css",
-      "/css/site-navigation-20261120m.css"
+      "/css/site-navigation-20261120m.css",
+      "/css/products-first-fold-20261123.css"
     ],
     "js": [
       "/js/site-shared-20261120m-click.js",
@@ -580,7 +581,7 @@
         {
           "id": "koko-printable-pack",
           "pack": "koko",
-          "label": "Koko printable pack interest list",
+          "label": "Koko printable pack",
           "format": "PDF printable pack",
           "plannedIncludes": [
             "story prompt sheet",
@@ -618,13 +619,13 @@
               "productInterestClicks": 5,
               "subscriberSignals": 1
             },
-            "nextDecision": "Expand the print-ready preview into a complete Koko printable pack only after product-interest clicks and at least one subscriber signal prove family demand."
+            "nextDecision": "Expand the print-ready preview into a complete Koko printable pack only after product-interest clicks and at least one audience signal prove family demand."
           }
         },
         {
           "id": "noor-worksheet-pack",
           "pack": "noor",
-          "label": "Nour 3-minute worksheet interest list",
+          "label": "Nour 3-minute worksheet pack",
           "format": "PDF worksheet pack",
           "plannedIncludes": [
             "short Chinese story moment",
@@ -662,7 +663,7 @@
               "productInterestClicks": 5,
               "subscriberSignals": 1
             },
-            "nextDecision": "Expand the print-ready preview into a complete Nour worksheet pack only after Nour interest and at least one subscriber signal prove family demand."
+            "nextDecision": "Expand the print-ready preview into a complete Nour worksheet pack only after Nour interest and at least one audience signal prove family demand."
           }
         }
       ]
