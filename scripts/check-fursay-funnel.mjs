@@ -491,7 +491,8 @@ async function checkPage(browser, baseUrl, path) {
           return nodes.filter((node) => node && node["@type"] === "ItemList").map((node) => ({
             name: node.name || "",
             itemCount: Array.isArray(node.itemListElement) ? node.itemListElement.length : 0,
-            target: node.potentialAction?.target || "",
+            url: node.url || "",
+            potentialActionType: node.potentialAction?.["@type"] || "",
             isPartOf: node.isPartOf?.name || "",
           }));
         } catch {
@@ -616,7 +617,7 @@ async function checkPage(browser, baseUrl, path) {
     if (data.noorSampleDownloadStage !== "noor_lead_magnet_pdf") failures.push(`bad_noor_sample_download_stage:${data.noorSampleDownloadStage || "none"}`);
     if (data.noorSampleDownloadSource !== "noor_lead_magnet_pdf") failures.push(`bad_noor_sample_download_source:${data.noorSampleDownloadSource || "none"}`);
     if (!/(sample pack|樣張|نموذج)/i.test(data.noorLeadMagnetText)) failures.push("noor_lead_magnet_missing_sample_copy");
-    if (!/(ready|準備好|جاهزة)/i.test(data.noorLeadMagnetText)) failures.push("noor_lead_magnet_missing_delivery_copy");
+    if (!/(directly|直接下載|مباشرة)/i.test(data.noorLeadMagnetText)) failures.push("noor_lead_magnet_missing_delivery_copy");
   }
   if (path.includes("koko")) {
     if (!data.kokoLeadMagnet) failures.push("missing_koko_lead_magnet");
@@ -629,7 +630,7 @@ async function checkPage(browser, baseUrl, path) {
       failures.push(`missing_koko_printable_interest_source:${data.kokoPrintableInterestSource || "none"}`);
     }
     if (!/(sample|樣張|نموذج)/i.test(data.kokoLeadMagnetText)) failures.push("koko_lead_magnet_missing_sample_copy");
-    if (!/(ready|準備好|جاهزة)/i.test(data.kokoLeadMagnetText)) failures.push("koko_lead_magnet_missing_delivery_copy");
+    if (!/(directly|直接下載|مباشرة)/i.test(data.kokoLeadMagnetText)) failures.push("koko_lead_magnet_missing_delivery_copy");
   }
   if (data.youtubeLinks.length) {
     const unattributed = data.youtubeLinks.filter((href) => !href.includes("utm_source=fursay") || !href.includes("utm_medium=site"));
@@ -776,17 +777,18 @@ async function checkPage(browser, baseUrl, path) {
     if (!publicCopyState.status) failures.push(`bad_${expectedPack}_public_copy_status`);
     const storyPackSchema = data.storyPackSchemas.find((schema) => (
       !schema.parseError
-      && schema.target.includes(`subscribe=${expectedPack}`)
+      && schema.url.includes(`subscribe=${expectedPack}`)
     ));
     if (!storyPackSchema) failures.push(`missing_${expectedPack}_story_pack_schema`);
+    if (storyPackSchema?.potentialActionType === "SubscribeAction") failures.push(`unexpected_${expectedPack}_story_pack_subscribe_action`);
     if (storyPackSchema?.itemCount !== 3) failures.push(`bad_${expectedPack}_story_pack_schema_items:${storyPackSchema?.itemCount || 0}`);
     const expectedCampaign = expectedPack === "koko" ? "koko_story_funnel" : "noor_story_funnel";
-    if (!storyPackSchema?.target?.includes(`utm_campaign=${expectedCampaign}`)) {
-      failures.push(`bad_${expectedPack}_story_pack_schema_campaign:${storyPackSchema?.target || "none"}`);
+    if (!storyPackSchema?.url?.includes(`utm_campaign=${expectedCampaign}`)) {
+      failures.push(`bad_${expectedPack}_story_pack_schema_campaign:${storyPackSchema?.url || "none"}`);
     }
     const expectedContent = expectedPack === "koko" ? "koko_sample_pack_schema" : "noor_sample_pack_schema";
-    if (!storyPackSchema?.target?.includes(`utm_content=${expectedContent}`)) {
-      failures.push(`bad_${expectedPack}_story_pack_schema_content:${storyPackSchema?.target || "none"}`);
+    if (!storyPackSchema?.url?.includes(`utm_content=${expectedContent}`)) {
+      failures.push(`bad_${expectedPack}_story_pack_schema_content:${storyPackSchema?.url || "none"}`);
     }
     const faqPageSchema = data.faqPageSchemas.find((schema) => !schema.parseError);
     if (!faqPageSchema) failures.push(`missing_${expectedPack}_faq_schema`);
