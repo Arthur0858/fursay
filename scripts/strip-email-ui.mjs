@@ -516,12 +516,26 @@ function isContactPointNode(node) {
   return false;
 }
 
+function isSubscribeActionNode(node) {
+  if (!node || typeof node !== 'object' || Array.isArray(node)) return false;
+  const typeVal = node['@type'];
+  if (typeof typeVal === 'string') {
+    return typeVal.toLowerCase() === 'subscribeaction';
+  }
+  if (Array.isArray(typeVal)) {
+    return typeVal.some(
+      (t) => typeof t === 'string' && t.toLowerCase() === 'subscribeaction'
+    );
+  }
+  return false;
+}
+
 function stripJsonLdNode(node, state) {
   if (Array.isArray(node)) {
     const out = [];
     for (let i = 0; i < node.length; i++) {
       const item = node[i];
-      if (isContactPointNode(item)) {
+      if (isContactPointNode(item) || isSubscribeActionNode(item)) {
         state.changed = true;
         continue;
       }
@@ -537,6 +551,26 @@ function stripJsonLdNode(node, state) {
       if (lower === 'email' || lower === 'contactpoint') {
         state.changed = true;
         continue;
+      }
+      if (lower === 'potentialaction') {
+        const val = node[key];
+        if (isSubscribeActionNode(val)) {
+          state.changed = true;
+          continue;
+        }
+        if (Array.isArray(val)) {
+          const filtered = val
+            .filter((item) => !isSubscribeActionNode(item))
+            .map((item) => stripJsonLdNode(item, state));
+          if (filtered.length !== val.length) {
+            state.changed = true;
+          }
+          if (filtered.length === 0) {
+            continue;
+          }
+          out[key] = filtered;
+          continue;
+        }
       }
       out[key] = stripJsonLdNode(node[key], state);
     }
@@ -567,7 +601,7 @@ function stripJsonLdScript(innerHtml) {
     return { changed: false, removeElement: false, content: innerHtml };
   }
 
-  if (isContactPointNode(parsed)) {
+  if (isContactPointNode(parsed) || isSubscribeActionNode(parsed)) {
     return { changed: true, removeElement: true, content: '' };
   }
 

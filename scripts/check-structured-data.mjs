@@ -161,7 +161,7 @@ function checkStory(page, blocks, videoDiscovery, pinnedStories, failures) {
   }
 
   const series = firstType(blocks, "TVSeries");
-  const samplePack = blocks.find((block) => block?.["@type"] === "ItemList" && block?.potentialAction?.["@type"] === "SubscribeAction");
+  const samplePack = blocks.find((block) => block?.["@type"] === "ItemList" && String(block?.url || "").includes(`subscribe=${page.pack}`));
   const faq = firstType(blocks, "FAQPage");
   const canonical = channel.localizedStoryWorlds?.[page.locale];
   const campaign = page.pack === "koko" ? "koko_story_funnel" : "noor_story_funnel";
@@ -191,8 +191,8 @@ function checkStory(page, blocks, videoDiscovery, pinnedStories, failures) {
   if (video?.potentialAction?.target?.["@type"] !== "EntryPoint") failures.push(`story_video_entrypoint:${page.path}`);
   if (video?.potentialAction?.target?.urlTemplate !== embedUrl) failures.push(`story_video_action_embed:${page.path}`);
 
-  if (samplePack?.potentialAction?.target !== expectedAction.toString()) {
-    failures.push(`story_sample_action:${page.path}:${samplePack?.potentialAction?.target || "none"}`);
+  if (samplePack?.potentialAction?.["@type"] === "SubscribeAction") {
+    failures.push(`story_unexpected_subscribe_action:${page.path}`);
   }
   if (!samplePack?.url?.includes(`subscribe=${page.pack}`)) failures.push(`story_sample_missing_subscribe:${page.path}`);
   if (!samplePack?.url?.includes(`utm_campaign=${campaign}`)) failures.push(`story_sample_missing_campaign:${page.path}`);

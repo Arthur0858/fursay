@@ -49,7 +49,7 @@
         "product sample preview pages",
         "sample PDF downloads"
       ],
-      "nextGate": "Keep checkout locked until each product meets minimum product-interest and subscriber signals.",
+      "nextGate": "Keep checkout locked until each product meets minimum product-interest and audience signals.",
       "deliverables": [
         "Koko 3-page printable sample",
         "Nour 3-minute worksheet sample"

@@ -1,6 +1,6 @@
 # Fursay
 
-Fursay is a parent-child bilingual story platform for young families. The site helps parents choose one short story, try one phrase together, and receive a weekly story pack by email.
+Fursay is a parent-child bilingual story platform for young families. The site helps parents choose one short story, try one phrase together, and download free printable story packs directly.
 
 Primary site:
 - https://fursay.com/
@@ -36,9 +36,9 @@ Episode landing pages:
 Family actions:
 - Choose a story world from the home page.
 - Watch one free story on YouTube.
-- Subscribe to the Koko or Nour weekly story pack.
-- Join Koko's weekly English story pack: https://fursay.com/join/koko
-- Join Nour's weekly Chinese story pack: https://fursay.com/join/noor
+- Download the free Koko or Nour story pack sample directly.
+- Open Koko's English story pack: https://fursay.com/join/koko
+- Open Nour's Chinese story pack: https://fursay.com/join/noor
 - Preview Koko's sample story pack: https://fursay.com/sample/koko
 - Preview Nour's sample story pack: https://fursay.com/sample/noor
 - Social profile story-pack chooser: https://fursay.com/links

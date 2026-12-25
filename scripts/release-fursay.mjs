@@ -977,7 +977,7 @@ ${warnings}
     </section>
     <section class="creator-kit-safety">
       <h2>Safety contract</h2>
-      <p>Release artifacts use <code>${escapeHtml(manifest.safety.releaseArtifacts)}</code>. Smoke checks do not submit to MailerLite. Secret values are not published.</p>
+      <p>Release artifacts use <code>${escapeHtml(manifest.safety.releaseArtifacts)}</code>. Smoke checks do not send live external submissions. Secret values are not published.</p>
     </section>
   </main>
 </body>
@@ -1388,7 +1388,7 @@ function writeLinksPage(siteDir, links) {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Fursay Links</title>
-  <meta name="description" content="Choose a Fursay story pack: Koko English stories or Nour Arabic-Chinese stories, with tracked signup and share links.">
+  <meta name="description" content="Choose a Fursay story pack: Koko English stories or Nour Arabic-Chinese stories, with tracked sample and share links.">
   <meta name="robots" content="noindex,follow">
   <meta property="og:title" content="Fursay story pack links">
   <meta property="og:description" content="Choose Koko or Nour and get a free family story pack.">
@@ -1413,7 +1413,7 @@ function writeLinksPage(siteDir, links) {
     <header class="creator-kit-hero">
       <p class="creator-eyebrow">Fursay start here</p>
       <h1>Choose Your Story Pack</h1>
-      <p>Pick Koko for English story time or Nour for Arabic-Chinese story time. Each button opens a tracked signup path with the right pack preselected.</p>
+      <p>Pick Koko for English story time or Nour for Arabic-Chinese story time. Each button opens a tracked sample path with the right pack preselected.</p>
     </header>
     <section class="creator-pack" data-social-links-page>
       <div class="creator-pack-copy">
@@ -1835,8 +1835,8 @@ function trafficLaunchSprintSection(sprint) {
         </tr>`).join("\n");
   return `
     <section class="creator-kit-safety noor-subscriber-sprint" data-noor-subscriber-sprint="${escapeHtml(sprint.status)}">
-      <p class="creator-eyebrow">Nour subscriber sprint</p>
-      <h2>7-day Nour first-subscriber sprint</h2>
+      <p class="creator-eyebrow">Nour audience sprint</p>
+      <h2>7-day Nour first-signal sprint</h2>
       <p>${escapeHtml(sprint.goal)}</p>
       <dl>
         <div>
@@ -1912,7 +1912,7 @@ function buildTrafficLaunchKit(siteDir, source) {
           creatorPack.placementLinks?.youtubeDescription?.shortlink || "",
           template(creatorPack.placementLinks?.youtubeDescription?.shortlink || "", "youtube_description"),
         ),
-        checkpoint: "Paste under the episode description and confirm the shortlink opens a preselected signup modal.",
+        checkpoint: "Paste under the episode description and confirm the shortlink opens the preselected sample page.",
         attribution: {
           utm_source: "youtube",
           utm_medium: "description",
@@ -1952,7 +1952,7 @@ function buildTrafficLaunchKit(siteDir, source) {
           creatorPack.placementLinks?.newsletterBlurb?.shortlink || "",
           template(creatorPack.placementLinks?.newsletterBlurb?.shortlink || "", "newsletter_email"),
         ),
-        checkpoint: "Place in MailerLite body copy only after the target group has at least one active subscriber.",
+        checkpoint: "Place in outreach body copy only after the target group has at least one active audience signal.",
         attribution: {
           utm_source: "newsletter",
           utm_medium: "email",
@@ -2003,7 +2003,7 @@ function buildTrafficLaunchKit(siteDir, source) {
       preflightChecklist: [
         "Open the tracked link once and confirm the expected story world loads.",
         `Confirm the modal preselects ${channel}.`,
-        "Confirm no smoke test submits to MailerLite.",
+        "Confirm no smoke test sends live external submissions.",
         "Replace {episode_or_post_id} before publishing when the placement has a known video or post ID.",
         "Use one channel-specific link per placement so attribution stays readable.",
       ],
@@ -2015,7 +2015,7 @@ function buildTrafficLaunchKit(siteDir, source) {
     platform: "cloudflare-workers-static-assets",
     updatedAt: taipeiDateString(),
     source,
-    purpose: "Public launch checklist for moving each Fursay story pack through YouTube, social, newsletter, family share, and QR placements with tracked links.",
+    purpose: "Public launch checklist for moving each Fursay story pack through YouTube, social, outreach, family share, and QR placements with tracked links.",
     safety: {
       subscriptionEndpoint: "/api/subscribe",
       smokeSubmitsToMailerLite: false,
@@ -2081,7 +2081,7 @@ ${trafficLaunchChannelRows(item.channels)}
     </header>
     <section class="creator-kit-safety">
       <h2>Safety contract</h2>
-      <p>Smoke checks do not submit to MailerLite. Subscription traffic still flows through <code>${escapeHtml(kit.safety.subscriptionEndpoint)}</code>.</p>
+      <p>Smoke checks do not send live external submissions. Endpoint reference: <code>${escapeHtml(kit.safety.subscriptionEndpoint)}</code>.</p>
     </section>
 ${trafficLaunchSprintSection(kit.activationSprints.noorFirstSubscriber)}
 ${packCards}
@@ -2387,7 +2387,7 @@ ${mustNotDo}
     </section>
     <section class="creator-kit-safety" data-noor-sprint-privacy>
       <h2>Logging boundary</h2>
-      <p>This sprint log records anonymous execution status only. Do not store contact details, name, phone, address, account IDs, or MailerLite IDs in <code>${escapeHtml(manifest.logSource)}</code>.</p>
+      <p>This sprint log records anonymous execution status only. Do not store contact details, name, phone, address, account IDs, or third-party IDs in <code>${escapeHtml(manifest.logSource)}</code>.</p>
       <p>Use <code>${escapeHtml(manifest.nextActionCommand)}</code> to get the next share copy, then use <code>${escapeHtml(manifest.reviewCommand)}</code> after the anonymous event report before recording an anonymous note with <code>${escapeHtml(manifest.recorderCommand)}</code>.</p>
     </section>
     <section class="creator-kit-safety" data-noor-sprint-status-summary>
@@ -2558,12 +2558,6 @@ function buildVideoDiscoveryChannels() {
         "https://www.youtube.com/@KokosForest/videos",
         "https://www.youtube.com/@KokosForest/playlists",
       ],
-      subscribeAction: {
-        type: "SubscribeAction",
-        target: "https://fursay.com/koko?subscribe=koko&utm_source=structured_data&utm_medium=site&utm_campaign=koko_story_funnel&utm_content=koko_sample_pack_schema",
-        shortlink: "https://fursay.com/sample/koko",
-        campaign: "koko_story_funnel",
-      },
     },
     noor: {
       title: "Arabic Kids Chinese Picture Book",
@@ -2592,12 +2586,6 @@ function buildVideoDiscoveryChannels() {
         "https://www.youtube.com/@ArabicKidsChinese/videos",
         "https://www.youtube.com/@ArabicKidsChinese/playlists",
       ],
-      subscribeAction: {
-        type: "SubscribeAction",
-        target: "https://fursay.com/arabic?subscribe=noor&utm_source=structured_data&utm_medium=site&utm_campaign=noor_story_funnel&utm_content=noor_sample_pack_schema",
-        shortlink: "https://fursay.com/sample/noor",
-        campaign: "noor_story_funnel",
-      },
     },
   };
 }
@@ -2609,7 +2597,7 @@ function writeVideoDiscovery(siteDir, source) {
     platform: "cloudflare-workers-static-assets",
     updatedAt: taipeiDateString(),
     source,
-    purpose: "Search and creator discovery manifest for Fursay story-world video libraries, playlist embeds, and tracked story-pack subscription paths.",
+    purpose: "Search and creator discovery manifest for Fursay story-world video libraries, playlist embeds, and tracked story-pack sample paths.",
     safety: {
       subscriptionEndpoint: "/api/subscribe",
       smokeSubmitsToMailerLite: false,
@@ -3182,7 +3170,7 @@ function writeMonetizationRoadmap(siteDir, source) {
         status: "completed",
         completedAt: taipeiDateString(),
         evidenceSources: ["products.json", "product sample preview pages", "sample PDF downloads"],
-        nextGate: "Keep checkout locked until each product meets minimum product-interest and subscriber signals.",
+        nextGate: "Keep checkout locked until each product meets minimum product-interest and audience signals.",
         deliverables: ["Koko 3-page printable sample", "Nour 3-minute worksheet sample"],
       },
       {
@@ -4661,7 +4649,7 @@ function writeMonetizationRoadmapPage(siteDir) {
         ${healthMetric("Decision state", roadmap.decisionState)}
         ${healthMetric("Checkout enabled", String(roadmap.checkoutEnabled))}
         ${healthMetric("Payment links allowed", String(roadmap.paymentLinksAllowed))}
-        ${healthMetric("Subscribe payload", roadmap.subscribePayloadCompatibility || "unknown")}
+        ${healthMetric("Pack payload", roadmap.subscribePayloadCompatibility || "unknown")}
       </dl>
     </section>
     <section class="creator-kit-safety" data-monetization-roadmap-section="stages">
@@ -4682,7 +4670,7 @@ ${productCards}
       <dl>
         ${healthMetric("No payment links", String(roadmap.guardrails?.noPaymentLinks))}
         ${healthMetric("No price promise", String(roadmap.guardrails?.noPricePromise))}
-        ${healthMetric("No MailerLite secrets", String(roadmap.guardrails?.noMailerLiteSecrets))}
+        ${healthMetric("No third-party secrets", String(roadmap.guardrails?.noMailerLiteSecrets))}
         ${healthMetric("No PII in analytics", String(roadmap.guardrails?.noPiiInAnalytics))}
         ${healthMetric("Affiliate locale policy", roadmap.guardrails?.affiliateLocalePolicy || "unknown")}
       </dl>
@@ -4990,7 +4978,7 @@ function writeCreatorKitPage(siteDir, kit) {
     </header>
     <section class="creator-kit-safety">
       <h2>Safety contract</h2>
-      <p>Smoke checks do not submit to MailerLite. Subscription traffic still flows through <code>${escapeHtml(kit.safety.subscriptionEndpoint)}</code>.</p>
+      <p>Smoke checks do not send live external submissions. Endpoint reference: <code>${escapeHtml(kit.safety.subscriptionEndpoint)}</code>.</p>
     </section>
 ${packCards}
   </main>

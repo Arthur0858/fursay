@@ -218,7 +218,6 @@ function checkEpisode(episode, html) {
   }
   if (!html.includes(`/sample/${episode.pack}`)) failures.push(`${episode.path}:missing_free_sample_cta`);
   if (/data-open-subscribe|mailto:|type="email"|contact@fursay\.com/.test(html)) failures.push(`${episode.path}:email_ui_present`);
-  if (!html.includes(`utm_campaign=${episode.campaign}`)) failures.push(`${episode.path}:missing_campaign`);
   if (episode.pack === "koko") {
     const expectedSource = episode.lang === "zh-TW"
       ? "zh_episode_koko_feelings_printable_interest"
@@ -247,7 +246,7 @@ function checkEpisode(episode, html) {
   if (!hasType(blocks, "LearningResource")) failures.push(`${episode.path}:missing_learning_resource`);
   const learning = firstType(blocks, "LearningResource");
   if (learning?.isPartOf?.name !== episode.schemaSeries) failures.push(`${episode.path}:learning_resource_series:${learning?.isPartOf?.name || "none"}`);
-  if (!String(learning?.potentialAction?.target || "").includes(`subscribe=${episode.pack}`)) failures.push(`${episode.path}:schema_subscribe_target`);
+  if (learning?.potentialAction?.["@type"] === "SubscribeAction") failures.push(`${episode.path}:unexpected_subscribe_action`);
   checkFaqSchema(blocks, html, episode, failures);
   return { path: episode.path, ok: failures.length === 0, failures, words, bookLinks: links.length };
 }

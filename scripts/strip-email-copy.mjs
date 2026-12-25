@@ -189,7 +189,7 @@ export const EMAIL_COPY_REPLACEMENTS = [
   ],
   [
     "حددوا النص أدناه وانسخوه إلى خدمة البريد المفضلة، ثم أرسلوا الإجابات إلى . لا ترسل هذه الصفحة الإجابات ولا تحفظها.",
-    "حددوا النص أدناه وانسخوه، ثم أرسلوا الإجابات عبر صفحة الدعم. عدّلوا الإجابات قبل الإرسال؛ لا ترسل هذه الصفحة الإجابات ولا تحفظها."
+    "حددوا النص أدناه وانسخوه، ثم شاركوا الإجابات عبر صفحة الدعم. عدّلوا الإجابات قبل الإرسال؛ لا ترسل هذه الصفحة الإجابات ولا تحفظها."
   ],
   [
     "Nour first-subscriber sprint status log for daily outreach actions, anonymous signal checks, and safe wait state.",
@@ -213,7 +213,7 @@ export const EMAIL_COPY_REPLACEMENTS = [
   ],
   [
     "عند تعطل PDF أو صفحة أرسلوا الرابط والمتصفح ونوع الجهاز وما حدث. يجب إزالة البريد وأي بيانات شخصية من الصور.",
-    "عند تعطل PDF أو صفحة أرسلوا الرابط والمتصفح ونوع الجهاز وما حدث عبر صفحة الدعم. يجب إزالة بيانات الاتصال وأي بيانات شخصية من الصور."
+    "عند تعطل PDF أو صفحة شاركوا الرابط والمتصفح ونوع الجهاز وما حدث عبر صفحة الدعم. يجب إزالة بيانات الاتصال وأي بيانات شخصية من الصور."
   ],
   [
     "فيديوهات القصص مجانية للمشاهدة، وحزمة القصة  مجانية عبر البريد. إن أردتم المساعدة، شاركوا قصة مع عائلة أخرى.",
@@ -810,5 +810,277 @@ export const EMAIL_COPY_REPLACEMENTS = [
   [
     "垃圾訂閱防護",
     "網站表單防機器人保護"
+  ],
+  [
+    "The story videos are free to watch, and families can subscribe to receive a free story pack with phrases, parent questions, and a printable activity.",
+    "The story videos are free to watch, and families can download a free story pack directly with phrases, parent questions, and a printable activity."
+  ],
+  [
+    "Yes. The story videos are free to watch, and the story pack is free to receive by use the support page. If you want to help, share a story with another family.",
+    "Yes. The story videos are free to watch, and the story pack is free to download directly. If you want to help, share a story with another family."
+  ],
+  [
+    "You will receive a short pack preview first, then the next Nour story pack when it is ready.",
+    "Download the free Nour pack preview now; new story packs are posted directly on the site for free download."
+  ],
+  [
+    "You will receive a short sample first, then the next Koko story pack when it is ready.",
+    "Download the free Koko sample now; new story packs are posted directly on the site for free download."
+  ],
+  [
+    "Get one short parent-child routine when the next pack is ready.",
+    "Download the short parent-child routine directly on this page."
+  ],
+  [
+    "📬 Send me Nour's watch-along pack",
+    "📖 Get Nour's watch-along pack"
+  ],
+  [
+    "Send me Nour's watch-along pack",
+    "Get Nour's watch-along pack"
+  ],
+  [
+    "Send me Nour's 3-minute pack",
+    "Get Nour's 3-minute pack"
+  ],
+  [
+    "Send me the Koko pack",
+    "Get the Koko pack"
+  ],
+  [
+    "Send me the Nour pack",
+    "Get the Nour pack"
+  ],
+  [
+    "Choose a Fursay story pack: Koko English stories or Nour Arabic-Chinese stories, with tracked signup and share links.",
+    "Choose a Fursay story pack: Koko English stories or Nour Arabic-Chinese stories, with tracked sample and share links."
+  ],
+  [
+    "Pick Koko for English story time or Nour for Arabic-Chinese story time. Each button opens a tracked signup path with the right pack preselected.",
+    "Pick Koko for English story time or Nour for Arabic-Chinese story time. Each button opens a tracked sample path with the right pack preselected."
+  ],
+  [
+    "Paste under the episode description and confirm the shortlink opens a preselected signup modal.",
+    "Paste under the episode description and confirm the shortlink opens the preselected sample page."
+  ],
+  [
+    "Place in MailerLite body copy only after the target group has at least one active subscriber.",
+    "Place in outreach body copy only after the target group has at least one active audience signal."
+  ],
+  [
+    "Smoke checks do not submit to MailerLite. Subscription traffic still flows through",
+    "Smoke checks do not send live external submissions. Endpoint reference:"
+  ],
+  [
+    "Confirm no smoke test submits to MailerLite.",
+    "Confirm no smoke test sends live external submissions."
+  ],
+  [
+    "Smoke checks do not submit to MailerLite.",
+    "Smoke checks do not send live external submissions."
+  ],
+  [
+    "This sprint log records anonymous execution status only. Do not store contact details, name, phone, address, account IDs, or MailerLite IDs in",
+    "This sprint log records anonymous execution status only. Do not store contact details, name, phone, address, account IDs, or third-party IDs in"
+  ],
+  [
+    "Keep checkout locked until each product meets minimum product-interest and subscriber signals.",
+    "Keep checkout locked until each product meets minimum product-interest and audience signals."
+  ],
+  [
+    "7-day Nour first-subscriber sprint",
+    "7-day Nour first-signal sprint"
+  ],
+  [
+    "Nour subscriber sprint",
+    "Nour audience sprint"
+  ],
+  [
+    "No MailerLite secrets",
+    "No third-party secrets"
+  ],
+  [
+    "<dt>Subscribe payload</dt>",
+    "<dt>Pack payload</dt>"
+  ],
+  [
+    "免費親子英文故事包樣張，包含一則故事、一句英文和一個活動。不定期，最多每週一封。",
+    "免費親子英文故事包樣張，包含一則故事、一句英文和一個活動，免註冊即可直接下載。"
+  ],
+  [
+    "可以。陪讀包信件是免費親子故事資源，信中會保留取消訂閱選項。",
+    "不用。免費故事包樣本免註冊即可直接下載，隨時可與孩子在家使用。"
+  ],
+  [
+    "可以取消訂閱叩叩信件嗎？",
+    "下載叩叩故事包需要註冊帳號嗎？"
+  ],
+  [
+    "可以取消訂閱努爾信件嗎？",
+    "下載努爾故事包需要註冊帳號嗎？"
+  ],
+  [
+    "你會先收到一份短版樣張，下一份叩叩故事包準備好後再寄出。",
+    "先直接下載短版樣張試讀，之後的叩叩故事包會直接放在網站上免費下載。"
+  ],
+  [
+    "你會先收到一份短版樣張，下一份 努爾 故事包準備好後再寄出。",
+    "先直接下載短版樣張試讀，之後的 努爾 故事包會直接放在網站上免費下載。"
+  ],
+  [
+    "下一份故事包準備好時，收到一封短短的親子共讀信。",
+    "在網站上直接下載免費親子共讀樣本，之後的新故事包也會直接提供免費下載。"
+  ],
+  [
+    "下一份陪讀包準備好時，收到一封短短的共看信。",
+    "在網站上直接下載免費共看樣本，之後的新陪讀包也會直接提供免費下載。"
+  ],
+  [
+    "不定期收到一則叩叩故事、一句英文、兩個問題，和一張可列印活動。",
+    "免費下載一則叩叩故事、一句英文、兩個問題，和一張可列印活動。"
+  ],
+  [
+    "發現不清楚或有誤的地方？請將頁面網址和句子寄至修正管道。",
+    "發現不清楚或有誤的地方？請透過支援頁回報頁面網址和句子。"
+  ],
+  [
+    "aria-label=\"家長會收到的內容\"",
+    "aria-label=\"家長可免費下載的內容\""
+  ],
+  [
+    "نموذج مجاني لحزمة قصة إنجليزية للوالدين والأطفال: قصة واحدة، عبارة واحدة، ونشاط صغير. رسائل غير منتظمة، بحد أقصى رسالة واحدة في الأسبوع.",
+    "نموذج مجاني لحزمة قصة إنجليزية للوالدين والأطفال: قصة واحدة، عبارة واحدة، ونشاط صغير، متاح للتنزيل المباشر."
+  ],
+  [
+    "قصص غابة إنجليزية-صينية لطيفة للأطفال من 2 إلى 8 سنوات، مع حزم أسبوعية للقراءة المشتركة.",
+    "قصص غابة إنجليزية-صينية لطيفة للأطفال من 2 إلى 8 سنوات، مع حزم مجانية للقراءة المشتركة."
+  ],
+  [
+    "نعم. رسائل حزمة القصة موارد عائلية مجانية وتتضمن خيار إلغاء الاشتراك.",
+    "لا. عينات حزم القصص موارد عائلية مجانية متاحة للتنزيل المباشر من دون إنشاء حساب."
+  ],
+  [
+    "هل يمكنني إلغاء الاشتراك في رسائل كوكو؟",
+    "هل أحتاج إلى إنشاء حساب لتحميل حزمة كوكو؟"
+  ],
+  [
+    "هل يمكنني إلغاء الاشتراك في رسائل نور؟",
+    "هل أحتاج إلى إنشاء حساب لتحميل حزمة نور؟"
+  ],
+  [
+    "مرة أسبوعيًا، نختار قصة هادئة وورقة مجانية للطباعة وفكرة صغيرة. نستخدم إشارات تفاعل مجهولة لتحسين المحتوى، ويمكنكم التنزيل مباشرة أو التواصل عبر صفحة الدعم.",
+    "نختار لكم قصة هادئة وورقة مجانية للطباعة وفكرة صغيرة للقراءة ثنائية اللغة. نستخدم إشارات تفاعل مجهولة لتحسين المحتوى، ويمكنكم التنزيل مباشرة أو التواصل عبر صفحة الدعم."
+  ],
+  [
+    "ستصلكم عينة قصيرة أولاً، ثم حزمة كوكو التالية عندما تصبح جاهزة.",
+    "حمّلوا العينة القصيرة مباشرة الآن، وتُتاح حزم كوكو الجديدة مجانًا على الموقع."
+  ],
+  [
+    "ستصلكم عينة قصيرة أولاً، ثم حزمة نور التالية عندما تصبح جاهزة.",
+    "حمّلوا العينة القصيرة مباشرة الآن، وتُتاح حزم نور الجديدة مجانًا على الموقع."
+  ],
+  [
+    "تصلكم رسالة قصيرة للقراءة المشتركة عندما تكون الحزمة التالية جاهزة.",
+    "حمّلوا عينة قصيرة للقراءة المشتركة مباشرة من هذه الصفحة."
+  ],
+  [
+    "تصلكم رسالة قصيرة عندما تكون الحزمة التالية جاهزة.",
+    "حمّلوا العينة القصيرة مباشرة من هذه الصفحة."
+  ],
+  [
+    "بعد القصة، تصل عبارة صينية واحدة، سؤالان للوالدين، ونشاط صغير.",
+    "بعد القصة، تجدون في العينة عبارة صينية واحدة، وسؤالين للوالدين، ونشاطًا صغيرًا."
+  ],
+  [
+    "اشتركوا في حزمة Koko المجانية",
+    "احصلوا على حزمة Koko المجانية"
+  ],
+  [
+    "اشترك في رسالتنا ",
+    "احصلوا على حزمة القصص"
+  ],
+  [
+    "اشترك في رسالتنا",
+    "احصلوا على حزمة القصص"
+  ],
+  [
+    "حزمة قصة أسبوعية",
+    "حزمة القصص المجانية"
+  ],
+  [
+    "مواد أسبوعية للوالدين",
+    "مواد مجانية للوالدين"
+  ],
+  [
+    "نموذج هذا الأسبوع",
+    "نموذج حزمة القصة"
+  ],
+  [
+    "📬 أرسلوا لي حزمة نور للمشاهدة",
+    "📖 احصلوا على حزمة نور للمشاهدة"
+  ],
+  [
+    "أرسلوا لي حزمة نور للمشاهدة",
+    "احصلوا على حزمة نور للمشاهدة"
+  ],
+  [
+    "📧 أرسلوا لي حزمة نور في 3 دقائق",
+    "📖 احصلوا على حزمة نور في 3 دقائق"
+  ],
+  [
+    "أرسلوا لي حزمة نور في 3 دقائق",
+    "احصلوا على حزمة نور في 3 دقائق"
+  ],
+  [
+    "أرسلوا لي نموذج كوكو",
+    "حمّلوا نموذج كوكو"
+  ],
+  [
+    "أرسلوا لي نموذج نور",
+    "حمّلوا نموذج نور"
+  ],
+  [
+    "أرسلوا لي حزمة كوكو",
+    "احصلوا على حزمة كوكو"
+  ],
+  [
+    "أرسلوا لي حزمة نور",
+    "احصلوا على حزمة نور"
+  ],
+  [
+    "هل وجدتم عبارة غير واضحة أو غير صحيحة؟ أرسلوا رابط الصفحة والجملة إلى قسم التصحيحات.",
+    "هل وجدتم عبارة غير واضحة أو غير صحيحة؟ أبلغونا برابط الصفحة والجملة عبر صفحة الدعم."
+  ],
+  [
+    "هل وجدتم جملة غير واضحة أو غير صحيحة؟ أرسلوا رابط الصفحة والجملة إلى مسار التصحيح.",
+    "هل وجدتم جملة غير واضحة أو غير صحيحة؟ أبلغونا برابط الصفحة والجملة عبر صفحة الدعم."
+  ],
+  [
+    "إذا رأيتم جملة غير واضحة أو غير دقيقة، أرسلوا رابط الصفحة والجملة عبر مسار التصحيح.",
+    "إذا رأيتم جملة غير واضحة أو غير دقيقة، أبلغونا برابط الصفحة والجملة عبر صفحة الدعم."
+  ],
+  [
+    "إذا ظهر خطأ أو خط صغير أو تعليمات غامضة أرسلوا رقم الصفحة والجهاز وإعداد الطباعة إلى الدعم، من دون صورة الطفل أو اسم مكتوب على العمل.",
+    "إذا ظهر خطأ أو خط صغير أو تعليمات غامضة فشاركوا رقم الصفحة والجهاز وإعداد الطباعة عبر صفحة الدعم، من دون صورة الطفل أو اسم مكتوب على العمل."
+  ],
+  [
+    "عند تعطل PDF أو صفحة أرسلوا الرابط والمتصفح ونوع الجهاز وما حدث. يجب إزالة بيانات التواصل وأي بيانات شخصية من الصور.",
+    "عند تعطل PDF أو صفحة شاركوا الرابط والمتصفح ونوع الجهاز وما حدث عبر صفحة الدعم. يجب إزالة بيانات التواصل وأي بيانات شخصية من الصور."
+  ],
+  [
+    "للملف المعطل أو التعليمات الغامضة استخدموا الدعم وأرسلوا الرابط والجهاز والمتصفح وإعداد الطباعة، من دون اسم الطفل أو صورته أو معلوماته الخاصة.",
+    "للملف المعطل أو التعليمات الغامضة استخدموا صفحة الدعم وشاركوا الرابط والجهاز والمتصفح وإعداد الطباعة، من دون اسم الطفل أو صورته أو معلوماته الخاصة."
+  ],
+  [
+    "يساعد الدعم في PDF والتخطيط والعبارة العامة الغامضة. أرسلوا الرابط والتفاصيل التقنية من دون هوية الطفل أو مدرسته أو صحته أو تسجيله.",
+    "يساعد الدعم في PDF والتخطيط والعبارة العامة الغامضة. شاركوا الرابط والتفاصيل التقنية عبر صفحة الدعم من دون هوية الطفل أو مدرسته أو صحته أو تسجيله."
+  ],
+  [
+    "📬",
+    "📖"
+  ],
+  [
+    "📧",
+    "📖"
   ]
 ];

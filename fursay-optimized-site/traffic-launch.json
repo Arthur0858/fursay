@@ -8,7 +8,7 @@
     "commit": "353792d",
     "summary": "ci: fix preview verify path"
   },
-  "purpose": "Public launch checklist for moving each Fursay story pack through YouTube, social, newsletter, family share, and QR placements with tracked links.",
+  "purpose": "Public launch checklist for moving each Fursay story pack through YouTube, social, outreach, family share, and QR placements with tracked links.",
   "safety": {
     "subscriptionEndpoint": "/api/subscribe",
     "smokeSubmitsToMailerLite": false,
@@ -167,7 +167,7 @@
           "exampleUrl": "https://fursay.com/creator/koko/youtube?source_id=koko_ep001&creator=fursay&placement=youtube_description",
           "copy": "Get Koko's free English story pack: https://fursay.com/creator/koko/youtube",
           "publishCopyTemplate": "Get Koko's free English story pack: https://fursay.com/creator/koko/youtube?source_id={episode_or_post_id}&creator=fursay&placement=youtube_description",
-          "checkpoint": "Paste under the episode description and confirm the shortlink opens a preselected signup modal.",
+          "checkpoint": "Paste under the episode description and confirm the shortlink opens the preselected sample page.",
           "attribution": {
             "utm_source": "youtube",
             "utm_medium": "description",
@@ -199,7 +199,7 @@
           "exampleUrl": "https://fursay.com/creator/koko/newsletter?source_id=koko_ep001&creator=fursay&placement=newsletter_email",
           "copy": "Koko's Forest Adventure story pack is ready for family story time: https://fursay.com/creator/koko/newsletter",
           "publishCopyTemplate": "Koko's Forest Adventure story pack is ready for family story time: https://fursay.com/creator/koko/newsletter?source_id={episode_or_post_id}&creator=fursay&placement=newsletter_email",
-          "checkpoint": "Place in MailerLite body copy only after the target group has at least one active subscriber.",
+          "checkpoint": "Place in outreach body copy only after the target group has at least one active audience signal.",
           "attribution": {
             "utm_source": "newsletter",
             "utm_medium": "email",
@@ -243,7 +243,7 @@
       "preflightChecklist": [
         "Open the tracked link once and confirm the expected story world loads.",
         "Confirm the modal preselects Koko.",
-        "Confirm no smoke test submits to MailerLite.",
+        "Confirm no smoke test sends live external submissions.",
         "Replace {episode_or_post_id} before publishing when the placement has a known video or post ID.",
         "Use one channel-specific link per placement so attribution stays readable."
       ]
@@ -269,7 +269,7 @@
           "exampleUrl": "https://fursay.com/creator/noor/youtube?source_id=noor_ep001&creator=fursay&placement=youtube_description",
           "copy": "Try Nour's 3-minute Chinese worksheet sample: https://fursay.com/product-samples/noor-worksheet?source_id=noor_creator_youtube_sample_preview&creator=fursay&placement=youtube_description",
           "publishCopyTemplate": "Try Nour's 3-minute Chinese worksheet sample: https://fursay.com/product-samples/noor-worksheet?source_id=noor_creator_youtube_sample_preview&creator=fursay&placement=youtube_description\nhttps://fursay.com/creator/noor/youtube?source_id={episode_or_post_id}&creator=fursay&placement=youtube_description",
-          "checkpoint": "Paste under the episode description and confirm the shortlink opens a preselected signup modal.",
+          "checkpoint": "Paste under the episode description and confirm the shortlink opens the preselected sample page.",
           "attribution": {
             "utm_source": "youtube",
             "utm_medium": "description",
@@ -301,7 +301,7 @@
           "exampleUrl": "https://fursay.com/creator/noor/newsletter?source_id=noor_ep001&creator=fursay&placement=newsletter_email",
           "copy": "Try Nour's 3-minute Chinese worksheet sample: https://fursay.com/product-samples/noor-worksheet?source_id=noor_creator_youtube_sample_preview&creator=fursay&placement=youtube_description. Free story pack: https://fursay.com/creator/noor/newsletter",
           "publishCopyTemplate": "Try Nour's 3-minute Chinese worksheet sample: https://fursay.com/product-samples/noor-worksheet?source_id=noor_creator_youtube_sample_preview&creator=fursay&placement=youtube_description. Free story pack: https://fursay.com/creator/noor/newsletter?source_id={episode_or_post_id}&creator=fursay&placement=newsletter_email",
-          "checkpoint": "Place in MailerLite body copy only after the target group has at least one active subscriber.",
+          "checkpoint": "Place in outreach body copy only after the target group has at least one active audience signal.",
           "attribution": {
             "utm_source": "newsletter",
             "utm_medium": "email",
@@ -345,7 +345,7 @@
       "preflightChecklist": [
         "Open the tracked link once and confirm the expected story world loads.",
         "Confirm the modal preselects Nour.",
-        "Confirm no smoke test submits to MailerLite.",
+        "Confirm no smoke test sends live external submissions.",
         "Replace {episode_or_post_id} before publishing when the placement has a known video or post ID.",
         "Use one channel-specific link per placement so attribution stays readable."
       ]

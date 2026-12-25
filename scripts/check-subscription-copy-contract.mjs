@@ -42,11 +42,33 @@ for (const page of pages) {
     if (samplePromise.test(note)) failures.push(`${page}: sample email promise in subscription note`);
   }
   if (/mailto:|type="email"|contact@fursay\.com|data-open-subscribe|inline-subscribe/.test(html)) failures.push(`${page}: email UI must not appear on public pages`);
-  // Inspect human-readable text, JSON-LD and descriptive attributes, not tracking IDs or URLs.
-  const copy = ([...html.matchAll(/>([^<>]+)</g)].map(m => m[1]).join('\n') + '\n' + [...html.matchAll(/\b(?:content|aria-label)="([^"]*)"/g)].map(m => m[1]).join('\n')).replace(/https?:\/\/\S+/g, '');
-  const withoutLimit = copy.replace(/at most one email a week/gi, '').replace(/最多每週一封/g, '').replace(/بحد أقصى رسالة واحدة في الأسبوع/g, '');
-  if (/\bweekly\s+(?:email|newsletter|story pack|pack)|\b(?:email|newsletter|story pack|pack)s?\s+(?:every week|weekly)|每週(?:收到|寄|故事|陪讀|雙語)|(?:الحزمة|حزمة القصة|رسالتنا)\s+الأسبوعية/i.test(withoutLimit)) failures.push(`${page}: weekly delivery promise`);
-  if (/email|newsletter|unsubscribe|inbox|電子郵件|電子報|信箱|寄給我|寄到|郵件|退訂|收信|寄信|نشرة|بريد/i.test(copy)) failures.push(`${page}: visible email copy must not appear`);
+  if (/"@type"\s*:\s*"SubscribeAction"|\bSubscribeAction\b/.test(html)) failures.push(`${page}: SubscribeAction schema must not appear`);
+  // Inspect human-readable text, JSON-LD and descriptive attributes, not tracking IDs, URLs, or YouTube subscribe copy.
+  const ldText = [...html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)].map(m => m[1]).join('\n');
+  const htmlWithoutNonLdScripts = html
+    .replace(/<script\b(?![^>]*type=["']application\/ld\+json["'])[^>]*>[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, ' ');
+  const copy = (
+    [...htmlWithoutNonLdScripts.matchAll(/>([^<>]+)</g)].map(m => m[1]).join('\n')
+    + '\n'
+    + ldText
+    + '\n'
+    + [...html.matchAll(/\b(?:content|aria-label|title|alt)="([^"]*)"/g)].map(m => m[1]).join('\n')
+  )
+    .replace(/https?:\/\/\S+/g, '')
+    .replace(/(?:^|[\s"'(\[])\/[a-z0-9._~/?#&=%-]+/gi, ' ')
+    .replace(/\b[a-z0-9]+(?:_[a-z0-9]+)+\b/gi, '')
+    .replace(/Subscribe on YouTube/gi, '')
+    .replace(/Subscribe to [A-Za-z0-9@ _-]+ on YouTube/gi, '')
+    .replace(/YouTube\s+subscribe/gi, '')
+    .replace(/在\s*YouTube\s*訂閱/g, '')
+    .replace(/訂閱\s*YouTube/g, '')
+    .replace(/اشتركوا على YouTube/g, '')
+    .replace(/اشتركوا في قناة YouTube/g, '')
+    .replace(/اشترك على YouTube/g, '')
+    .replace(/اشتركوا على يوتيوب/g, '');
+  if (/\bweekly\s+(?:email|newsletter|story pack|pack)|\b(?:email|newsletter|story pack|pack)s?\s+(?:every week|weekly)|每週(?:收到|寄|故事|陪讀|雙語|一封)|(?:الحزمة|حزمة القصة|رسالتنا)\s+الأسبوعية|حزم أسبوعية|مواد أسبوعية|مرة أسبوعيًا|بحد أقصى رسالة واحدة في الأسبوع/i.test(copy)) failures.push(`${page}: weekly delivery promise`);
+  if (/email|newsletter|unsubscribe|inbox|sign[ -]?up|subscribe|send me|when the next pack is ready|you will receive a short|mailerlite|📬|📧|電子郵件|電子報|信箱|寄給我|寄到|寄至|郵件|退訂|收信|寄信|訂閱|信件|共讀信|共看信|寄出|寄送|نشرة|بريد|أرسلوا لي|اشترك|إلغاء\s*الاشتراك|رسائل\s*حزمة|SubscribeAction/i.test(copy)) failures.push(`${page}: visible email copy must not appear`);
 }
 for (const file of (await files(join(root, 'js'))).filter(p => p.endsWith('.js'))) {
   const copy = await checkedRead(file);

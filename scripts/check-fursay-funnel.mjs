@@ -2124,9 +2124,8 @@ async function checkDiscoveryFiles(baseUrl) {
     if (!Array.isArray(videoPack.sameAs) || !videoPack.sameAs.includes(expectedStoryWorld) || !videoPack.sameAs.includes(expectedChannel)) {
       failures.push(`video_discovery_${pack}_bad_same_as`);
     }
-    if (videoPack.subscribeAction?.type !== "SubscribeAction" || videoPack.subscribeAction?.target !== videoPack.structuredDataAction
-      || videoPack.subscribeAction?.shortlink !== expectedSample || videoPack.subscribeAction?.campaign !== expectedCampaign) {
-      failures.push(`video_discovery_${pack}_bad_subscribe_action`);
+    if (videoPack.subscribeAction) {
+      failures.push(`video_discovery_${pack}_unexpected_subscribe_action`);
     }
     if (campaign.copyKit?.qrSvg === expectedQr) {
       try {

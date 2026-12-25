@@ -153,7 +153,7 @@ function localeNeedles(pack, locale) {
 }
 
 function sampleSchemaBlock(blocks, pack) {
-  return blocks.find((block) => block?.["@type"] === "ItemList" && block?.potentialAction?.["@type"] === "SubscribeAction" && String(block?.potentialAction?.target || "").includes(`subscribe=${pack}`));
+  return blocks.find((block) => block?.["@type"] === "ItemList" && String(block?.url || "").includes(`subscribe=${pack}`));
 }
 
 function checkPage(spec, html, manifests) {
@@ -214,8 +214,11 @@ function checkPage(spec, html, manifests) {
         expectedTarget.searchParams.set("utm_medium", "site");
         expectedTarget.searchParams.set("utm_campaign", config.campaign);
         expectedTarget.searchParams.set("utm_content", `${pack}_sample_pack_schema`);
-        if (schema.potentialAction?.target !== expectedTarget.toString()) {
-          failures.push(`${spec.path}:schema_target_mismatch:${pack}:${schema.potentialAction?.target || "none"}`);
+        if (schema.potentialAction?.["@type"] === "SubscribeAction") {
+          failures.push(`${spec.path}:unexpected_subscribe_action:${pack}`);
+        }
+        if (schema.url !== expectedTarget.toString()) {
+          failures.push(`${spec.path}:schema_url_mismatch:${pack}:${schema.url || "none"}`);
         }
       }
     }
